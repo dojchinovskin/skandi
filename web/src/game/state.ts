@@ -25,6 +25,7 @@ export type Action =
   | { type: "nextEntry"; step: 1 | -1 }
   | { type: "check" }
   | { type: "reveal" }
+  | { type: "restart" } // empty the grid and play again
   | { type: "help" };
 
 export function initialState(model: Model): GameState {
@@ -67,7 +68,7 @@ function nextEntry(model: Model, from: number, step: 1 | -1, letters: GameState[
   return undefined;
 }
 
-function isComplete(model: Model, letters: GameState["letters"]) {
+export function isComplete(model: Model, letters: GameState["letters"]) {
   return model.letterKeys.every((k) => letters[k] === letterCell(model, k).solution);
 }
 
@@ -79,6 +80,7 @@ function winIfComplete(model: Model, s: GameState): GameState {
 
 export function reduce(model: Model, s: GameState, a: Action): GameState {
   if (a.type === "help") return { ...s, toast: toast(HELP_TEXT) };
+  if (a.type === "restart") return initialState(model);
   if (s.solved) return s; // the finished grid is read-only
 
   switch (a.type) {

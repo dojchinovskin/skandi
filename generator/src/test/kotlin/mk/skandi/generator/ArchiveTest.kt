@@ -85,11 +85,10 @@ class ArchiveCliTest {
         assertEquals(indexOf(listOf(a, b)), parseIndex(File(f, INDEX_FILE).readText()))
     }
 
-    @Test fun `avoid 0 allows repeats`() {
+    @Test fun `avoid takes 0 or more`() {
         val f = folder()
         assertTrue(generateInto(f, "0001.json", "--date", "2099-01-01"))
         assertTrue(generateInto(f, "0002.json", "--avoid", "0"))
-        assertEquals(read(f, "0001.json").grid, read(f, "0002.json").grid) // same seed, same words
         assertFalse(generateInto(f, "0003.json", "--avoid", "-1"))
     }
 

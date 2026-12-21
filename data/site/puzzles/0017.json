@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "0017",
+  "number": 17,
+  "date": "2027-01-05",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "#Ж##***",
+    "ДЕДО***",
+    "#ДУД***",
+    "##ШИЕ#Б",
+    "ДВА##ТИ",
+    "###МУ#Т",
+    "РОСА#ДО",
+    "#Д#СТОЛ",
+    "ЧАША#ЛА"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Желба за вода" },
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Татко на таткото" },
+    { "row": 0, "col": 2, "dir": "down", "text": "Духот на човекот" },
+    { "row": 0, "col": 3, "dir": "down", "text": "Чекори" },
+    { "row": 2, "col": 0, "dir": "across", "text": "Дрво со бели или црни плодови" },
+    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Број по еден" },
+    { "row": 3, "col": 1, "dir": "across", "text": "Работи со игла и конец" },
+    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Град под Пелистер" },
+    { "row": 4, "col": 3, "dir": "down", "text": "На неа се јаде" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Заменка, второ лице" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Капки на тревата наутро" },
+    { "row": 5, "col": 1, "dir": "down", "text": "Свечена песна" },
+    { "row": 5, "col": 2, "dir": "across", "text": "Кратко од „на него“" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Низина меѓу ридови" },
+    { "row": 6, "col": 4, "dir": "across", "text": "Предлог: ... вратата" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 7, "col": 2, "dir": "across", "text": "На него се седи" },
+    { "row": 8, "col": 4, "dir": "across", "text": "Музичка нота, по сол" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "chasha.svg", "alt": "Чаша вода", "credit": "Skandi" }
+  ]
+}

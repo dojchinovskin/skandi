@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import type { Action, GameState } from "../game/state";
 import { type CellInfo, type Entry, keyOf, type Model } from "../puzzle/model";
 
@@ -14,8 +14,15 @@ export function Grid({ model, state, dispatch }: Props) {
   // Order in which cells flip green after a win.
   const flipOrder = new Map(model.letterKeys.map((k, i) => [k, i]));
 
+  // On small phones the keyboard covers the page's end: keep the active cell above it (styles.css sets the margins).
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.querySelector(".letter.active")?.scrollIntoView({ block: "nearest" });
+  }, [state.cursor]);
+
   return (
     <div
+      ref={ref}
       className="grid"
       role="grid"
       aria-label="Скандинавка"
@@ -74,6 +81,9 @@ function PictureCell({ cell }: { cell: Extract<CellInfo, { kind: "picture" }> })
   );
 }
 
+/** Split-cell clues longer than this need three lines, so they get tighter spacing. */
+const TIGHT = 18;
+
 /** One clue, or two stacked (the one starting right on top, the one starting below underneath), like the
  *  split cells in magazine скандинавки. Each arrow sits on the edge where its answer starts. */
 function ClueCell({ clues, active, dispatch }: { clues: Entry[]; active: Entry; dispatch: (a: Action) => void }) {
@@ -82,7 +92,7 @@ function ClueCell({ clues, active, dispatch }: { clues: Entry[]; active: Entry; 
       {clues.map((e) => (
         <button
           key={e.index}
-          className={`clue-part${e.index === active.index ? " hot" : ""}`}
+          className={`clue-part${e.index === active.index ? " hot" : ""}${clues.length > 1 && e.clue.text.length > TIGHT ? " tight" : ""}`}
           onClick={() => dispatch({ type: "selectEntry", index: e.index })}
           aria-label={`${e.dir === "across" ? "Хоризонтално" : "Вертикално"}: ${e.clue.text}`}
         >

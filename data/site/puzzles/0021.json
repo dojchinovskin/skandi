@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "0021",
+  "number": 21,
+  "date": "2027-01-09",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "##М#***",
+    "БРАТ***",
+    "##ГО***",
+    "ОБЛАК#Ќ",
+    "##А##ТЕ",
+    "ОД#ТАА#",
+    "#ОДА#ПО",
+    "ЕЖ#ГРАД",
+    "#ДВА#НИ"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Машко од исти родители" },
+    { "row": 0, "col": 1, "dir": "down", "start": "right", "text": "Се спушта наесен" },
+    { "row": 0, "col": 3, "dir": "down", "text": "Заменка, среден род" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 2, "col": 1, "dir": "across", "text": "„... видов него“" },
+    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Честица за идно време" },
+    { "row": 3, "col": 5, "dir": "down", "text": "Се удира со палка" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Предлог: ... утре" },
+    { "row": 4, "col": 1, "dir": "down", "text": "Паѓа од облаците" },
+    { "row": 4, "col": 3, "dir": "down", "text": "Обратно од радост" },
+    { "row": 4, "col": 4, "dir": "across", "text": "„... сакам“" },
+    { "row": 5, "col": 2, "dir": "across", "text": "Заменка, женски род" },
+    { "row": 5, "col": 6, "dir": "down", "text": "Чекори" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Свечена песна" },
+    { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Животно со бодли" },
+    { "row": 6, "col": 4, "dir": "across", "text": "Предлог: ... ручекот" },
+    { "row": 7, "col": 2, "dir": "across", "text": "Скопје, Битола" },
+    { "row": 8, "col": 0, "dir": "across", "text": "Број по еден" },
+    { "row": 8, "col": 4, "dir": "across", "text": "Кратко од „на нас“" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "oblak.svg", "alt": "Облак и сонце", "credit": "Skandi" }
+  ]
+}

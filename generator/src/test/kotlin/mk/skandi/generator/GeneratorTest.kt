@@ -230,6 +230,30 @@ class GenerateTest {
         assertFalse(a.grid == make(request(8))!!.puzzle.grid)
     }
 
+    @Test fun `clues for split cells fit two short lines`() {
+        assertTrue(fitsSplitCell("Бел, паѓа зимата"))
+        assertTrue(fitsSplitCell("Рид"))
+        assertFalse(fitsSplitCell("Прашален збор за нешто"))
+        assertFalse(fitsSplitCell("Географија"+"карта"))
+    }
+
+    @Test fun `flaws count long clues in split cells and recently used answers`() {
+        val p = make(request(1))!!.puzzle
+        val answer = p.entries().first().answer
+        assertEquals(flaws(p, emptyMap()) + 2, flaws(p, mapOf(answer to 2)))
+        val split = p.clues.groupBy { it.cell }.values.first { it.size > 1 }.first()
+        val worse = p.copy(clues = p.clues.map { if (it == split) it.copy(text = "Прашален збор за нешто") else it })
+        assertEquals(flaws(p.copy(clues = p.clues.map { if (it == split) it.copy(text = "Рид") else it }), emptyMap()) + 3, flaws(worse, emptyMap()))
+    }
+
+    @Test fun `less used words are preferred`() {
+        val l = Layout.parse("#--")
+        val list = words("АБ", "ВГ", "ДЕ")
+        repeat(5) { seed ->
+            assertEquals("ВГ", Filler(list).fill(l.slots, Random(seed.toLong()), uses = mapOf("АБ" to 2, "ДЕ" to 1))!!.values.single().answer)
+        }
+    }
+
     @Test fun `other sizes work`() {
         for ((w, h) in listOf(4 to 4, 5 to 5, 6 to 8)) {
             val p = make(request(1, w, h))?.puzzle

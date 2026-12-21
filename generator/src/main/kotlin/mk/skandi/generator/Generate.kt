@@ -24,6 +24,10 @@ data class GenerateRequest(
     val attempts: Int = 200,
     /** Give up after this long too, e.g. when the word list is too small. */
     val timeLimitMillis: Long = 60_000,
+    /** How often each answer was used in recent puzzles; less used words are preferred. */
+    val recentUses: Map<String, Int> = emptyMap(),
+    /** Finished puzzles to compare before taking the best, see [flaws]; stops early at a flawless one. */
+    val candidates: Int = 5,
 )
 
 /** A generated puzzle plus how much work it took (shown by the command, useful for tuning). */
@@ -70,9 +74,11 @@ fun generate(words: List<Word>, request: GenerateRequest, pictures: Map<String, 
     val letters = LetterCheck(words)
 
     var fillAttempts = 0
+    var best: Pair<Int, Generated>? = null
+    var made = 0
     val deadline = System.nanoTime() + request.timeLimitMillis * 1_000_000
     for (attempt in 1..request.attempts) {
-        if (System.nanoTime() > deadline) break
+        if (made >= request.candidates || System.nanoTime() > deadline) break
         val placed = if (pictureWords.isEmpty()) null else placePicture(request, pictureWords, pictures, random)
         val goal = LayoutGoal(lengths, letters = letters, needWord = placed?.word?.answer)
         val layout = searchLayout(request.width, request.height, goal, random, picture = placed?.cells.orEmpty(), deadline = deadline) ?: continue
@@ -83,16 +89,41 @@ fun generate(words: List<Word>, request: GenerateRequest, pictures: Map<String, 
         for (target in targets) {
             fillAttempts++
             val fixed = if (target == null) emptyMap() else mapOf(target to placed!!.word)
-            val fill = filler.fill(layout.slots, random, fixed = fixed) ?: continue
+            val fill = filler.fill(layout.slots, random, fixed = fixed, uses = request.recentUses) ?: continue
             val puzzle = toPuzzle(layout, fill, request, random, placed?.let { it.picture to target!! })
             // Belt and braces: never hand back a puzzle the validator would reject.
             val report = validate(puzzle)
             check(report.ok) { "generated an invalid puzzle (a generator bug): ${report.errors}" }
-            return Generated(puzzle, attempt, fillAttempts)
+            val flaws = flaws(puzzle, request.recentUses)
+            if (best == null || flaws < best!!.first) best = flaws to Generated(puzzle, attempt, fillAttempts)
+            if (flaws == 0) return best!!.second
+            made++
+            break // the next candidate gets a new layout
         }
     }
-    return null
+    return best?.second?.copy(fillAttempts = fillAttempts)
 }
+
+/** Longest line and number of lines a clue has in half a clue cell on a phone (measured on the site). */
+private const val SPLIT_LINE = 12
+private const val SPLIT_LINES = 2
+
+/** Whether a clue fits comfortably in a cell it shares with another clue. */
+internal fun fitsSplitCell(text: String): Boolean {
+    var lines = 1
+    var length = 0
+    for (word in text.split(' ')) {
+        if (word.length > SPLIT_LINE) return false
+        if (length > 0 && length + 1 + word.length > SPLIT_LINE) { lines++; length = 0 }
+        length += word.length + if (length > 0) 1 else 0
+    }
+    return lines <= SPLIT_LINES
+}
+
+/** What makes a valid puzzle less nice: long clues in split cells (3 points each), and answers used recently. */
+internal fun flaws(p: Puzzle, recentUses: Map<String, Int>): Int =
+    3 * p.clues.groupBy { it.cell }.values.filter { it.size > 1 }.flatten().count { !fitsSplitCell(it.text) } +
+        p.entries().sumOf { recentUses[it.answer] ?: 0 }
 
 /** A picture block for one attempt: which word it shows and which cells it covers. */
 private data class PlacedPicture(val word: Word, val picture: Picture, val cells: Set<Cell>)
@@ -130,7 +161,11 @@ fun toPuzzle(layout: Layout, fill: Map<Slot, Word>, request: GenerateRequest, ra
         val spot = layout.assignment.spots.getValue(slot)
         val word = fill.getValue(slot)
         if (slot == picture?.second) Clue(spot.cell, slot.dir, PICTURE_CLUE, highlight = true, start = spot.start)
-        else Clue(spot.cell, slot.dir, word.clues[random.nextInt(word.clues.size)], start = spot.start)
+        else {
+            val shared = layout.assignment.spots.values.count { it.cell == spot.cell } > 1
+            val fitting = if (shared) word.clues.filter(::fitsSplitCell).ifEmpty { word.clues } else word.clues
+            Clue(spot.cell, slot.dir, fitting[random.nextInt(fitting.size)], start = spot.start)
+        }
     }.sortedWith(compareBy({ it.cell.row }, { it.cell.col }, { it.start }))
     return Puzzle(
         format = 1,

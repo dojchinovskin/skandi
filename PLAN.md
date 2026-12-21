@@ -157,24 +157,29 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
     archive; English error on a malformed index; `validate folder/*.json`.
 - Owner is short on time: keep reports to what's done and what needs him.
 
+- 2026-12-21: PR #8 merged; milestone 6 live. Owner said to continue, with minimal overview. Milestone 7 on branch
+  `m7-polish`, scope chosen by Claude:
+  - Progress is saved per puzzle in the browser (`web/src/game/progress.ts`); the archive shows „Започната“ /
+    „Решена“; a solved puzzle has „Почни одново“. A corrected puzzle file drops its old progress.
+  - Phones: keyboard always on screen, clue bar stays on top, active cell scrolls into view, solution and buttons on one row.
+  - Long clues in split cells fit (tighter spacing on the site; the generator prefers clues that fit).
+  - Generator: compares up to 5 finished puzzles and keeps the one with the fewest long split clues and
+    recently used words; 2-letter words not used in the last 7 puzzles come first. A puzzle takes ~15 s.
+  - Puzzles 0010–0023, dated 2026-12-29 to 2027-01-11 (seeds 110, 121 … 253; made when 8 puzzles were compared).
+  - Not done: larger grids (need more words first), screen-reader support for the grid.
+  - 112 Kotlin tests, 106 web tests. All 23 puzzles solved to the win in Chrome at 390×664.
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
-- Split clue cells fit about two short lines per clue. Long clues there overflow onto the arrow; the
-  generator could prefer short clues for cells holding two clues (milestone 7).
 - Picture position: only the four corners so far; magazines also put pictures along an edge.
 - Bigger grids are slow near the time limit (9×11 ~9 s here, 10×12 ~30 s); the limit is 60 s, so a slower
   laptop may give up where this machine doesn't. Try another seed.
-- Variety: answers of 3+ letters aren't reused within 3 puzzles, but 2-letter ones repeat a lot (ЛА and ЛИ are
-  each in most of 0003–0009). Fix with more words, or a limit on 2-letter repeats.
-- Some long clues in split cells are slightly clipped (e.g. in 0004, 0006, 0007, 0008); the clue bar shows them in full.
 - Clue length: on small phones (320px) clue cells are ~37px wide, and words longer than ~8 letters break
   mid-word (browsers can't hyphenate Macedonian). The generator (milestone 4) should prefer short clue words,
   or we add soft hyphens to long words in the word list. `words-check` warns about such words; it rejects
   invisible characters, so allow U+00AD there first if we choose soft hyphens.
 - The demo picture is light even in dark mode; fine for photos, revisit for drawn pictures.
-- Small phones (375×667 and smaller): the bottom keyboard row needs a little scrolling, same as the approved
-  demo. Consider a compact layout in milestone 7.
 - Accessibility: the grid has no ARIA rows and letter cells aren't focusable; screen-reader support is for
   milestone 7.
 
@@ -186,10 +191,10 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 ## Next session
 1. `git pull`, open the folder in Claude, and ask it to read `PLAN.md`.
-2. Owner reviews and merges the milestone 6 PR.
-3. Puzzles run out after 2026-12-28 (the site then keeps showing the last one): generate the next batch
-   from 0010.
-4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; milestone 7 when agreed.
+2. Owner reviews and merges the milestone 7 PR.
+3. Puzzles run out after 2027-01-11 (the site then keeps showing the last one): generate the next batch
+   from 0024.
+4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; that also makes larger grids possible.
    Note: in Claude's cloud workspace `gh` works only through the REST API (`gh api ...`), not `gh pr ...`.
    Maven/Gradle downloads are blocked there too: compile and test the Kotlin code with the Kotlin compiler
    bundled in /opt/gradle/lib (kotlin-compiler-embeddable, kotlinx-serialization-json, junit, annotations jars);

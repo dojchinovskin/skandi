@@ -28,8 +28,9 @@ class Filler(words: List<Word>) {
     /**
      * Returns a word for every slot, or null if there is none within [maxSteps] tries
      * (the caller then tries another layout). [fixed] slots must get exactly the given word.
+     * Words with fewer [uses] (in recent puzzles) are tried first.
      */
-    fun fill(slots: List<Slot>, random: Random, maxSteps: Int = 20_000, fixed: Map<Slot, Word> = emptyMap()): Map<Slot, Word>? {
+    fun fill(slots: List<Slot>, random: Random, maxSteps: Int = 20_000, fixed: Map<Slot, Word> = emptyMap(), uses: Map<String, Int> = emptyMap()): Map<Slot, Word>? {
         if (slots.any { it.length !in byLength }) return null
         val n = slots.size
         // crossings[i] = (position in slot i, other slot, position in the other slot)
@@ -63,6 +64,7 @@ class Filler(words: List<Word>) {
             }
             val list = byLength.getValue(slots[slot].length)
             val candidates = domains[slot].stream().toArray().also { shuffle(it, random) }
+                .let { a -> if (uses.isEmpty()) a else a.sortedBy { uses[list[it].answer] ?: 0 }.toIntArray() } // stable: random among equals
             for (w in candidates) {
                 val word = list[w].answer
                 val saved = ArrayList<Pair<Int, BitSet>>()

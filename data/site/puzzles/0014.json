@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "0014",
+  "number": 14,
+  "date": "2027-01-02",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "#К#С***",
+    "#ОКО***",
+    "#СОН***",
+    "ЈАЈЦЕ#Л",
+    "###Е#МИ",
+    "ТРИ#М#В",
+    "#УМ#ОСА",
+    "#Д#БРОД",
+    "ШАР#ЕЛА"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Расте на главата" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Што е на сликата?", "highlight": true },
+    { "row": 0, "col": 2, "dir": "down", "text": "Прашална заменка за лице" },
+    { "row": 1, "col": 0, "dir": "across", "text": "Јамка во мрежа" },
+    { "row": 2, "col": 0, "dir": "across", "text": "Го гледаме ноќе" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Го снесува кокошка" },
+    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Поле со трева" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Број по два" },
+    { "row": 4, "col": 1, "dir": "down", "text": "Се вади од рудник" },
+    { "row": 4, "col": 2, "dir": "down", "text": "Кратко од „на нив“" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Музичка нота, по ре" },
+    { "row": 5, "col": 3, "dir": "down", "start": "right", "text": "Солена вода, со бранови" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Музичка нота, по фа" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Разум, памет" },
+    { "row": 6, "col": 3, "dir": "across", "text": "Инсект што боцка" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "... Планина" },
+    { "row": 7, "col": 2, "dir": "across", "text": "Плови по морето" },
+    { "row": 8, "col": 3, "dir": "across", "text": "Високо иглесто дрво" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "sonce.svg", "alt": "Сонце со зраци", "credit": "Skandi" }
+  ]
+}

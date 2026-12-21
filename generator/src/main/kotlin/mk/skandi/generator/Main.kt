@@ -240,18 +240,22 @@ fun generateCommand(args: List<String>): Boolean {
     if (pictures != null && !pictures.report.ok) return fail("${picturesFile.path} has errors; run words-check first")
 
     // Variety: leave out answers of 3+ letters (so also their pictures) used in the last few puzzles.
-    // 2-letter words (prepositions, pronouns) may repeat; there are too few to avoid.
+    // 2-letter words (prepositions, pronouns) are too few to forbid; the less used ones are preferred.
     val recent = earlier.takeLast(avoid)
     val avoided = recent.flatMap { p -> p.entries().map { it.answer } }.filter { it.length >= 3 }.toSet()
     // A picture asked for by name wins over avoiding its word.
     val words = list.words.filter { it.answer !in avoided || (picture != null && it.picture == picture) }
     if (recent.isNotEmpty()) println("Avoiding ${avoided.size} answers used in ${recent.joinToString { it.id }}")
 
+    // Prefer 2-letter words that the last week didn't use.
+    val uses = earlier.takeLast(7).flatMap { p -> p.entries().map { it.answer } }.filter { it.length == 2 }.groupingBy { it }.eachCount()
+
     val request = GenerateRequest(
         width, height, seed, number, date, id,
         withPicture = picture != "none",
         pictureFile = picture?.takeUnless { it == "none" },
         pictureSize = pictureSize,
+        recentUses = uses,
     )
     val started = System.nanoTime()
     val result = try {

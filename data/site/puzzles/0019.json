@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "0019",
+  "number": 19,
+  "date": "2027-01-07",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "***#С##",
+    "***ПЛОД",
+    "***#ЕВЕ",
+    "#МЕ#ПЕТ",
+    "###Д#НЕ",
+    "ИГРА###",
+    "#ЛИ#ДОМ",
+    "ДАБ#ОРЕ",
+    "#ДАР#ОД"
+  ],
+  "clues": [
+    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Што не гледа" },
+    { "row": 0, "col": 3, "dir": "across", "start": "below", "text": "Јаболко или круша" },
+    { "row": 0, "col": 5, "dir": "down", "text": "Машко од овцата" },
+    { "row": 0, "col": 6, "dir": "down", "text": "Мало момче или девојче" },
+    { "row": 2, "col": 3, "dir": "across", "text": "„... го, тука е!“" },
+    { "row": 3, "col": 0, "dir": "across", "text": "„... боли глава“" },
+    { "row": 3, "col": 3, "dir": "across", "text": "Број по четири" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Шах или криенка" },
+    { "row": 4, "col": 1, "dir": "down", "text": "Желба за храна" },
+    { "row": 4, "col": 2, "dir": "down", "start": "right", "text": "Потврден одговор" },
+    { "row": 4, "col": 2, "dir": "down", "text": "Што е на сликата?", "highlight": true },
+    { "row": 4, "col": 4, "dir": "across", "text": "Одречен одговор" },
+    { "row": 5, "col": 4, "dir": "down", "text": "Предлог: ... вратата" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Народен танц во коло" },
+    { "row": 5, "col": 6, "dir": "down", "text": "Го прават пчелите" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Прашална честица" },
+    { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Дрво со жир" },
+    { "row": 6, "col": 3, "dir": "across", "text": "Куќа, огниште" },
+    { "row": 7, "col": 3, "dir": "across", "text": "Работи со плуг" },
+    { "row": 8, "col": 0, "dir": "across", "text": "Подарок" },
+    { "row": 8, "col": 4, "dir": "across", "text": "Предлог за потекло" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 0, "width": 3, "height": 3, "file": "riba.svg", "alt": "Риба во вода", "credit": "Skandi" }
+  ]
+}

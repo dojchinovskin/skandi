@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "0015",
+  "number": 15,
+  "date": "2027-01-03",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "#ЗА#С#О",
+    "###ГИ#Б",
+    "НО#ОРЕЛ",
+    "#ВОЛ#ЈА",
+    "#Е#ЕЖ#К",
+    "ОСУМ#Г#",
+    "***#КОС",
+    "***ЈАРЕ",
+    "***#ТИЕ"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "across", "text": "Предлог: ... тебе" },
+    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Се прави од млеко" },
+    { "row": 0, "col": 3, "dir": "down", "text": "Обратно од мал" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Што е на сликата?", "highlight": true },
+    { "row": 1, "col": 0, "dir": "across", "start": "below", "text": "Сврзник: „сакам, ... не можам“" },
+    { "row": 1, "col": 1, "dir": "down", "text": "Храна за коњите" },
+    { "row": 1, "col": 2, "dir": "across", "text": "„... видов нив“" },
+    { "row": 1, "col": 5, "dir": "down", "text": "Повик кон другар" },
+    { "row": 2, "col": 2, "dir": "across", "text": "Голема птица на висини" },
+    { "row": 3, "col": 0, "dir": "across", "text": "Впрегнат во рало" },
+    { "row": 3, "col": 4, "dir": "across", "text": "„... видов неа“" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Број по седум" },
+    { "row": 4, "col": 2, "dir": "across", "text": "Животно со бодли" },
+    { "row": 4, "col": 5, "dir": "down", "text": "Што прави огнот?" },
+    { "row": 5, "col": 4, "dir": "down", "text": "Спрат во зграда" },
+    { "row": 5, "col": 6, "dir": "down", "text": "Фрла семе во нива" },
+    { "row": 6, "col": 3, "dir": "across", "text": "Црна птица што пее" },
+    { "row": 6, "col": 3, "dir": "across", "start": "below", "text": "Младо од козата" },
+    { "row": 8, "col": 3, "dir": "across", "text": "Заменка: „тој и таа“" }
+  ],
+  "pictures": [
+    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "oblak.svg", "alt": "Облак и сонце", "credit": "Skandi" }
+  ]
+}
