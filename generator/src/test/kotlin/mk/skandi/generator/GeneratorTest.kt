@@ -246,6 +246,15 @@ class GenerateTest {
         assertEquals(flaws(p.copy(clues = p.clues.map { if (it == split) it.copy(text = "Рид") else it }), emptyMap()) + 3, flaws(worse, emptyMap()))
     }
 
+    @Test fun `the best candidate is kept`() {
+        val uses = realWords.filter { it.answer.length == 2 }.associate { it.answer to 1 } // hard to avoid, so all are compared
+        val r = request(5, 5, 6).copy(recentUses = uses)
+        val first = generate(realWords, r.copy(candidates = 1), realPictures)!!
+        val best = generate(realWords, r.copy(candidates = 5), realPictures)!!
+        assertTrue(flaws(best.puzzle, uses) <= flaws(first.puzzle, uses))
+        assertFalse(best.cutShort)
+    }
+
     @Test fun `less used words are preferred`() {
         val l = Layout.parse("#--")
         val list = words("АБ", "ВГ", "ДЕ")

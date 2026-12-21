@@ -95,7 +95,8 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 .letter.wrong .ch { color: var(--bad); }
 .letter.wrong::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 12%; height: 2px; background: var(--bad); border-radius: 1px; }
 .letter.revealed .ch { color: var(--reveal); }
-.letter.solved { background: var(--ok); color: #fff; animation: flip .45s ease both; animation-delay: calc(var(--flip, 0) * 35ms); }
+.letter.solved { background: var(--ok); color: #fff; }
+.letter.flip { animation: flip .45s ease both; animation-delay: calc(var(--flip, 0) * 35ms); }
 .letter.solved .ch { color: #fff; }
 @keyframes pop { from { transform: scale(.7); } to { transform: scale(1); } }
 @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
@@ -149,7 +150,6 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 /* On-screen keyboard */
 .kb { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 6px 0 max(8px, env(safe-area-inset-bottom, 0px));
   width: calc(100% + 16px); padding-inline: 8px; /* covers the grid's border too */
-  position: sticky; bottom: 0; background: var(--bg); z-index: 10; /* always in reach; the grid scrolls behind it */
 }
 .kb .row { display: flex; gap: 4px; justify-content: center; }
 .key {
@@ -191,7 +191,7 @@ button:focus-visible, a:focus-visible, .letter:focus-visible { outline: 2px soli
 @media (max-width: 359px) { .archive-row { gap: 8px; } .archive-no { min-width: 48px; } h1 { font-size: 1.3rem; } }
 .archive-note { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) { .letter .ch, .letter.solved { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .letter .ch, .letter.flip { animation: none; } }
 @media (max-width: 499px) {
   /* Solution and buttons on one row, slightly smaller keys: a 7×9 puzzle fits a 390×844 screen */
   .app { gap: 9px; }
@@ -202,7 +202,11 @@ button:focus-visible, a:focus-visible, .letter:focus-visible { outline: 2px soli
   .actions { gap: 6px; }
   .btn { padding: 0 9px; font-size: 0.78rem; white-space: nowrap; }
   .key { height: 46px; }
+  /* Upright phones: clue and keyboard always in reach, the grid scrolls between them. Not on wider windows,
+     where a low one (laptop, phone on its side) would have no room left for the grid. */
   .cluebar { position: sticky; top: 0; z-index: 10; }
+  .kb { position: sticky; bottom: 0; background: var(--bg); z-index: 10; }
   .letter { scroll-margin: 60px 0 170px; }
 }
+@media (max-width: 345px) { .slot { width: 20px; } .actions { gap: 4px; } .btn { padding: 0 5px; font-size: 0.74rem; } }
 @media (min-width: 700px) { .app { gap: 18px; } }

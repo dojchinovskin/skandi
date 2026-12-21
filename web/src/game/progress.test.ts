@@ -8,7 +8,7 @@ import { type Action, type GameState, initialState, reduce } from "./state";
 
 const puzzle: Puzzle = JSON.parse(readFileSync(resolve(__dirname, "fixtures/classic.json"), "utf8"));
 const model = buildModel(puzzle);
-const KEY = "puzzle-classic";
+const KEY = "skandi-classic";
 const data = new Map<string, string>();
 const store = {
   getItem: (k: string) => data.get(k) ?? null,
@@ -44,6 +44,7 @@ describe("saved progress", () => {
     save(puzzle, s, store);
     expect(restore(model, store).solved).toBe(true);
     expect(restore(model, store).toast).toBeUndefined();
+    expect([s.won, restore(model, store).won]).toEqual([true, undefined]);
     expect(statusOf("classic", store)).toBe("solved");
     // „Почни одново“ clears it.
     save(puzzle, run(s, { type: "restart" }), store);

@@ -14,7 +14,7 @@ export function Grid({ model, state, dispatch }: Props) {
   // Order in which cells flip green after a win.
   const flipOrder = new Map(model.letterKeys.map((k, i) => [k, i]));
 
-  // On small phones the keyboard covers the page's end: keep the active cell above it (styles.css sets the margins).
+  // On small phones the keyboard covers the page's end: keep the active cell above it (styles.css sets the scroll margins).
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     ref.current?.querySelector(".letter.active")?.scrollIntoView({ block: "nearest" });
@@ -40,7 +40,7 @@ export function Grid({ model, state, dispatch }: Props) {
             const value = state.letters[id] ?? "";
             const classes = ["cell", "letter"];
             if (cell.highlight) classes.push("mark");
-            if (state.solved) classes.push("solved");
+            if (state.solved) classes.push("solved", ...(state.won ? ["flip"] : []));
             else {
               if (inActive.has(id)) classes.push("word");
               if (id === state.cursor) classes.push("active");

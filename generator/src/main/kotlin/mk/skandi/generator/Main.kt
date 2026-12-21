@@ -16,7 +16,7 @@ Usage:
 
 Options for generate:
   --width N, --height N   grid size (default 7 × 9)
-  --seed N                the same seed, words and avoided answers give the same puzzle (default: random)
+  --seed N                the same seed, word list and earlier puzzles give the same puzzle (default: random)
   --number N              puzzle number; the id is the number with 4 digits, e.g. 0002
                           (default: from the --out file name, else 1)
   --date YYYY-MM-DD       the day the puzzle comes out (default: the first free day: the day after the
@@ -271,6 +271,7 @@ fun generateCommand(args: List<String>): Boolean {
     val p = result.puzzle
     print(preview(p))
     println("seed $seed · layout ${result.attempt} · ${result.fillAttempts} fill attempt(s) · ${p.clues.size} answers · ${ms} ms")
+    if (result.cutShort) println("  note: time ran out before all candidates were compared; another machine may give another puzzle for this seed")
     validate(p).warnings.forEach { println("  warning: $it") }
     if (out != null) {
         out.absoluteFile.parentFile.mkdirs()

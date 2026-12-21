@@ -167,7 +167,11 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
     recently used words; 2-letter words not used in the last 7 puzzles come first. A puzzle takes ~15 s.
   - Puzzles 0010–0023, dated 2026-12-29 to 2027-01-11 (seeds 110, 121 … 253; made when 8 puzzles were compared).
   - Not done: larger grids (need more words first), screen-reader support for the grid.
-  - 112 Kotlin tests, 106 web tests. All 23 puzzles solved to the win in Chrome at 390×664.
+  - PR #9. Independent review: merge after fixes. Fixed: keyboard hid the active cell on low, wide windows (now
+    sticky only on upright phones); overflow at 320px; seed wording; storage key prefix; flip replayed on reload.
+    Left: two open tabs overwrite each other's progress; РУДА „... рудник“ and ВОЗ „Се вози ...“ share a root
+    with their clue (owner's call).
+  - 113 Kotlin tests, 106 web tests. All 23 puzzles solved to the win in Chrome at 390×664.
 
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,

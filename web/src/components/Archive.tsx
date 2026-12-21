@@ -40,7 +40,7 @@ export function Archive({ entries, current, onClose }: { entries: ArchiveEntry[]
         {puzzles.map((p) => (
           <li key={p.id}>
             {/* Plain links: the address can be shared, and the browser's back button works. The open puzzle
-                isn't a link, since reloading it would clear the grid. */}
+                isn't a link, since it only needs the archive closed. */}
             {p.id === current ? (
               <button className="archive-row" aria-current="page" onClick={close}>
                 <Row entry={p} note={statusOf(p.id) === "solved" ? "Решена" : "Отворена"} />

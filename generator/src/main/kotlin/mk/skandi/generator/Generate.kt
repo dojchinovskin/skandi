@@ -31,7 +31,7 @@ data class GenerateRequest(
 )
 
 /** A generated puzzle plus how much work it took (shown by the command, useful for tuning). */
-data class Generated(val puzzle: Puzzle, val attempt: Int, val fillAttempts: Int)
+data class Generated(val puzzle: Puzzle, val attempt: Int, val fillAttempts: Int, val cutShort: Boolean = false)
 
 /** Answer lengths worth building slots for: the list must have at least this many words of a length. */
 const val MIN_WORDS_PER_LENGTH = 10
@@ -45,8 +45,8 @@ class GenerateException(message: String) : Exception(message)
 /**
  * Builds a valid, fully dense puzzle (no filler cells) from [words], with a picture block when
  * [GenerateRequest.withPicture] is set, or returns null after [GenerateRequest.attempts] layouts or
- * [GenerateRequest.timeLimitMillis]. The same request and words always give the same puzzle (only giving
- * up depends on the clock). [pictures] is data/words/pictures.tsv, for the picture's description and credit.
+ * [GenerateRequest.timeLimitMillis]. The same request and words give the same puzzle, unless the
+ * time limit cuts the comparison short ([Generated.cutShort]), which depends on the machine. [pictures] is data/words/pictures.tsv, for the picture's description and credit.
  */
 fun generate(words: List<Word>, request: GenerateRequest, pictures: Map<String, PictureInfo> = emptyMap()): Generated? {
     if (request.width !in MIN_SIZE..MAX_SIZE || request.height !in MIN_SIZE..MAX_SIZE) throw GenerateException("size must be $MIN_SIZE to $MAX_SIZE")
@@ -101,7 +101,7 @@ fun generate(words: List<Word>, request: GenerateRequest, pictures: Map<String, 
             break // the next candidate gets a new layout
         }
     }
-    return best?.second?.copy(fillAttempts = fillAttempts)
+    return best?.second?.copy(fillAttempts = fillAttempts, cutShort = made < request.candidates && System.nanoTime() > deadline)
 }
 
 /** Longest line and number of lines a clue has in half a clue cell on a phone (measured on the site). */

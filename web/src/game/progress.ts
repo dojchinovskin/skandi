@@ -16,7 +16,8 @@ interface Saved {
   solved: boolean; // for the archive list, which doesn't load the puzzles
 }
 
-const keyFor = (id: string) => `puzzle-${id}`;
+// Prefixed: all GitHub Pages sites of one account share the same storage.
+const keyFor = (id: string) => `skandi-${id}`;
 const gridOf = (p: Puzzle) => p.grid.join("/");
 
 function browserStore(): Store | null {
