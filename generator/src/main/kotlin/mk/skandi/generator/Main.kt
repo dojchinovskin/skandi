@@ -1,6 +1,8 @@
 package mk.skandi.generator
 
 import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Random
 import kotlin.system.exitProcess
 
@@ -17,8 +19,8 @@ Options for generate:
   --seed N                the same seed always gives the same puzzle (default: random)
   --number N              puzzle number; the id is the number with 4 digits, e.g. 0002
                           (default: from the --out file name, else 1)
-  --date YYYY-MM-DD       the day the puzzle comes out (default: the day after the newest puzzle in the
-                          --out folder, else today)
+  --date YYYY-MM-DD       the day the puzzle comes out (default: the first free day: the day after the
+                          newest earlier puzzle in the --out folder, but not before today in Skopje)
   --avoid N               don't reuse answers of 3+ letters from the last N puzzles in the --out folder
                           (default 3)
   --words FILE            word list (default data/words/words.tsv); pictures.tsv is read from the same folder
@@ -172,6 +174,15 @@ private fun options(args: List<String>, known: Set<String>): Map<String, String>
     return result
 }
 
+/** The site switches to the next puzzle at midnight in Skopje. */
+private val SKOPJE: ZoneId = ZoneId.of("Europe/Skopje")
+
+/** The first free day for a new puzzle: the day after the newest of [earlier], but never in the past. */
+internal fun nextDate(earlier: List<Puzzle>, today: LocalDate): String {
+    val newest = earlier.map { it.date }.filter(::isRealDate).maxOrNull()?.let(LocalDate::parse)
+    return maxOf(newest?.plusDays(1) ?: today, today).toString()
+}
+
 /** Builds a puzzle, prints a preview and writes it to --out if given. Returns true on success. */
 fun generateCommand(args: List<String>): Boolean {
     val o = options(args, setOf("width", "height", "seed", "number", "date", "words", "out", "picture", "picture-size", "avoid")) ?: return false
@@ -188,18 +199,20 @@ fun generateCommand(args: List<String>): Boolean {
     val number = int("number", numberFromName ?: 1) ?: return false
     val avoid = int("avoid", 3) ?: return false
     if (avoid < 0) return fail("--avoid: must be 0 or more")
-    // The puzzles already in the --out folder: for the default date and for answers to avoid.
-    val earlier = out?.absoluteFile?.parentFile?.takeIf { it.isDirectory }?.let(::puzzleFiles).orEmpty()
+    // The puzzles already in the --out folder: for the date and for answers to avoid.
+    val published = out?.absoluteFile?.parentFile?.takeIf { it.isDirectory }?.let(::puzzleFiles).orEmpty()
         .mapNotNull { runCatching { parsePuzzle(it.readText()) }.getOrNull() }
-        .filter { it.number < number }.sortedBy { it.number }
+        .sortedBy { it.number }
+    val earlier = published.filter { it.number < number }
     val seed = o["seed"]?.let { it.toLongOrNull() ?: return fail("--seed: expected a number, got \"$it\"") } ?: Random().nextLong()
-    // Date: --date, else the day after the newest earlier puzzle (one a day), else today.
-    val date = o["date"] ?: earlier.maxOfOrNull { it.date }?.takeIf(::isRealDate)?.let { java.time.LocalDate.parse(it).plusDays(1).toString() }
-        ?: java.time.LocalDate.now().toString()
+    val date = o["date"] ?: nextDate(earlier, LocalDate.now(SKOPJE))
     if (width !in MIN_SIZE..MAX_SIZE || height !in MIN_SIZE..MAX_SIZE) return fail("--width/--height: must be $MIN_SIZE to $MAX_SIZE")
     if (number < 1) return fail("--number: must be 1 or more")
     // Check the date before the slow part, with the same rule as the validator.
     if (!isRealDate(date)) return fail("--date: expected a real date as YYYY-MM-DD, got \"$date\"")
+    // One puzzle a day, dates go up with numbers: catch a clash now, not in a later `validate`.
+    earlier.filter { it.date >= date }.maxByOrNull { it.date }?.let { return fail("--date: $date must be after ${it.id} (${it.date})") }
+    published.filter { it.number > number && it.date <= date }.minByOrNull { it.date }?.let { return fail("--date: $date must be before ${it.id} (${it.date})") }
     val picture = o["picture"]?.let { if (it.equals("none", ignoreCase = true)) "none" else it }
     val pictureSize = o["picture-size"]?.let { v ->
         val m = Regex("""(\d{1,3})x(\d{1,3})""").matchEntire(v) ?: return fail("--picture-size: expected WIDTHxHEIGHT like 3x3, got \"$v\"")

@@ -1,41 +1,57 @@
 import { type CSSProperties, useCallback, useEffect, useMemo, useReducer, useState } from "react";
+import { Archive } from "./components/Archive";
 import { Grid } from "./components/Grid";
 import { Header } from "./components/Header";
 import { Keyboard, usePhysicalKeyboard } from "./components/Keyboard";
 import { Actions, ClueBar, SolutionStrip, Toast } from "./components/Parts";
 import { type Action, initialState, reduce } from "./game/state";
-import { formatDate, loadPuzzle, puzzleIdFrom } from "./puzzle/load";
+import { type ArchiveEntry, choosePuzzle, loadArchive, todayInSkopje } from "./puzzle/archive";
+import { formatDate, loadPuzzle } from "./puzzle/load";
 import { buildModel, type Model } from "./puzzle/model";
 import type { Puzzle } from "./puzzle/types";
 
-// `?p=0002` opens another puzzle; the archive (milestone 6) replaces this.
-const PUZZLE_ID = puzzleIdFrom(window.location.search);
-
 export default function App() {
+  const [archive, setArchive] = useState<ArchiveEntry[] | null>(null);
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [archiveOpen, setArchiveOpen] = useState(false);
 
   // Runs once after the first render — like LaunchedEffect(Unit) in Compose.
   useEffect(() => {
-    loadPuzzle(PUZZLE_ID).then(setPuzzle, (e: Error) => setError(e.message));
+    (async () => {
+      try {
+        const entries = await loadArchive();
+        setArchive(entries);
+        const choice = choosePuzzle(window.location.search, entries, todayInSkopje());
+        if (choice.kind === "open") setPuzzle(await loadPuzzle(choice.id));
+        else setMessage(choice.text);
+      } catch (e) {
+        setMessage((e as Error).message);
+      }
+    })();
   }, []);
+
+  const openArchive = useCallback(() => setArchiveOpen(true), []);
+  // No archive button until there is a list to show.
+  const onArchive = archive ? openArchive : undefined;
 
   return (
     <div className="app">
       {puzzle && puzzle.clues.length > 0 ? (
         // key: a different puzzle gets a fresh Game (and fresh state), like a new ViewModel per screen.
-        <Game key={puzzle.id} puzzle={puzzle} />
+        <Game key={puzzle.id} puzzle={puzzle} onArchive={onArchive} />
       ) : (
         <>
-          <Header onHelp={() => {}} />
-          <p className="note">{error ?? (puzzle ? "Оваа сложувалка нема прашања." : "Се вчитува…")}</p>
+          <Header onArchive={onArchive} />
+          <p className="note">{message ?? (puzzle ? "Оваа сложувалка нема прашања." : "Се вчитува…")}</p>
         </>
       )}
+      {archive && archiveOpen && <Archive entries={archive} current={puzzle?.id ?? null} onClose={() => setArchiveOpen(false)} />}
     </div>
   );
 }
 
-function Game({ puzzle }: { puzzle: Puzzle }) {
+function Game({ puzzle, onArchive }: { puzzle: Puzzle; onArchive?: () => void }) {
   const model = useMemo(() => {
     try {
       return buildModel(puzzle);
@@ -46,15 +62,15 @@ function Game({ puzzle }: { puzzle: Puzzle }) {
   if (!model) {
     return (
       <>
-        <Header onHelp={() => {}} />
+        <Header onArchive={onArchive} />
         <p className="note">Сложувалката {puzzle.id} е оштетена.</p>
       </>
     );
   }
-  return <Board puzzle={puzzle} model={model} />;
+  return <Board puzzle={puzzle} model={model} onArchive={onArchive} />;
 }
 
-function Board({ puzzle, model }: { puzzle: Puzzle; model: Model }) {
+function Board({ puzzle, model, onArchive }: { puzzle: Puzzle; model: Model; onArchive?: () => void }) {
   // useReducer = state + a pure reduce function (game/state.ts); dispatch(action) produces the next state.
   const [state, rawDispatch] = useReducer((s: ReturnType<typeof initialState>, a: Action) => reduce(model, s, a), model, initialState);
   const dispatch = useCallback((a: Action) => rawDispatch(a), []);
@@ -62,7 +78,7 @@ function Board({ puzzle, model }: { puzzle: Puzzle; model: Model }) {
 
   return (
     <div className="game" style={{ "--cols": model.width } as CSSProperties}>
-      <Header onHelp={() => dispatch({ type: "help" })} />
+      <Header onHelp={() => dispatch({ type: "help" })} onArchive={onArchive} />
       <div className="meta">
         Бр. {puzzle.number} · {formatDate(puzzle.date)}
       </div>

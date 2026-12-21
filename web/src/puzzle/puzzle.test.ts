@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import Ajv2020 from "ajv/dist/2020";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { formatDate, loadPuzzle, puzzleIdFrom } from "./load";
+import { formatDate, loadPuzzle } from "./load";
 import { SUPPORTED_FORMAT, type Puzzle } from "./types";
 
 const root = resolve(__dirname, "../../..");
@@ -14,7 +14,7 @@ const read = (dir: string, file: string) => JSON.parse(readFileSync(resolve(root
 
 describe("published puzzles", () => {
   const dir = "data/site/puzzles";
-  const files = jsonFiles(dir);
+  const files = jsonFiles(dir).filter((f) => f !== "index.json");
 
   it("there is at least one", () => expect(files.length).toBeGreaterThan(0));
 
@@ -28,6 +28,19 @@ describe("published puzzles", () => {
       expect(p.id).toBe(file.replace(".json", ""));
     });
   }
+});
+
+describe("index.json", () => {
+  const index = read("data/site/puzzles", "index.json");
+  it("matches the schema", () => {
+    const check = new Ajv2020({ allErrors: true }).compile(JSON.parse(readFileSync(resolve(root, "format/index.schema.json"), "utf8")));
+    check(index);
+    expect(check.errors ?? []).toEqual([]);
+  });
+  it("lists exactly the puzzle files", () => {
+    const files = jsonFiles("data/site/puzzles").filter((f) => f !== "index.json").sort();
+    expect(index.puzzles).toEqual(files.map((f) => read("data/site/puzzles", f)).map(({ id, number, date }) => ({ id, number, date })));
+  });
 });
 
 // Shared with the Kotlin tests (FormatTestDataTest.kt), so the schema and the validator can't drift apart.
@@ -67,16 +80,6 @@ describe("loadPuzzle", () => {
   it("reports a network failure in Macedonian", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("Failed to fetch"); }));
     await expect(loadPuzzle("0001")).rejects.toThrow("Нема врска");
-  });
-});
-
-describe("puzzleIdFrom", () => {
-  it("opens 0001 by default", () => expect(puzzleIdFrom("")).toBe("0001"));
-  it("reads ?p=", () => expect(puzzleIdFrom("?p=0002")).toBe("0002"));
-  it("ignores ids the format doesn't allow", () => {
-    expect(puzzleIdFrom("?p=../secret")).toBe("0001");
-    expect(puzzleIdFrom("?p=")).toBe("0001");
-    expect(puzzleIdFrom("?p=ABC")).toBe("0001");
   });
 });
 

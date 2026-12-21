@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "0003",
+  "number": 3,
+  "date": "2026-12-22",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "***##М#",
+    "***СНЕГ",
+    "***#И#Р",
+    "###СЕЛО",
+    "СВЕТ#ИМ",
+    "#Р#РАК#",
+    "ЧАША##М",
+    "#Т#ВОДА",
+    "ЧАС#ДОЛ"
+  ],
+  "clues": [
+    { "row": 0, "col": 3, "dir": "across", "start": "below", "text": "Бел, паѓа зимата" },
+    { "row": 0, "col": 4, "dir": "down", "start": "right", "text": "„... боли глава“" },
+    { "row": 0, "col": 4, "dir": "down", "text": "Заменка: „јас и ти“" },
+    { "row": 0, "col": 6, "dir": "down", "text": "Треска по молњата" },
+    { "row": 2, "col": 3, "dir": "down", "text": "Чувство пред опасност" },
+    { "row": 2, "col": 5, "dir": "down", "text": "Јунак во роман" },
+    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Сите земји заедно" },
+    { "row": 3, "col": 1, "dir": "down", "text": "Се отвора и затвора" },
+    { "row": 3, "col": 2, "dir": "across", "text": "Помало од град" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Кратко од „на нив“" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 5, "col": 2, "dir": "across", "text": "Оди наназад" },
+    { "row": 5, "col": 6, "dir": "down", "text": "Обратно од голем" },
+    { "row": 6, "col": 4, "dir": "down", "text": "Предлог: ... утре" },
+    { "row": 6, "col": 5, "dir": "down", "text": "Музичка нота, прва" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Шеесет минути" },
+    { "row": 7, "col": 2, "dir": "across", "text": "Течност без боја" },
+    { "row": 8, "col": 3, "dir": "across", "text": "Низина меѓу ридови" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 0, "width": 3, "height": 3, "file": "chasha.svg", "alt": "Чаша вода", "credit": "Skandi" }
+  ]
+}

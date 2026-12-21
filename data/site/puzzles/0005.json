@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "0005",
+  "number": 5,
+  "date": "2026-12-24",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "####***",
+    "ДЕДО***",
+    "#ЖЕД***",
+    "##НАД#В",
+    "АХ###ЛИ",
+    "##ОБЛАК",
+    "УМ#РЕ##",
+    "#И#ЕДЕН",
+    "ПРАГ#ЈА"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Татко на таткото" },
+    { "row": 0, "col": 1, "dir": "down", "text": "Животно со бодли" },
+    { "row": 0, "col": 2, "dir": "down", "text": "Обратно од ноќ" },
+    { "row": 0, "col": 3, "dir": "down", "text": "Свечена песна" },
+    { "row": 2, "col": 0, "dir": "across", "text": "Желба за вода" },
+    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Извик на воздишка" },
+    { "row": 3, "col": 1, "dir": "across", "text": "Предлог: ... градот" },
+    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Силен глас" },
+    { "row": 3, "col": 5, "dir": "down", "text": "Музичка нота, по сол" },
+    { "row": 4, "col": 2, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 4, "col": 3, "dir": "down", "text": "Рид" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Прашална честица" },
+    { "row": 4, "col": 4, "dir": "down", "text": "Смрзната вода" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Разум, памет" },
+    { "row": 5, "col": 1, "dir": "down", "text": "Обратно од војна" },
+    { "row": 6, "col": 2, "dir": "across", "text": "Музичка нота, по до" },
+    { "row": 6, "col": 5, "dir": "down", "text": "Повик кон другар" },
+    { "row": 6, "col": 6, "dir": "down", "text": "Предлог: ... масата" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "На влезот од вратата" },
+    { "row": 7, "col": 2, "dir": "across", "text": "Најмал природен број" },
+    { "row": 8, "col": 4, "dir": "across", "text": "„... видов неа“" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "oblak.svg", "alt": "Облак и сонце", "credit": "Skandi" }
+  ]
+}

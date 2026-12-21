@@ -23,11 +23,12 @@ export interface KeyPress {
   metaKey?: boolean;
   altKey?: boolean;
   onButton?: boolean; // focus is on a button
+  inDialog?: boolean; // the archive is open over the game
 }
 
 /** Maps a physical key press to a game action, or undefined to let the browser handle it. */
 export function actionForKey(e: KeyPress): Action | undefined {
-  if (e.ctrlKey || e.metaKey || e.altKey) return undefined;
+  if (e.inDialog || e.ctrlKey || e.metaKey || e.altKey) return undefined;
   // Tab always moves focus (keyboard users must reach the buttons). On a focused button, Enter/Space press it.
   if (e.key === "Tab") return undefined;
   if (e.onButton && (e.key === "Enter" || e.key === " ")) return undefined;
@@ -51,7 +52,7 @@ export function usePhysicalKeyboard(dispatch: (a: Action) => void) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const onButton = e.target instanceof HTMLElement && e.target.closest("button") !== null;
-      const action = actionForKey({ key: e.key, code: e.code, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey, onButton });
+      const action = actionForKey({ key: e.key, code: e.code, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey, onButton, inDialog: document.querySelector("dialog[open]") !== null });
       if (action) {
         e.preventDefault();
         dispatch(action);

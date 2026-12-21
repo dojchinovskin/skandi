@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "0006",
+  "number": 6,
+  "date": "2026-12-25",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "***#У#А",
+    "***#МАК",
+    "***О##О",
+    "#Л#ДОМ#",
+    "ЛЕН#ВИД",
+    "#ТЕЧЕ#Е",
+    "ПО##НОВ",
+    "##ЛА#РЕ",
+    "ПРИ#ПЕТ"
+  ],
+  "clues": [
+    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Разум, памет" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Сврзник за услов" },
+    { "row": 1, "col": 3, "dir": "across", "text": "Што е на сликата?", "highlight": true },
+    { "row": 1, "col": 3, "dir": "down", "text": "Предлог: ... утре" },
+    { "row": 2, "col": 4, "dir": "down", "text": "Машко од овцата" },
+    { "row": 2, "col": 5, "dir": "down", "text": "Кратко од „на мене“" },
+    { "row": 3, "col": 0, "dir": "down", "start": "right", "text": "Годишно време на жега" },
+    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Растение од кое се ткае" },
+    { "row": 3, "col": 2, "dir": "across", "text": "Куќа, огниште" },
+    { "row": 3, "col": 2, "dir": "down", "text": "Одречен одговор" },
+    { "row": 3, "col": 6, "dir": "down", "text": "Број по осум" },
+    { "row": 4, "col": 3, "dir": "across", "text": "Сетило за гледање" },
+    { "row": 5, "col": 0, "dir": "across", "text": "Што прави реката?" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Предлог: ... ручекот" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Работи со плуг" },
+    { "row": 6, "col": 2, "dir": "down", "text": "Прашална честица" },
+    { "row": 6, "col": 3, "dir": "across", "text": "Обратно од стар" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Предлог: ... крајот" },
+    { "row": 7, "col": 1, "dir": "across", "text": "Музичка нота, по сол" },
+    { "row": 7, "col": 4, "dir": "across", "text": "Музичка нота, по до" },
+    { "row": 8, "col": 3, "dir": "across", "text": "Број по четири" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 0, "width": 3, "height": 3, "file": "mak.svg", "alt": "Црвен мак", "credit": "Skandi" }
+  ]
+}

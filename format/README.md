@@ -106,6 +106,8 @@ Rules for the folder (checked by `validate data/site/puzzles`):
 3. `index.json` has exactly the puzzles in the folder, with the same `id`, `number` and `date`, sorted by
    number.
 
+`index.schema.json` checks the shape of the file; the website's tests use it.
+
 The website shows only puzzles dated today or earlier (Skopje time) and opens the newest of those, so a batch
 generated ahead of time comes out one a day without a new deploy. Future puzzles are still downloadable by
 anyone who guesses the file name; this is a hobby site, not a vault.

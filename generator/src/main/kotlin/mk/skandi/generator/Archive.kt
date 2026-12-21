@@ -54,7 +54,7 @@ fun checkArchive(puzzles: List<Puzzle>, indexText: String?): List<String> {
     }
     val expected = indexOf(puzzles)
     when {
-        indexText == null -> errors += "$INDEX_FILE is missing; run: generate writes it, or `index <folder>`"
+        indexText == null -> errors += "$INDEX_FILE is missing; create it with `index <folder>`"
         else -> try {
             val actual = parseIndex(indexText)
             if (actual != expected) errors += "$INDEX_FILE doesn't match the puzzle files; rebuild it with `index <folder>`"
