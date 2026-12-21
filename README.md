@@ -7,10 +7,10 @@ offline by a Kotlin tool and published as JSON; the website only plays them. See
 
 | Folder | What |
 |---|---|
-| `format/` | The puzzle JSON format (`README.md`) and its JSON Schema. The only contract between the two parts. |
-| `generator/` | Kotlin command-line tool (Gradle): `generate` builds puzzles from the word list; `validate` and `words-check` check files. |
+| `format/` | The puzzle and archive JSON formats (`README.md`) and their JSON Schemas. The only contract between the two parts. |
+| `generator/` | Kotlin command-line tool (Gradle): `generate` builds puzzles from the word list; `validate` and `words-check` check files; `index` rebuilds the archive list. |
 | `web/` | The website: TypeScript + React + Vite. |
-| `data/site/` | Published files, served as-is by the website: `puzzles/*.json`, `pictures/*`. |
+| `data/site/` | Published files, served as-is by the website: `puzzles/*.json` (with `index.json`, the archive list), `pictures/*`. |
 | `data/words/` | The word list the generator picks answers and clues from (`words.tsv`, format in its `README.md`). Not published. |
 | `demo/` | The approved static design demo (milestone 0). |
 
@@ -24,8 +24,10 @@ cd generator
 ./gradlew build                                  # Windows: gradlew.bat build
 ./gradlew run --args="validate data/site/puzzles/0001.json"
 ./gradlew run --args="words-check data/words/words.tsv"   # errors, warnings, words per length
-./gradlew run --args="generate --seed 11 --number 3"        # preview a new 7×9 puzzle with a picture
-./gradlew run --args="generate --seed 11 --number 3 --out data/site/puzzles/0003.json"
+./gradlew run --args="generate --seed 11"                   # preview a new 7×9 puzzle with a picture
+# Publish the next puzzle: number from the file name, date = first free day, index.json updated
+./gradlew run --args="generate --out data/site/puzzles/0010.json"
+./gradlew run --args="index data/site/puzzles"              # after deleting or editing a puzzle by hand
 ./gradlew run --args="help"                                 # all options
 
 # Website

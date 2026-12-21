@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "0004",
+  "number": 4,
+  "date": "2026-12-23",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "#К##Ш#Л",
+    "#ЛА#ТРИ",
+    "ДУХ#О#В",
+    "#Ч#М#НА",
+    "С#ТЕ#ОД",
+    "Е#Е#ОСА",
+    "#ЕЖ#***",
+    "#ВОЗ***",
+    "ДЕКА***"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Што е на сликата?", "highlight": true },
+    { "row": 0, "col": 2, "dir": "down", "text": "Извик на воздишка" },
+    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Прашален збор за нешто" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Поле со трева" },
+    { "row": 1, "col": 0, "dir": "across", "text": "Музичка нота, по сол" },
+    { "row": 1, "col": 0, "dir": "across", "start": "below", "text": "Душа, свест" },
+    { "row": 1, "col": 3, "dir": "across", "text": "Број по два" },
+    { "row": 2, "col": 3, "dir": "down", "text": "„... боли глава“" },
+    { "row": 2, "col": 5, "dir": "down", "text": "Орган за мирис" },
+    { "row": 3, "col": 0, "dir": "down", "text": "Повратна заменка" },
+    { "row": 3, "col": 2, "dir": "down", "text": "Обратно од лесен" },
+    { "row": 3, "col": 4, "dir": "across", "text": "Предлог: ... масата" },
+    { "row": 4, "col": 1, "dir": "across", "text": "„... сакам“" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Предлог за потекло" },
+    { "row": 5, "col": 1, "dir": "down", "text": "„... го, тука е!“" },
+    { "row": 5, "col": 3, "dir": "across", "text": "Инсект што боцка" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Животно со бодли" },
+    { "row": 6, "col": 3, "dir": "down", "text": "Предлог: ... тебе" },
+    { "row": 7, "col": 0, "dir": "across", "text": "Се вози по шини" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Сврзник: „Знам ... е тука“" }
+  ],
+  "pictures": [
+    { "row": 6, "col": 4, "width": 3, "height": 3, "file": "kluch.svg", "alt": "Златен клуч", "credit": "Skandi" }
+  ]
+}

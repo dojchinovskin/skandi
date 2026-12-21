@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skandi archive list, format 1 (data/site/puzzles/index.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "puzzles"],
+  "properties": {
+    "format": { "const": 1 },
+    "puzzles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "number", "date"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9]{4}$" },
+          "number": { "type": "integer", "minimum": 1 },
+          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        }
+      }
+    }
+  }
+}

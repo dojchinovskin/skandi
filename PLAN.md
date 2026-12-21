@@ -37,10 +37,10 @@ and plays them.
 
 ## Repo layout
 - `format/` — puzzle JSON format v1: `README.md` (fields + grid rules) and `puzzle.schema.json`.
-- `generator/` — Kotlin CLI (Gradle 9.1 wrapper, Kotlin 2.2, JDK 17+; CI tests JDK 17 and 25). Commands `generate`, `validate` and `words-check`.
+- `generator/` — Kotlin CLI (Gradle 9.1 wrapper, Kotlin 2.2, JDK 17+; CI tests JDK 17 and 25). Commands `generate`, `validate`, `index` and `words-check`.
   Uses only the kotlinx-serialization JSON *tree* API (no compiler plugin) and JUnit 4 for tests.
 - `web/` — TypeScript + React + Vite site (Node 22.12+). Vitest checks puzzles against the schema.
-- `data/site/` — published files served at the site root: `puzzles/NNNN.json`, `pictures/*`.
+- `data/site/` — published files served at the site root: `puzzles/NNNN.json`, `puzzles/index.json`, `pictures/*`.
   The word list lives in `data/words/`, outside the published folder.
 - `.github/workflows/build.yml` — builds and tests both parts on every push to `main` and every PR.
 - `CLAUDE.md` — project rules for the coding agent. `README.md` — how to run things.
@@ -139,6 +139,24 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
     fresh run (would break CI on the first new word), a stack trace on a huge `--picture-size`, `--picture-size`
     silently ignored with `--picture none`, `NONE` not accepted, README example that overwrote 0002.
 
+- 2026-11-16 (late): PR #7 merged. Owner gave the green light for milestone 6 and chose: **one puzzle per day**
+  (the site shows puzzles dated today or earlier, Skopje time, and opens today's) and **7 new puzzles**.
+- 2026-12-21: Milestone 6 finished on branch `m6-archive`:
+  - Format: `data/site/puzzles/index.json` lists the puzzles; folder rules in `format/README.md`,
+    `format/index.schema.json`. `validate <folder>` checks them, `index <folder>` rebuilds the file.
+  - `generate`: number from the `--out` file name; date defaults to the first free day (after the newest
+    puzzle, never in the past); a date that clashes with a neighbour is refused; `--avoid N` (default 3)
+    skips 3+ letter answers of the last N puzzles; index.json is rewritten.
+  - Puzzles 0003–0009, dated 2026-12-22 to 12-28 (first planned for 11-18 to 11-24), seeds 33, 44 … 99.
+  - Site: opens the newest puzzle that is out; calendar button in the header opens „Архива“ (a native
+    `<dialog>` over the game, so the half-solved grid stays); `?p=` opens one puzzle, a future one says when
+    it comes out.
+  - 109 Kotlin tests, 87 web tests. All seven new puzzles solved to the win in Chrome.
+  - PR #8. Independent review: merge after fixes. Fixed: an unreadable puzzle file was silently left out of
+    the index and its date reused; `--picture` failed when its word was recently used; focus after closing the
+    archive; English error on a malformed index; `validate folder/*.json`.
+- Owner is short on time: keep reports to what's done and what needs him.
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
@@ -147,7 +165,9 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 - Picture position: only the four corners so far; magazines also put pictures along an edge.
 - Bigger grids are slow near the time limit (9×11 ~9 s here, 10×12 ~30 s); the limit is 60 s, so a slower
   laptop may give up where this machine doesn't. Try another seed.
-- Variety across puzzles (milestone 6): avoid answers used in the last few puzzles.
+- Variety: answers of 3+ letters aren't reused within 3 puzzles, but 2-letter ones repeat a lot (ЛА and ЛИ are
+  each in most of 0003–0009). Fix with more words, or a limit on 2-letter repeats.
+- Some long clues in split cells are slightly clipped (e.g. in 0004, 0006, 0007, 0008); the clue bar shows them in full.
 - Clue length: on small phones (320px) clue cells are ~37px wide, and words longer than ~8 letters break
   mid-word (browsers can't hyphenate Macedonian). The generator (milestone 4) should prefer short clue words,
   or we add soft hyphens to long words in the word list. `words-check` warns about such words; it rejects
@@ -166,9 +186,10 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 ## Next session
 1. `git pull`, open the folder in Claude, and ask it to read `PLAN.md`.
-2. Owner keeps reviewing `data/words/words.tsv` and adding words, especially 3–5 letters.
-3. Owner reviews the milestone 5 PR (play https://dojchinovskin.github.io/skandi/?p=0002 after merge), then
-   milestone 6 (puzzle archive: list of puzzles, pick one, deploy several).
+2. Owner reviews and merges the milestone 6 PR.
+3. Puzzles run out after 2026-12-28 (the site then keeps showing the last one): generate the next batch
+   from 0010.
+4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; milestone 7 when agreed.
    Note: in Claude's cloud workspace `gh` works only through the REST API (`gh api ...`), not `gh pr ...`.
    Maven/Gradle downloads are blocked there too: compile and test the Kotlin code with the Kotlin compiler
    bundled in /opt/gradle/lib (kotlin-compiler-embeddable, kotlinx-serialization-json, junit, annotations jars);

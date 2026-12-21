@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "0009",
+  "number": 9,
+  "date": "2026-12-28",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "##Ц#К##",
+    "ВИЕ#ОРО",
+    "##Л#ЛЕБ",
+    "ОД#ДА#Л",
+    "#ОКО#ЛА",
+    "#Ж##ВИК",
+    "ЕДЕН***",
+    "##ВО***",
+    "ОВЕС***"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Учтиво „ти“" },
+    { "row": 0, "col": 1, "dir": "down", "start": "right", "text": "Она кон што се стремиме" },
+    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Возило на четири тркала" },
+    { "row": 0, "col": 5, "dir": "down", "text": "Музичка нота, по до" },
+    { "row": 0, "col": 6, "dir": "down", "text": "Што е на сликата?", "highlight": true },
+    { "row": 1, "col": 3, "dir": "across", "text": "Народен танц во коло" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Предлог: ... утре" },
+    { "row": 2, "col": 1, "dir": "down", "text": "Паѓа од облаците" },
+    { "row": 2, "col": 3, "dir": "across", "text": "Се пече во фурна" },
+    { "row": 2, "col": 3, "dir": "down", "text": "Музичка нота, прва" },
+    { "row": 3, "col": 2, "dir": "across", "text": "Потврден одговор" },
+    { "row": 3, "col": 5, "dir": "down", "text": "Прашална честица" },
+    { "row": 4, "col": 0, "dir": "across", "text": "Јамка во мрежа" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Музичка нота, по сол" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Најмал природен број" },
+    { "row": 5, "col": 2, "dir": "down", "text": "„... го, тука е!“" },
+    { "row": 5, "col": 3, "dir": "across", "text": "Силен глас" },
+    { "row": 5, "col": 3, "dir": "down", "text": "Орган за мирис" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Храна за коњите" },
+    { "row": 7, "col": 1, "dir": "across", "text": "Предлог: ... куќата" }
+  ],
+  "pictures": [
+    { "row": 6, "col": 4, "width": 3, "height": 3, "file": "oblak.svg", "alt": "Облак и сонце", "credit": "Skandi" }
+  ]
+}

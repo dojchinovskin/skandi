@@ -13,6 +13,9 @@ describe("physical keyboard", () => {
     expect(actionForKey({ key: "c", code: "KeyC", ctrlKey: true })).toBeUndefined();
     expect(actionForKey({ key: "r", code: "KeyR", metaKey: true })).toBeUndefined();
   });
+  it("nothing reaches the game while the archive is open", () => {
+    for (const key of ["љ", "Backspace", "ArrowDown", "Enter"]) expect(actionForKey({ key, code: "", inDialog: true })).toBeUndefined();
+  });
   it("Enter goes to the next answer, Shift+Enter back; Tab is left to the browser", () => {
     expect(actionForKey({ key: "Enter", code: "Enter" })).toEqual({ type: "nextEntry", step: 1 });
     expect(actionForKey({ key: "Enter", code: "Enter", shiftKey: true })).toEqual({ type: "nextEntry", step: -1 });

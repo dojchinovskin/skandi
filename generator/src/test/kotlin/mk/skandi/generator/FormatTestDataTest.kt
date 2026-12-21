@@ -72,7 +72,15 @@ class CliTest {
 
     @Test fun `valid puzzle passes`() = assertTrue(validateCommand(listOf(site().path)))
 
-    @Test fun `folder of puzzles passes`() = assertTrue(validateCommand(listOf(site().parent)))
+    @Test fun `folder needs an up-to-date index`() {
+        val folder = site().parentFile
+        assertFalse("no index.json", validateCommand(listOf(folder.path)))
+        assertTrue(indexCommand(listOf(folder.path)))
+        assertTrue(validateCommand(listOf(folder.path)))
+        assertTrue("index.json named by a shell glob", validateCommand(folder.listFiles()!!.map { it.path }))
+        File(folder, INDEX_FILE).writeText(indexToJson(emptyList()))
+        assertFalse("puzzle not listed", validateCommand(listOf(folder.path)))
+    }
 
     @Test fun `id must match file name`() = assertFalse(validateCommand(listOf(site(id = "0002").path)))
 
