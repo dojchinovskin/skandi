@@ -43,6 +43,9 @@ export function choosePuzzle(search: string, entries: ArchiveEntry[], today: str
   return newest ? { kind: "open", id: newest.id } : { kind: "message", text: "Сè уште нема објавени сложувалки." };
 }
 
+const isEntry = (e: Partial<ArchiveEntry> | null) =>
+  typeof e?.id === "string" && typeof e.number === "number" && typeof e.date === "string";
+
 /** Fetches index.json. Error messages are in Macedonian because the page shows them. */
 export async function loadArchive(): Promise<ArchiveEntry[]> {
   let res: Response;
@@ -52,6 +55,6 @@ export async function loadArchive(): Promise<ArchiveEntry[]> {
     throw new Error("Нема врска. Провери го интернетот и обиди се повторно.");
   }
   const data = res.ok ? await res.json().catch(() => null) : null;
-  if (data?.format !== SUPPORTED_FORMAT || !Array.isArray(data.puzzles)) throw new Error("Архивата не може да се вчита.");
+  if (data?.format !== SUPPORTED_FORMAT || !Array.isArray(data.puzzles) || !data.puzzles.every(isEntry)) throw new Error("Архивата не може да се вчита.");
   return data.puzzles as ArchiveEntry[];
 }

@@ -16,7 +16,7 @@ Usage:
 
 Options for generate:
   --width N, --height N   grid size (default 7 × 9)
-  --seed N                the same seed always gives the same puzzle (default: random)
+  --seed N                the same seed, words and avoided answers give the same puzzle (default: random)
   --number N              puzzle number; the id is the number with 4 digits, e.g. 0002
                           (default: from the --out file name, else 1)
   --date YYYY-MM-DD       the day the puzzle comes out (default: the first free day: the day after the
@@ -57,6 +57,8 @@ fun validateCommand(paths: List<String>): Boolean {
         val f = File(path)
         when {
             f.isDirectory -> puzzleFiles(f).also { folders += f }
+            // `validate folder/*.json` also names index.json; it isn't a puzzle and is checked with the folder.
+            f.isFile && f.name == INDEX_FILE -> { println("SKIP  ${f.path} (give the folder to check it)"); emptyList() }
             f.isFile -> listOf(f)
             else -> { System.err.println("$path: not found"); return false }
         }
@@ -108,7 +110,7 @@ fun indexCommand(args: List<String>): Boolean {
         System.err.println("index: give one puzzles folder, e.g. data/site/puzzles")
         return false
     }
-    val entries = writeIndex(folder)
+    val entries = try { writeIndex(folder) } catch (e: FormatException) { System.err.println(e.message); return false }
     println("Wrote ${File(folder, INDEX_FILE).path} (${entries.size} puzzles)")
     return true
 }
@@ -200,9 +202,11 @@ fun generateCommand(args: List<String>): Boolean {
     val avoid = int("avoid", 3) ?: return false
     if (avoid < 0) return fail("--avoid: must be 0 or more")
     // The puzzles already in the --out folder: for the date and for answers to avoid.
-    val published = out?.absoluteFile?.parentFile?.takeIf { it.isDirectory }?.let(::puzzleFiles).orEmpty()
-        .mapNotNull { runCatching { parsePuzzle(it.readText()) }.getOrNull() }
-        .sortedBy { it.number }
+    val published = try {
+        out?.absoluteFile?.parentFile?.takeIf { it.isDirectory }?.let(::readPuzzles).orEmpty().sortedBy { it.number }
+    } catch (e: FormatException) {
+        return fail("${e.message}; fix or delete it first")
+    }
     val earlier = published.filter { it.number < number }
     val seed = o["seed"]?.let { it.toLongOrNull() ?: return fail("--seed: expected a number, got \"$it\"") } ?: Random().nextLong()
     val date = o["date"] ?: nextDate(earlier, LocalDate.now(SKOPJE))
@@ -239,7 +243,8 @@ fun generateCommand(args: List<String>): Boolean {
     // 2-letter words (prepositions, pronouns) may repeat; there are too few to avoid.
     val recent = earlier.takeLast(avoid)
     val avoided = recent.flatMap { p -> p.entries().map { it.answer } }.filter { it.length >= 3 }.toSet()
-    val words = list.words.filter { it.answer !in avoided }
+    // A picture asked for by name wins over avoiding its word.
+    val words = list.words.filter { it.answer !in avoided || (picture != null && it.picture == picture) }
     if (recent.isNotEmpty()) println("Avoiding ${avoided.size} answers used in ${recent.joinToString { it.id }}")
 
     val request = GenerateRequest(

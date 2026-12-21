@@ -55,6 +55,7 @@ describe("loadArchive", () => {
   });
   it("reports a missing, broken or unknown file in Macedonian", async () => {
     for (const [body, ok] of [[() => null, false], [() => null, true], [() => ({ format: 2, puzzles: [] }), true], [() => ({ format: 1 }), true],
+      [() => ({ format: 1, puzzles: [null] }), true], [() => ({ format: 1, puzzles: [{ id: "0001" }] }), true],
       [() => { throw new SyntaxError("bad"); }, true]] as [() => unknown, boolean][]) {
       respond(body, ok);
       await expect(loadArchive()).rejects.toThrow("Архивата не може");

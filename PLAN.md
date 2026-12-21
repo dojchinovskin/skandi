@@ -151,7 +151,11 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
   - Site: opens the newest puzzle that is out; calendar button in the header opens „Архива“ (a native
     `<dialog>` over the game, so the half-solved grid stays); `?p=` opens one puzzle, a future one says when
     it comes out.
-  - 107 Kotlin tests, 87 web tests. All seven new puzzles solved to the win in Chrome.
+  - 109 Kotlin tests, 87 web tests. All seven new puzzles solved to the win in Chrome.
+  - PR #8. Independent review: merge after fixes. Fixed: an unreadable puzzle file was silently left out of
+    the index and its date reused; `--picture` failed when its word was recently used; focus after closing the
+    archive; English error on a malformed index; `validate folder/*.json`.
+- Owner is short on time: keep reports to what's done and what needs him.
 
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,

@@ -16,6 +16,8 @@ export function Archive({ entries, current, onClose }: { entries: ArchiveEntry[]
   // Only when it really closed: in development StrictMode runs the effect twice (open, close, open), and
   // the close event of the first round arrives while the dialog is open again.
   const onCloseEvent = () => { if (!ref.current?.open) onClose(); };
+  // Close natively, so the browser returns focus to the calendar button; onCloseEvent then tells the app.
+  const close = () => ref.current?.close();
   // Read the clock on every opening, so a tab left open overnight lists the new puzzle.
   const today = todayInSkopje();
   const puzzles = visiblePuzzles(entries, today);
@@ -24,7 +26,7 @@ export function Archive({ entries, current, onClose }: { entries: ArchiveEntry[]
     <dialog ref={ref} className="archive" aria-labelledby="archive-title" onClose={onCloseEvent}>
       <div className="archive-bar">
         <h2 id="archive-title">Архива</h2>
-        <button className="icon-btn" onClick={onClose} aria-label="Затвори">
+        <button className="icon-btn" onClick={close} aria-label="Затвори">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
@@ -37,7 +39,7 @@ export function Archive({ entries, current, onClose }: { entries: ArchiveEntry[]
             {/* Plain links: the address can be shared, and the browser's back button works. The open puzzle
                 isn't a link, since reloading it would clear the grid. */}
             {p.id === current ? (
-              <button className="archive-row" aria-current="page" onClick={onClose}>
+              <button className="archive-row" aria-current="page" onClick={close}>
                 <Row entry={p} note="Отворена" />
               </button>
             ) : (

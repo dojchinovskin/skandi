@@ -26,7 +26,7 @@ fun indexToJson(entries: List<IndexEntry>): String {
 fun parseIndex(text: String): List<IndexEntry> {
     val root = runCatching { Json.parseToJsonElement(text) }.getOrNull() as? JsonObject
         ?: throw FormatException("$INDEX_FILE: not a JSON object")
-    if ((root["format"] as? JsonPrimitive)?.intOrNull != 1) throw FormatException("$INDEX_FILE: format must be 1")
+    if ((root["format"] as? JsonPrimitive)?.takeIf { !it.isString }?.intOrNull != 1) throw FormatException("$INDEX_FILE: format must be 1")
     if (root.keys != setOf("format", "puzzles")) throw FormatException("$INDEX_FILE: only \"format\" and \"puzzles\" allowed")
     val list = root["puzzles"] as? JsonArray ?: throw FormatException("$INDEX_FILE: puzzles must be an array")
     return list.mapIndexed { i, e ->
@@ -69,10 +69,14 @@ fun checkArchive(puzzles: List<Puzzle>, indexText: String?): List<String> {
 fun puzzleFiles(folder: File): List<File> =
     folder.listFiles { f -> f.extension == "json" && f.name != INDEX_FILE }.orEmpty().sortedBy { it.name }
 
-/** Rewrites [folder]/index.json from the puzzle files; unreadable files are skipped (validate reports them). */
+/** Every puzzle in a folder; throws [FormatException] naming the file if one is unreadable. */
+fun readPuzzles(folder: File): List<Puzzle> = puzzleFiles(folder).map {
+    try { parsePuzzle(it.readText()) } catch (e: FormatException) { throw FormatException("${it.path} is unreadable: ${e.message}") }
+}
+
+/** Rewrites [folder]/index.json from the puzzle files; throws [FormatException] rather than leave one out. */
 fun writeIndex(folder: File): List<IndexEntry> {
-    val puzzles = puzzleFiles(folder).mapNotNull { runCatching { parsePuzzle(it.readText()) }.getOrNull() }
-    val entries = indexOf(puzzles)
+    val entries = indexOf(readPuzzles(folder))
     File(folder, INDEX_FILE).writeText(indexToJson(entries))
     return entries
 }

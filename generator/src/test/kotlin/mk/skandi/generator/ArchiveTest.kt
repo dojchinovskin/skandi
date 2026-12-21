@@ -48,6 +48,7 @@ class ArchiveTest {
     @Test fun `index with the wrong shape is rejected`() {
         for (bad in listOf(
             "[]",
+            """{"format": "1", "puzzles": []}""",
             """{"format": 2, "puzzles": []}""",
             """{"format": 1}""",
             """{"format": 1, "puzzles": [], "extra": 1}""",
@@ -99,6 +100,24 @@ class ArchiveCliTest {
         assertFalse(generateInto(f, "0001.json", "--date", "2099-01-10"))
         assertEquals(listOf("0002.json"), puzzleFiles(f).map { it.name })
         assertTrue(generateInto(f, "0001.json", "--date", "2099-01-09"))
+    }
+
+    @Test fun `an unreadable puzzle stops generate and index instead of being left out`() {
+        val f = folder()
+        assertTrue(generateInto(f, "0001.json", "--date", "2099-01-01"))
+        val index = File(f, INDEX_FILE).readText()
+        File(f, "0002.json").writeText("{")
+        assertFalse(generateInto(f, "0003.json"))
+        assertFalse(File(f, "0003.json").exists())
+        assertFalse(indexCommand(listOf(f.path)))
+        assertEquals(index, File(f, INDEX_FILE).readText())
+    }
+
+    @Test fun `a picture asked for by name may repeat`() {
+        val f = folder()
+        assertTrue(generateInto(f, "0001.json", "--date", "2099-01-01", "--picture", "oblak.svg"))
+        assertTrue(generateInto(f, "0002.json", "--picture", "oblak.svg"))
+        assertEquals(setOf("ОБЛАК"), longAnswers(read(f, "0001.json")) intersect longAnswers(read(f, "0002.json")))
     }
 
     @Test fun `index needs one folder`() {

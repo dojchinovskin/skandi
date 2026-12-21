@@ -77,6 +77,7 @@ class CliTest {
         assertFalse("no index.json", validateCommand(listOf(folder.path)))
         assertTrue(indexCommand(listOf(folder.path)))
         assertTrue(validateCommand(listOf(folder.path)))
+        assertTrue("index.json named by a shell glob", validateCommand(folder.listFiles()!!.map { it.path }))
         File(folder, INDEX_FILE).writeText(indexToJson(emptyList()))
         assertFalse("puzzle not listed", validateCommand(listOf(folder.path)))
     }
