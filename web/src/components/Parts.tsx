@@ -33,12 +33,19 @@ export function SolutionStrip({ model, state }: { model: Model; state: GameState
 }
 
 export function Actions({ state, dispatch }: { state: GameState; dispatch: (a: Action) => void }) {
+  if (state.solved) {
+    return (
+      <div className="actions">
+        <button className="btn" onClick={() => dispatch({ type: "restart" })}>Почни одново</button>
+      </div>
+    );
+  }
   return (
     <div className="actions">
-      <button className="btn" disabled={state.solved} onClick={() => dispatch({ type: "reveal" })}>
+      <button className="btn" onClick={() => dispatch({ type: "reveal" })}>
         Откриј буква
       </button>
-      <button className="btn" disabled={state.solved} onClick={() => dispatch({ type: "check" })}>
+      <button className="btn" onClick={() => dispatch({ type: "check" })}>
         Провери
       </button>
     </div>

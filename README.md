@@ -26,7 +26,7 @@ cd generator
 ./gradlew run --args="words-check data/words/words.tsv"   # errors, warnings, words per length
 ./gradlew run --args="generate --seed 11"                   # preview a new 7×9 puzzle with a picture
 # Publish the next puzzle: number from the file name, date = first free day, index.json updated
-./gradlew run --args="generate --out data/site/puzzles/0010.json"
+./gradlew run --args="generate --out data/site/puzzles/0024.json"
 ./gradlew run --args="index data/site/puzzles"              # after deleting or editing a puzzle by hand
 ./gradlew run --args="help"                                 # all options
 

@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; }
 .app {
   max-width: 500px; margin: 0 auto; min-height: 100%;
   display: flex; flex-direction: column; align-items: center; gap: 14px;
-  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
 }
 
 header { width: 100vw; border-bottom: 1px solid var(--line); display: flex; justify-content: center; }
@@ -95,7 +95,8 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 .letter.wrong .ch { color: var(--bad); }
 .letter.wrong::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: 12%; height: 2px; background: var(--bad); border-radius: 1px; }
 .letter.revealed .ch { color: var(--reveal); }
-.letter.solved { background: var(--ok); color: #fff; animation: flip .45s ease both; animation-delay: calc(var(--flip, 0) * 35ms); }
+.letter.solved { background: var(--ok); color: #fff; }
+.letter.flip { animation: flip .45s ease both; animation-delay: calc(var(--flip, 0) * 35ms); }
 .letter.solved .ch { color: #fff; }
 @keyframes pop { from { transform: scale(.7); } to { transform: scale(1); } }
 @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
@@ -112,7 +113,7 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 .clue-part:has(.arr.d) { padding-bottom: 7px; }
 .clue-part:has(.bent.r) { padding-right: 11px; } /* bent arrows are wider */
 .clue-part:has(.bent.b) { padding-bottom: 11px; }
-.clue.split .clue-part { font-size: calc(var(--cell-w) * 0.13); }
+.clue.split .clue-part { flex: 0 0 50%; font-size: calc(var(--cell-w) * 0.13); }
 .clue.split .clue-part + .clue-part { border-top: 1px solid var(--line); }
 .clue-part.hot { background: var(--word); color: var(--fg); }
 .arr { position: absolute; width: 0; height: 0; border: 4px solid transparent; }
@@ -121,6 +122,13 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 .bent { position: absolute; width: 9px; height: 9px; color: var(--line-strong); }
 .bent.b { bottom: 0; left: calc(50% - 4.5px); } /* answer starts below, runs right */
 .bent.r { right: 0; top: calc(50% - 4.5px); }   /* answer starts right, runs down */
+
+/* Half a cell is low: the bent arrow goes to the corner, beside the last line instead of under it */
+.clue.split .clue-part:has(.bent.b) { padding-bottom: 5px; }
+.clue.split .bent.b { left: 0; }
+/* A long clue in a split cell: three lines fit once the padding and line spacing go */
+.clue.split .clue-part.tight, .clue.split .clue-part.tight:has(.bent.b) { line-height: 1; padding-top: 0; padding-bottom: 0; }
+.clue.split .clue-part.tight:has(.arr.d) { padding-bottom: 4px; }
 
 .pic { overflow: hidden; }
 .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -137,11 +145,12 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
   font-size: 0.82rem; font-weight: 600; height: 34px; padding: 0 12px; border-radius: 4px; cursor: pointer;
   border: 1px solid var(--line-strong); background: var(--bg);
 }
-.btn:hover:not(:disabled) { background: var(--clue-bg); }
-.btn:disabled { opacity: .45; cursor: default; }
+.btn:hover { background: var(--clue-bg); }
 
 /* On-screen keyboard */
-.kb { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 4px; }
+.kb { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding: 6px 0 max(8px, env(safe-area-inset-bottom, 0px));
+  width: calc(100% + 16px); padding-inline: 8px; /* covers the grid's border too */
+}
 .kb .row { display: flex; gap: 4px; justify-content: center; }
 .key {
   flex: 1 1 0; max-width: 40px; height: 52px; border: 0; border-radius: 4px; background: var(--key); color: var(--key-fg);
@@ -182,5 +191,22 @@ button:focus-visible, a:focus-visible, .letter:focus-visible { outline: 2px soli
 @media (max-width: 359px) { .archive-row { gap: 8px; } .archive-no { min-width: 48px; } h1 { font-size: 1.3rem; } }
 .archive-note { margin-left: auto; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
 
-@media (prefers-reduced-motion: reduce) { .letter .ch, .letter.solved { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .letter .ch, .letter.flip { animation: none; } }
+@media (max-width: 499px) {
+  /* Solution and buttons on one row, slightly smaller keys: a 7×9 puzzle fits a 390×844 screen */
+  .app { gap: 9px; }
+  .below { gap: 6px; flex-wrap: nowrap; }
+  .solution .lbl { display: none; }
+  .slots { gap: 2px; }
+  .slot { width: 24px; height: 30px; font-size: 0.95rem; }
+  .actions { gap: 6px; }
+  .btn { padding: 0 9px; font-size: 0.78rem; white-space: nowrap; }
+  .key { height: 46px; }
+  /* Upright phones: clue and keyboard always in reach, the grid scrolls between them. Not on wider windows,
+     where a low one (laptop, phone on its side) would have no room left for the grid. */
+  .cluebar { position: sticky; top: 0; z-index: 10; }
+  .kb { position: sticky; bottom: 0; background: var(--bg); z-index: 10; }
+  .letter { scroll-margin: 60px 0 170px; }
+}
+@media (max-width: 345px) { .slot { width: 20px; } .actions { gap: 4px; } .btn { padding: 0 5px; font-size: 0.74rem; } }
 @media (min-width: 700px) { .app { gap: 18px; } }

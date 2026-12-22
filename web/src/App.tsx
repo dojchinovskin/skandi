@@ -4,7 +4,8 @@ import { Grid } from "./components/Grid";
 import { Header } from "./components/Header";
 import { Keyboard, usePhysicalKeyboard } from "./components/Keyboard";
 import { Actions, ClueBar, SolutionStrip, Toast } from "./components/Parts";
-import { type Action, initialState, reduce } from "./game/state";
+import { restore, save } from "./game/progress";
+import { type Action, type GameState, reduce } from "./game/state";
 import { type ArchiveEntry, choosePuzzle, loadArchive, todayInSkopje } from "./puzzle/archive";
 import { formatDate, loadPuzzle } from "./puzzle/load";
 import { buildModel, type Model } from "./puzzle/model";
@@ -72,9 +73,10 @@ function Game({ puzzle, onArchive }: { puzzle: Puzzle; onArchive?: () => void })
 
 function Board({ puzzle, model, onArchive }: { puzzle: Puzzle; model: Model; onArchive?: () => void }) {
   // useReducer = state + a pure reduce function (game/state.ts); dispatch(action) produces the next state.
-  const [state, rawDispatch] = useReducer((s: ReturnType<typeof initialState>, a: Action) => reduce(model, s, a), model, initialState);
+  const [state, rawDispatch] = useReducer((s: GameState, a: Action) => reduce(model, s, a), model, (m) => restore(m));
   const dispatch = useCallback((a: Action) => rawDispatch(a), []);
   usePhysicalKeyboard(dispatch);
+  useEffect(() => save(puzzle, state), [puzzle, state.letters, state.revealed, state.solved]);
 
   return (
     <div className="game" style={{ "--cols": model.width } as CSSProperties}>
@@ -88,7 +90,8 @@ function Board({ puzzle, model, onArchive }: { puzzle: Puzzle; model: Model; onA
         <SolutionStrip model={model} state={state} />
         <Actions state={state} dispatch={dispatch} />
       </div>
-      <Keyboard dispatch={dispatch} />
+      {/* A solved grid takes no letters, so the whole of it is shown instead. */}
+      {!state.solved && <Keyboard dispatch={dispatch} />}
       {/* The win message waits for the green flip to finish, as in the demo. */}
       <Toast toast={state.toast} delay={state.solved ? model.letterKeys.length * 35 + 450 : 0} />
     </div>

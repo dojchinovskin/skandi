@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "0023",
+  "number": 23,
+  "date": "2027-01-11",
+  "width": 7,
+  "height": 9,
+  "grid": [
+    "#Е#Г***",
+    "#ДАР***",
+    "РЕКА***",
+    "#НОВ##И",
+    "####ДИМ",
+    "СОНЦЕ##",
+    "#РЕ#ДОЛ",
+    "ЛЕБ#ОРЕ",
+    "#ВОЗ#ОД"
+  ],
+  "clues": [
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Најмал природен број" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Се вари за тавче гравче" },
+    { "row": 0, "col": 2, "dir": "down", "text": "Сврзник за услов" },
+    { "row": 1, "col": 0, "dir": "across", "text": "Подарок" },
+    { "row": 1, "col": 0, "dir": "across", "start": "below", "text": "Вардар, на пример" },
+    { "row": 3, "col": 0, "dir": "across", "text": "Обратно од стар" },
+    { "row": 3, "col": 4, "dir": "down", "text": "Татко на таткото" },
+    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Кратко од „на нив“" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 4, "col": 1, "dir": "down", "text": "Тврдо јаткасто овошје" },
+    { "row": 4, "col": 2, "dir": "down", "text": "Сино над нас" },
+    { "row": 4, "col": 3, "dir": "across", "text": "Излегува од оџак" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Народен танц во коло" },
+    { "row": 5, "col": 6, "dir": "down", "text": "Смрзната вода" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Музичка нота, по до" },
+    { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Се пече во фурна" },
+    { "row": 6, "col": 3, "dir": "across", "text": "Низина меѓу ридови" },
+    { "row": 7, "col": 3, "dir": "across", "text": "Работи со плуг" },
+    { "row": 8, "col": 0, "dir": "across", "text": "Се вози по шини" },
+    { "row": 8, "col": 4, "dir": "across", "text": "Предлог за потекло" }
+  ],
+  "pictures": [
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "sonce.svg", "alt": "Сонце со зраци", "credit": "Skandi" }
+  ]
+}

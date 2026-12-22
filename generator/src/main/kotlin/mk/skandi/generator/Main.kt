@@ -16,7 +16,7 @@ Usage:
 
 Options for generate:
   --width N, --height N   grid size (default 7 × 9)
-  --seed N                the same seed, words and avoided answers give the same puzzle (default: random)
+  --seed N                the same seed, word list and earlier puzzles give the same puzzle (default: random)
   --number N              puzzle number; the id is the number with 4 digits, e.g. 0002
                           (default: from the --out file name, else 1)
   --date YYYY-MM-DD       the day the puzzle comes out (default: the first free day: the day after the
@@ -240,18 +240,22 @@ fun generateCommand(args: List<String>): Boolean {
     if (pictures != null && !pictures.report.ok) return fail("${picturesFile.path} has errors; run words-check first")
 
     // Variety: leave out answers of 3+ letters (so also their pictures) used in the last few puzzles.
-    // 2-letter words (prepositions, pronouns) may repeat; there are too few to avoid.
+    // 2-letter words (prepositions, pronouns) are too few to forbid; the less used ones are preferred.
     val recent = earlier.takeLast(avoid)
     val avoided = recent.flatMap { p -> p.entries().map { it.answer } }.filter { it.length >= 3 }.toSet()
     // A picture asked for by name wins over avoiding its word.
     val words = list.words.filter { it.answer !in avoided || (picture != null && it.picture == picture) }
     if (recent.isNotEmpty()) println("Avoiding ${avoided.size} answers used in ${recent.joinToString { it.id }}")
 
+    // Prefer 2-letter words that the last week didn't use.
+    val uses = earlier.takeLast(7).flatMap { p -> p.entries().map { it.answer } }.filter { it.length == 2 }.groupingBy { it }.eachCount()
+
     val request = GenerateRequest(
         width, height, seed, number, date, id,
         withPicture = picture != "none",
         pictureFile = picture?.takeUnless { it == "none" },
         pictureSize = pictureSize,
+        recentUses = uses,
     )
     val started = System.nanoTime()
     val result = try {
@@ -267,6 +271,7 @@ fun generateCommand(args: List<String>): Boolean {
     val p = result.puzzle
     print(preview(p))
     println("seed $seed · layout ${result.attempt} · ${result.fillAttempts} fill attempt(s) · ${p.clues.size} answers · ${ms} ms")
+    if (result.cutShort) println("  note: time ran out before all candidates were compared; another machine may give another puzzle for this seed")
     validate(p).warnings.forEach { println("  warning: $it") }
     if (out != null) {
         out.absoluteFile.parentFile.mkdirs()

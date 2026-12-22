@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { type ArchiveEntry, todayInSkopje, visiblePuzzles } from "../puzzle/archive";
+import { statusOf } from "../game/progress";
 import { formatDate } from "../puzzle/load";
+
+const NOTES: Record<string, string | undefined> = { solved: "Решена", started: "Започната" };
 
 /**
  * The archive screen, over the game so that closing it returns to the same half-solved grid.
@@ -37,14 +40,14 @@ export function Archive({ entries, current, onClose }: { entries: ArchiveEntry[]
         {puzzles.map((p) => (
           <li key={p.id}>
             {/* Plain links: the address can be shared, and the browser's back button works. The open puzzle
-                isn't a link, since reloading it would clear the grid. */}
+                isn't a link, since it only needs the archive closed. */}
             {p.id === current ? (
               <button className="archive-row" aria-current="page" onClick={close}>
-                <Row entry={p} note="Отворена" />
+                <Row entry={p} note={statusOf(p.id) === "solved" ? "Решена" : "Отворена"} />
               </button>
             ) : (
               <a className="archive-row" href={`?p=${p.id}`}>
-                <Row entry={p} note={p.date === today ? "Денес" : undefined} />
+                <Row entry={p} note={NOTES[statusOf(p.id) ?? "none"] ?? (p.date === today ? "Денес" : undefined)} />
               </a>
             )}
           </li>
