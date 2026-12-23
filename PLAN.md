@@ -177,15 +177,18 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 - 2026-12-23: PR #9 merged. Owner's feedback: longer, more meaningful words, fewer за/на/те, famous names are fine,
   the puzzles feel a bit boring. Milestone 8 on branch `m8-better-words`:
-  - Word list: 830 words (was 378). 48 grammar words and exclamations removed as answers; about 500 words added, around
+  - Word list: 829 words (was 378). 48 grammar words and exclamations removed as answers; about 500 words added, around
     180 of them famous people and characters (sections „Познати“ in `words.tsv`, easy to delete); 64 older clues
     (mostly „Обратно од ...“) rewritten; РУДА and ВОЗ no longer share a root with their clue. ЛИ and ДАЛИ are now Bruce and Salvador.
     Words checked against the Macedonian Hunspell dictionary; people and facts were not checked against a source.
-  - Generator: the search penalises 2- and 3-letter answers; `flaws` also counts short answers and clues that name another
-    answer in the same puzzle; words not used in the last 21 puzzles go first. The letter check only rechecks what changed.
+  - Generator: the search penalises 2- and 3-letter answers; `flaws` also counts short answers and clues that give away
+    another answer in the same puzzle, also with a short ending (НОВ, „Нова“); words not used in the last 21 puzzles go first. The letter check only rechecks what changed.
     A 7×9 puzzle takes about 5–35 s, sometimes the full minute.
   - Puzzles 0006–0023 (2026-12-25 to 2027-01-11) regenerated, seed = number × 13. Against the old ones: 2-letter answers
-    90 → 24, answers of 5+ letters 25 → 63, famous names 8 → 55, average length 3.1 → 3.8. 0001–0005 are unchanged.
+    90 → 32, answers of 5+ letters 25 → 69, famous names 0 → 60, average length 3.1 → 3.8. 0001–0005 are unchanged.
+  - PR #10. Independent review: merge after fixes. Fixed: wrong spellings (now БОУВИ, МЕРКЈУРИ, ДЕП, ВЕРВЕРИЦА, ЛАМБА), clues sharing
+    a root or naming another answer; РИАНА removed (spelling not confirmed). Left for the owner's ear: КАФАНА.
+  - 115 Kotlin tests, 106 web tests. All 18 new puzzles solved to the win in Chrome at 390×664.
   - Next ideas: more pictures (only six, so they repeat), a larger grid (8×10 now generates, at the time limit).
 
 ## Notes for later milestones

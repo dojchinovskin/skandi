@@ -97,6 +97,37 @@ class LayoutTest {
         assertEquals(0, faults(l, goal))
     }
 
+    @Test fun `letter check agrees with a plain fixpoint on which layouts are dead`() {
+        val list = realWords.filter { it.answer.length <= 5 }.take(120)
+        val check = LetterCheck(list)
+        val random = Random(7)
+        var alive = 0
+        repeat(1500) {
+            val l = Layout(5, 5, BooleanArray(25) { random.nextDouble() < 0.45 })
+            if (l.slots.isEmpty()) return@repeat
+            // Reference: drop words until every letter of each one is possible in the crossing slot too.
+            val domains = l.slots.map { s -> list.map { it.answer }.filter { it.length == s.length }.toMutableList() }
+            do {
+                var changed = false
+                l.slots.forEachIndexed { i, s ->
+                    s.cells.forEachIndexed { pos, c ->
+                        l.slots.forEachIndexed { j, o ->
+                            val at = o.cells.indexOf(c)
+                            if (j != i && at >= 0) {
+                                val possible = domains[j].map { it[at] }.toSet()
+                                if (domains[i].removeAll { it[pos] !in possible }) changed = true
+                            }
+                        }
+                    }
+                }
+            } while (changed)
+            val expected = domains.any { it.isEmpty() }
+            if (!expected) alive++
+            assertEquals("$l", expected, check.deadSlots(l.slots) > 0)
+        }
+        assertTrue("both kinds occur", alive in 50..1450)
+    }
+
     @Test fun `layout search stops at the deadline`() {
         val goal = LayoutGoal(setOf(2, 3), letters = LetterCheck(realWords))
         assertNull(searchLayout(30, 30, goal, Random(1), deadline = System.nanoTime()))
@@ -306,7 +337,11 @@ class GenerateTest {
         assertEquals(1, flaws(one("#ОКО", "Орган за вид"), emptyMap()))
         assertEquals(0, flaws(one("#РЕКА", "Тече"), emptyMap()))
         val two = listOf(Clue(Cell(0, 0), Dir.ACROSS, "Русокосата Монро"), Clue(Cell(1, 0), Dir.ACROSS, "Холивудска ѕвезда"))
-        assertEquals(6, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), emptyMap()))
+        assertEquals(15, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), emptyMap()))
+        assertEquals(17, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), mapOf("МОНРО" to 2)))
+        assertTrue(givesAway("НОВА", "НОВ"))
+        assertFalse(givesAway("ДЕЛЧЕВ", "ДЕЛ"))
+        assertFalse(givesAway("ОБНОВА", "НОВ"))
     }
 }
 

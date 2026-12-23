@@ -6,37 +6,35 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "#У##***",
-    "#ЛАВ***",
-    "#ОРО***",
-    "#Г#ЛОЗА",
-    "ЧАША###",
-    "###НОКТ",
-    "ЛУД#ВИК",
-    "#ВЕНЕРА",
-    "СОН#СЕЕ"
+    "###Ј***",
+    "ЛАЃА***",
+    "#Т#Ј***",
+    "СОНЦЕ#Б",
+    "#МИЕ##А",
+    "##В#СОН",
+    "ЕЛА#ЕВА",
+    "#У#ЕЛЕН",
+    "ОДИ#ОСА"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Ја добива глумецот" },
-    { "row": 0, "col": 2, "dir": "down", "text": "Сто квадратни метри" },
-    { "row": 0, "col": 3, "dir": "down", "text": "Го држи возачот" },
-    { "row": 1, "col": 0, "dir": "across", "text": "Летен хороскопски знак" },
-    { "row": 2, "col": 0, "dir": "across", "text": "Народен танц во коло" },
-    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
-    { "row": 3, "col": 2, "dir": "across", "text": "Носи грозје" },
-    { "row": 4, "col": 4, "dir": "down", "text": "Храна за коњите" },
-    { "row": 4, "col": 5, "dir": "down", "text": "Лазаров, ракометар" },
-    { "row": 4, "col": 6, "dir": "down", "text": "Работи на разбој" },
-    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Што изгубил разум" },
-    { "row": 5, "col": 1, "dir": "down", "text": "Орган за слух" },
-    { "row": 5, "col": 2, "dir": "across", "text": "Расте на прстот" },
-    { "row": 5, "col": 2, "dir": "down", "text": "Почнува со изгрев" },
-    { "row": 6, "col": 3, "dir": "across", "text": "Силен глас" },
-    { "row": 7, "col": 0, "dir": "across", "text": "Соседна планета" },
-    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Го толкувал Фројд" },
-    { "row": 8, "col": 3, "dir": "across", "text": "Фрла семе во нива" }
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Мал брод со весла" },
+    { "row": 0, "col": 1, "dir": "down", "text": "Има јадро и електрони" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Го снесува кокошка" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 2, "col": 2, "dir": "down", "text": "Се ора и сее" },
+    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Жолта, омилена на мајмунот" },
+    { "row": 4, "col": 0, "dir": "across", "text": "Чисти со вода" },
+    { "row": 4, "col": 4, "dir": "down", "text": "Помало од град" },
+    { "row": 4, "col": 5, "dir": "down", "text": "Храна за коњите" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Ја китиме за Нова година" },
+    { "row": 5, "col": 1, "dir": "down", "text": "Што изгубил разум" },
+    { "row": 5, "col": 3, "dir": "across", "text": "Го толкувал Фројд" },
+    { "row": 6, "col": 3, "dir": "across", "text": "Прва жена" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Чекори" },
+    { "row": 7, "col": 2, "dir": "across", "text": "Ја влече санката на Дедо Мраз" },
+    { "row": 8, "col": 3, "dir": "across", "text": "Инсект што боцка" }
   ],
   "pictures": [
-    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "chasha.svg", "alt": "Чаша вода", "credit": "Skandi" }
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "sonce.svg", "alt": "Сонце со зраци", "credit": "Skandi" }
   ]
 }

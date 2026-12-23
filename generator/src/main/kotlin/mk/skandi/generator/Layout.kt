@@ -226,7 +226,7 @@ fun faults(layout: Layout, goal: LayoutGoal): Int {
     return faults
 }
 
-/** Weight of one fault in the search cost: above every preference, so faults are fixed first. */
+/** Weight of one fault in the search cost: above any single preference. Only layouts with no faults are returned. */
 private const val FAULT_COST = 3.0
 
 /** The preferences' share of the cost: clue-cell count and short answers. */

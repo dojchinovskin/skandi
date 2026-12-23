@@ -6,35 +6,37 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "#К#М#К#",
-    "ЧАША#ОМ",
-    "#М#ГОРИ",
-    "ФЕДЕРЕР",
-    "#Р#ЛЕН#",
-    "НАДАЛ#Н",
-    "***Н#ПИ",
-    "***##АР",
-    "***ЖИТО"
+    "##Н#Д#Ч",
+    "ЛАЕ#АЛИ",
+    "#ЗБОР#С",
+    "#ИО#КАТ",
+    "#Ј#ПОП#",
+    "МАК##ОЗ",
+    "***ЏОЛИ",
+    "***#ДОМ",
+    "***КИНА"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Со неа се снима филм" },
-    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
-    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Тргнал околу светот" },
-    { "row": 0, "col": 4, "dir": "down", "start": "right", "text": "Подземен дел од растение" },
-    { "row": 0, "col": 6, "dir": "down", "text": "Гулаб со маслинова гранка" },
-    { "row": 1, "col": 4, "dir": "across", "text": "Единица за отпор" },
-    { "row": 1, "col": 4, "dir": "down", "text": "Голема птица на висини" },
-    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Роџер, швајцарски тенисер" },
-    { "row": 2, "col": 2, "dir": "across", "text": "Што прави огнот?" },
-    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Рафаел, тенисер од Шпанија" },
-    { "row": 4, "col": 2, "dir": "across", "text": "Растение од кое се ткае" },
-    { "row": 4, "col": 6, "dir": "down", "text": "Роберт де ..., „Таксист“" },
-    { "row": 5, "col": 5, "dir": "down", "text": "Друм" },
-    { "row": 6, "col": 4, "dir": "across", "text": "Приближно 3,14" },
-    { "row": 7, "col": 3, "dir": "across", "start": "below", "text": "Пченица, јачмен" },
-    { "row": 7, "col": 4, "dir": "across", "text": "Сто квадратни метри" }
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Што прави кучето?" },
+    { "row": 0, "col": 1, "dir": "down", "start": "right", "text": "Сино над нас" },
+    { "row": 0, "col": 1, "dir": "down", "text": "Најголем континент" },
+    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Панчев, Златна копачка" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Штотуку измиен" },
+    { "row": 1, "col": 3, "dir": "across", "text": "Мухамед, боксер" },
+    { "row": 2, "col": 0, "dir": "across", "text": "Дел од реченица" },
+    { "row": 2, "col": 5, "dir": "down", "text": "Грчки бог на музиката" },
+    { "row": 3, "col": 0, "dir": "across", "text": "Месечина на Јупитер" },
+    { "row": 3, "col": 3, "dir": "across", "text": "Спрат во зграда" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 4, "col": 2, "dir": "across", "text": "Отец во црквата" },
+    { "row": 4, "col": 6, "dir": "down", "text": "Годишно време на снег" },
+    { "row": 5, "col": 3, "dir": "across", "start": "below", "text": "Анџелина, „Лара Крофт“" },
+    { "row": 5, "col": 4, "dir": "across", "text": "Земја од бајка, со волшебник" },
+    { "row": 5, "col": 4, "dir": "down", "text": "Чекори" },
+    { "row": 7, "col": 3, "dir": "across", "text": "Нема место како него" },
+    { "row": 7, "col": 3, "dir": "across", "start": "below", "text": "Земја со голем ѕид" }
   ],
   "pictures": [
-    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "chasha.svg", "alt": "Чаша вода", "credit": "Skandi" }
+    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "mak.svg", "alt": "Црвен мак", "credit": "Skandi" }
   ]
 }

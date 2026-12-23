@@ -6,36 +6,36 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "##П#Б#А",
-    "БАРДО#Д",
-    "##СОНЦЕ",
-    "ПЕТ#ДЕЛ",
-    "##ЕД#Л#",
-    "ЏИН#Р#Ч",
-    "***БОВИ",
-    "***#КИТ",
-    "***АИДА"
+    "#А#Д***",
+    "#Л#В***",
+    "РИБА***",
+    "##У##В#",
+    "МАРС#ОЗ",
+    "#ТЕРЕЗА",
+    "РЕКА##Ј",
+    "#Н#МАСА",
+    "ЖАР#ЛИК"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Брижит, француска дива" },
-    { "row": 0, "col": 1, "dir": "down", "start": "right", "text": "Доказ за веридба" },
-    { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Агентот 007" },
-    { "row": 0, "col": 3, "dir": "down", "text": "Музичка нота, прва" },
-    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Англиска пејачка, „Хелоу“" },
-    { "row": 1, "col": 5, "dir": "down", "text": "Она кон што се стремиме" },
-    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Број по четири" },
-    { "row": 2, "col": 1, "dir": "across", "text": "Што е на сликата?", "highlight": true },
-    { "row": 3, "col": 3, "dir": "across", "text": "Парче од целина" },
-    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Пијалак со тоник" },
-    { "row": 4, "col": 1, "dir": "across", "text": "Ширан, англиски пејач" },
-    { "row": 4, "col": 4, "dir": "down", "text": "Филмски боксер од Филаделфија" },
-    { "row": 4, "col": 6, "dir": "down", "text": "Што прави со книгата?" },
-    { "row": 5, "col": 3, "dir": "across", "start": "below", "text": "Дејвид, рок-ѕвезда" },
-    { "row": 5, "col": 5, "dir": "down", "text": "Сетило за гледање" },
-    { "row": 7, "col": 3, "dir": "across", "text": "Најголемо животно" },
-    { "row": 7, "col": 3, "dir": "across", "start": "below", "text": "Опера од Верди" }
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Мухамед, боксер" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Број по еден" },
+    { "row": 1, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 1, "col": 2, "dir": "down", "text": "Масен појадок со јогурт" },
+    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Црвената планета" },
+    { "row": 3, "col": 1, "dir": "down", "text": "Божица на мудроста" },
+    { "row": 3, "col": 3, "dir": "down", "text": "Се црвенее од него" },
+    { "row": 3, "col": 4, "dir": "down", "start": "right", "text": "Чека на железничка станица" },
+    { "row": 3, "col": 6, "dir": "down", "text": "Има долги уши" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Земја од бајка, со волшебник" },
+    { "row": 5, "col": 0, "dir": "across", "text": "Мајка ..., родена во Скопје" },
+    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Тече низ град" },
+    { "row": 6, "col": 4, "dir": "down", "text": "Пачино, за пријателите" },
+    { "row": 6, "col": 5, "dir": "down", "text": "Музичка нота, по ла" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Вжештен јаглен" },
+    { "row": 7, "col": 2, "dir": "across", "text": "На неа се јаде" },
+    { "row": 8, "col": 3, "dir": "across", "text": "Јунак во роман" }
   ],
   "pictures": [
-    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "sonce.svg", "alt": "Сонце со зраци", "credit": "Skandi" }
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "riba.svg", "alt": "Риба во вода", "credit": "Skandi" }
   ]
 }

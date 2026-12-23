@@ -6,36 +6,36 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "###ПИТ#",
-    "СТО###Ч",
-    "#Р#РУДА",
-    "КУМ#ЛОШ",
-    "#БИТОЛА",
-    "ЖАР#Г##",
-    "***МАСТ",
-    "***##ИО",
-    "***ЊУТН"
+    "###Д##Л",
+    "ОБЛАК#О",
+    "#Е#БРАН",
+    "ЗЛО#ВИД",
+    "#####ДО",
+    "КАПЕТАН",
+    "#ДОЛ***",
+    "ПЕЛЕ***",
+    "#ЛЕН***"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Десет десетки" },
-    { "row": 0, "col": 1, "dir": "down", "text": "Инструмент на Армстронг" },
-    { "row": 0, "col": 2, "dir": "across", "text": "Бред од „Троја“" },
-    { "row": 0, "col": 6, "dir": "down", "text": "Што е на сликата?", "highlight": true },
-    { "row": 1, "col": 3, "dir": "across", "start": "below", "text": "Богатство од под земја" },
-    { "row": 1, "col": 4, "dir": "down", "text": "Ја добива глумецот" },
-    { "row": 1, "col": 5, "dir": "down", "text": "Низина меѓу ридови" },
-    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Сведок на венчавка" },
-    { "row": 2, "col": 2, "dir": "down", "text": "Гулаб со маслинова гранка" },
-    { "row": 3, "col": 3, "dir": "across", "text": "Волкот во бајките" },
-    { "row": 4, "col": 0, "dir": "across", "text": "Град под Пелистер" },
-    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Вжештен јаглен" },
-    { "row": 5, "col": 3, "dir": "across", "start": "below", "text": "Свинска ..., за готвење" },
-    { "row": 5, "col": 5, "dir": "down", "text": "Што не е гладен" },
-    { "row": 5, "col": 6, "dir": "down", "text": "Звук со висина" },
-    { "row": 7, "col": 3, "dir": "across", "start": "below", "text": "Му паднало јаболко на глава" },
-    { "row": 7, "col": 4, "dir": "across", "text": "Месечина на Јупитер" }
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 0, "col": 1, "dir": "down", "text": "Бојата на снегот" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Дрво со жир" },
+    { "row": 0, "col": 4, "dir": "down", "text": "Тече низ вените" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Град на Биг Бен" },
+    { "row": 1, "col": 5, "dir": "down", "text": "Опера од Верди" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Го гонат суперхероите" },
+    { "row": 2, "col": 2, "dir": "across", "text": "Се крева на морето" },
+    { "row": 3, "col": 3, "dir": "across", "text": "Сетило за гледање" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Прв на бродот" },
+    { "row": 4, "col": 1, "dir": "down", "text": "Англиска пејачка, „Хелоу“" },
+    { "row": 4, "col": 2, "dir": "down", "text": "Рамнина со ниви" },
+    { "row": 4, "col": 3, "dir": "down", "text": "Ја влече санката на Дедо Мраз" },
+    { "row": 4, "col": 4, "dir": "across", "text": "Музичка нота, прва" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Низина меѓу ридови" },
+    { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Бразилски крал на фудбалот" },
+    { "row": 8, "col": 0, "dir": "across", "text": "Растение од кое се ткае" }
   ],
   "pictures": [
-    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "chasha.svg", "alt": "Чаша вода", "credit": "Skandi" }
+    { "row": 6, "col": 4, "width": 3, "height": 3, "file": "oblak.svg", "alt": "Облак и сонце", "credit": "Skandi" }
   ]
 }

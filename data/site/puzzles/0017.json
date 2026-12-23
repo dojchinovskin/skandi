@@ -6,35 +6,36 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "#М#Н##А",
-    "ЌЕБАП#П",
-    "#С#ДЕДО",
-    "ПИСАТЕЛ",
-    "###ЛЕТО",
-    "ОКО#ЛЕН",
-    "#Л#Р***",
-    "БУРА***",
-    "#ЧАЈ***"
+    "#Т#З##М",
+    "НОВАК#Р",
+    "#Н#БУБА",
+    "С#Н#КРВ",
+    "И#ОБЛАК",
+    "Т#ВРАНА",
+    "#З#А***",
+    "#ЛАВ***",
+    "ГОРА***"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Лео, фудбалер" },
-    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Месо на скара, со лук" },
-    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Рафаел, тенисер од Шпанија" },
-    { "row": 0, "col": 4, "dir": "down", "text": "Будилник на село" },
-    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Грчки бог на музиката" },
-    { "row": 1, "col": 5, "dir": "down", "text": "Мало момче или девојче" },
-    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Автор на романи" },
-    { "row": 2, "col": 2, "dir": "across", "text": "Татко на таткото" },
-    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Орган за вид" },
-    { "row": 4, "col": 1, "dir": "down", "text": "Што е на сликата?", "highlight": true },
-    { "row": 4, "col": 2, "dir": "across", "text": "Годишно време на жега" },
-    { "row": 5, "col": 3, "dir": "across", "text": "Растение од кое се ткае" },
-    { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Гром и ветер на море" },
-    { "row": 6, "col": 2, "dir": "down", "start": "right", "text": "Градина на Адам и Ева" },
-    { "row": 6, "col": 2, "dir": "down", "text": "Египетски бог на сонцето" },
-    { "row": 8, "col": 0, "dir": "across", "text": "Англиски пијалак во пет" }
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "1000 кг" },
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Ѓоковиќ, тенисер" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Во устата, за џвакање" },
+    { "row": 0, "col": 4, "dir": "down", "text": "Барби, на пример" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Вредна, а штурецот пее" },
+    { "row": 1, "col": 5, "dir": "down", "text": "Се крева на морето" },
+    { "row": 2, "col": 0, "dir": "down", "text": "Што не е гладен" },
+    { "row": 2, "col": 2, "dir": "across", "text": "Мал инсект" },
+    { "row": 3, "col": 1, "dir": "down", "start": "right", "text": "Свежо купен" },
+    { "row": 3, "col": 3, "dir": "across", "text": "Тече низ вените" },
+    { "row": 3, "col": 3, "dir": "down", "text": "Се отвора со клуч" },
+    { "row": 4, "col": 1, "dir": "across", "text": "Што е на сликата?", "highlight": true },
+    { "row": 5, "col": 1, "dir": "across", "text": "Црна птица што грака" },
+    { "row": 6, "col": 0, "dir": "down", "start": "right", "text": "Го гонат суперхероите" },
+    { "row": 6, "col": 2, "dir": "down", "text": "Сто квадратни метри" },
+    { "row": 7, "col": 0, "dir": "across", "text": "Цар на животните" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Шума" }
   ],
   "pictures": [
-    { "row": 6, "col": 4, "width": 3, "height": 3, "file": "kluch.svg", "alt": "Златен клуч", "credit": "Skandi" }
+    { "row": 6, "col": 4, "width": 3, "height": 3, "file": "oblak.svg", "alt": "Облак и сонце", "credit": "Skandi" }
   ]
 }

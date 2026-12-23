@@ -6,35 +6,35 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "#Г#С***",
-    "ЗРНО***",
-    "#Б#Н***",
-    "В#СЦЕНА",
-    "Р#РЕ###",
-    "В#Н#ПЕЕ",
-    "#РАДОСТ",
-    "#И#ЕЛЕН",
-    "ВСЕЛЕНА"
+    "###Т##К",
+    "БУРЕК#О",
+    "#Л#ЖАБА",
+    "ИО#ОРЕЛ",
+    "#Г#КОЛА",
+    "МАК#Л##",
+    "***РИВС",
+    "***#НОЕ",
+    "***ЛАЛЕ"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Знак на држава" },
-    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Семе од жито" },
-    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Што е на сликата?", "highlight": true },
-    { "row": 2, "col": 0, "dir": "down", "text": "Највисок дел на планина" },
-    { "row": 2, "col": 2, "dir": "down", "text": "Шумско животно, мал елен" },
-    { "row": 3, "col": 1, "dir": "across", "text": "На неа стои актерот" },
-    { "row": 4, "col": 1, "dir": "across", "text": "Музичка нота, по до" },
-    { "row": 4, "col": 4, "dir": "down", "text": "Рамнина со ниви" },
-    { "row": 4, "col": 5, "dir": "down", "text": "Годишно време на берба" },
-    { "row": 4, "col": 6, "dir": "down", "text": "Вулкан на Сицилија" },
-    { "row": 5, "col": 1, "dir": "down", "text": "Дива мачка од шумата" },
-    { "row": 5, "col": 3, "dir": "across", "text": "Што прави славејот?" },
-    { "row": 5, "col": 3, "dir": "down", "text": "Парче од целина" },
-    { "row": 6, "col": 0, "dir": "across", "text": "Голема среќа" },
-    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Безброј галаксии" },
-    { "row": 7, "col": 2, "dir": "across", "text": "Ја влече санката на Дедо Мраз" }
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Масен појадок со јогурт" },
+    { "row": 0, "col": 1, "dir": "down", "text": "Ја добива глумецот" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Како олово" },
+    { "row": 0, "col": 4, "dir": "down", "text": "Гочева, пејачка" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Спие на еукалиптус" },
+    { "row": 1, "col": 5, "dir": "down", "text": "Бојата на снегот" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Месечина на Јупитер" },
+    { "row": 2, "col": 2, "dir": "across", "text": "По бакнеж станува принц" },
+    { "row": 3, "col": 2, "dir": "across", "text": "Голема птица на висини" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
+    { "row": 4, "col": 2, "dir": "across", "text": "Возило на четири тркала" },
+    { "row": 5, "col": 3, "dir": "across", "start": "below", "text": "Кијану, „Матрикс“" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Впрегнат во рало" },
+    { "row": 5, "col": 6, "dir": "down", "text": "Фрла семе во нива" },
+    { "row": 7, "col": 3, "dir": "across", "text": "Градител на арка" },
+    { "row": 7, "col": 3, "dir": "across", "start": "below", "text": "Цвет на Холандија" }
   ],
   "pictures": [
-    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "sonce.svg", "alt": "Сонце со зраци", "credit": "Skandi" }
+    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "mak.svg", "alt": "Црвен мак", "credit": "Skandi" }
   ]
 }
