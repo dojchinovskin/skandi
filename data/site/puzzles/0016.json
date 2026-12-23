@@ -6,37 +6,35 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "#Т#Л##Г",
-    "#КЛУЧ#Л",
-    "#А#КАПА",
-    "ЛЕД#ЈАС",
-    "##ЕЈ#Т#",
-    "СИН#П#Г",
-    "***СЕЛО",
-    "***#РИС",
-    "***НОКТ"
+    "#Г#С***",
+    "ЗРНО***",
+    "#Б#Н***",
+    "В#СЦЕНА",
+    "Р#РЕ###",
+    "В#Н#ПЕЕ",
+    "#РАДОСТ",
+    "#И#ЕЛЕН",
+    "ВСЕЛЕНА"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Работи на разбој" },
-    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Зеленчук со чешниња" },
-    { "row": 0, "col": 4, "dir": "down", "text": "Топол пијалак од билки" },
-    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Звук од грлото" },
-    { "row": 1, "col": 0, "dir": "across", "text": "Што е на сликата?", "highlight": true },
-    { "row": 1, "col": 5, "dir": "down", "text": "Друм" },
-    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Смрзната вода" },
-    { "row": 2, "col": 2, "dir": "across", "text": "Се носи на глава" },
-    { "row": 2, "col": 2, "dir": "down", "text": "Има 24 часа" },
-    { "row": 3, "col": 3, "dir": "across", "text": "Заменка, прво лице" },
-    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Машко дете" },
-    { "row": 4, "col": 1, "dir": "across", "text": "Повик кон другар" },
-    { "row": 4, "col": 4, "dir": "down", "text": "Го има птицата" },
-    { "row": 4, "col": 6, "dir": "down", "text": "Дојден на посета" },
-    { "row": 5, "col": 3, "dir": "across", "start": "below", "text": "Помало од град" },
-    { "row": 5, "col": 5, "dir": "down", "text": "Јунак во роман" },
-    { "row": 7, "col": 3, "dir": "across", "text": "Дива мачка од шумата" },
-    { "row": 7, "col": 3, "dir": "across", "start": "below", "text": "Расте на прстот" }
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Знак на држава" },
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Семе од жито" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Што е на сликата?", "highlight": true },
+    { "row": 2, "col": 0, "dir": "down", "text": "Највисок дел на планина" },
+    { "row": 2, "col": 2, "dir": "down", "text": "Шумско животно, мал елен" },
+    { "row": 3, "col": 1, "dir": "across", "text": "На неа стои актерот" },
+    { "row": 4, "col": 1, "dir": "across", "text": "Музичка нота, по до" },
+    { "row": 4, "col": 4, "dir": "down", "text": "Рамнина со ниви" },
+    { "row": 4, "col": 5, "dir": "down", "text": "Годишно време на берба" },
+    { "row": 4, "col": 6, "dir": "down", "text": "Вулкан на Сицилија" },
+    { "row": 5, "col": 1, "dir": "down", "text": "Дива мачка од шумата" },
+    { "row": 5, "col": 3, "dir": "across", "text": "Што прави славејот?" },
+    { "row": 5, "col": 3, "dir": "down", "text": "Парче од целина" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Голема среќа" },
+    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Безброј галаксии" },
+    { "row": 7, "col": 2, "dir": "across", "text": "Ја влече санката на Дедо Мраз" }
   ],
   "pictures": [
-    { "row": 6, "col": 0, "width": 3, "height": 3, "file": "kluch.svg", "alt": "Златен клуч", "credit": "Skandi" }
+    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "sonce.svg", "alt": "Сонце со зраци", "credit": "Skandi" }
   ]
 }

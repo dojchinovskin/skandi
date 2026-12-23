@@ -2,7 +2,7 @@ package mk.skandi.generator
 
 import java.util.Random
 import kotlin.math.abs
-import kotlin.math.exp
+import kotlin.math.ln
 
 /** A place for one answer: a maximal run of 2+ letter cells, across or down. */
 data class Slot(val start: Cell, val dir: Dir, val length: Int) {
@@ -55,10 +55,7 @@ class Layout(
     }
 
     /** Letter cells that are in no slot (alone both across and down). The format forbids them. */
-    fun orphans(): Int {
-        val covered = slots.flatMap { it.cells }.toSet()
-        return cells.count { isLetter(it) && it !in covered }
-    }
+    fun orphans(): Int = cells.count { c -> isLetter(c) && Dir.entries.none { isLetter(c.next(it)) || isLetter(c.prev(it)) } }
 
     /**
      * The clue spots a slot could use: the clue cell left of its first letter (spot RIGHT) or above it
@@ -198,11 +195,11 @@ data class LayoutGoal(
     /** Share of cells that are clue cells; magazine grids have about a third. */
     val clueShare: Double = 0.30,
     /**
-     * Preference against 2-letter answers (mostly prepositions and short pronouns), per slot. Tuned on the
-     * starter list (7×9, 2026-11-17): 0 gives 46% 2-letter answers, 0.75 gives about 32% at ~1.6 s a puzzle;
-     * higher costs a lot of time for little gain.
+     * Preference against short answers, per slot: the owner finds them dull (2026-12). Three-letter ones
+     * weigh less, because a dense grid can't do without some. The final choice is made by [flaws].
      */
-    val shortPenalty: Double = 0.75,
+    val twoLetterPenalty: Double = 2.0,
+    val threeLetterPenalty: Double = 0.5,
     /** If set, slots the word list certainly can't fill count as faults too. */
     val letters: LetterCheck? = null,
     /** If set, the layout needs a slot this word can fill (the picture's answer). */
@@ -229,12 +226,26 @@ fun faults(layout: Layout, goal: LayoutGoal): Int {
     return faults
 }
 
-/** Faults plus preferences; lower is better. Faults weigh most, so they're fixed first. */
-private fun cost(layout: Layout, goal: LayoutGoal, faults: Int): Double {
+/** Weight of one fault in the search cost: above every preference, so faults are fixed first. */
+private const val FAULT_COST = 3.0
+
+/** The preferences' share of the cost: clue-cell count and short answers. */
+private fun preferences(layout: Layout, goal: LayoutGoal): Double {
     val target = goal.clueShare * layout.width * layout.height
-    return 3.0 * faults + 0.25 * abs(layout.clueCells.size - target) +
-        goal.shortPenalty * layout.slots.count { it.length == 2 }
+    return 0.25 * abs(layout.clueCells.size - target) +
+        goal.twoLetterPenalty * layout.slots.count { it.length == 2 } +
+        goal.threeLetterPenalty * layout.slots.count { it.length == 3 }
 }
+
+/** Faults plus preferences; lower is better. */
+private fun cost(layout: Layout, goal: LayoutGoal, faults: Int): Double = FAULT_COST * faults + preferences(layout, goal)
+
+/**
+ * A lower bound of [cost] that needs neither the clue assignment nor the letter check, the two slow parts.
+ * Those only ever add faults, so a layout whose bound is already too high can be dropped without them.
+ */
+private fun cheapCost(layout: Layout, goal: LayoutGoal): Double =
+    FAULT_COST * (layout.orphans() + layout.slots.count { it.length !in goal.lengths }) + preferences(layout, goal)
 
 /**
  * Searches for a usable layout by simulated annealing: start from random cells, flip one cell at a time,
@@ -267,9 +278,14 @@ fun searchLayout(
         val cell = Cell(random.nextInt(height), random.nextInt(width))
         if (cell == corner || current.isPicture(cell)) continue
         val next = current.flip(cell)
+        // Accept up to this cost: always when it's no worse, sometimes when it is. Drawn first, so most
+        // rejected layouts never reach the slow checks.
+        val limit = currentCost - temp * ln(1.0 - random.nextDouble())
+        val bound = cheapCost(next, goal)
+        if (bound > limit || bound + FAULT_COST * next.assignment.missing > limit) continue
         val nextFaults = faults(next, goal)
         val nextCost = cost(next, goal, nextFaults)
-        if (nextCost <= currentCost || random.nextDouble() < exp((currentCost - nextCost) / temp)) {
+        if (nextCost <= limit) {
             current = next
             currentFaults = nextFaults
             currentCost = nextCost

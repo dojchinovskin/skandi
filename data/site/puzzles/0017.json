@@ -6,37 +6,35 @@
   "width": 7,
   "height": 9,
   "grid": [
-    "#Ж##***",
-    "ДЕДО***",
-    "#ДУД***",
-    "##ШИЕ#Б",
-    "ДВА##ТИ",
-    "###МУ#Т",
-    "РОСА#ДО",
-    "#Д#СТОЛ",
-    "ЧАША#ЛА"
+    "#М#Н##А",
+    "ЌЕБАП#П",
+    "#С#ДЕДО",
+    "ПИСАТЕЛ",
+    "###ЛЕТО",
+    "ОКО#ЛЕН",
+    "#Л#Р***",
+    "БУРА***",
+    "#ЧАЈ***"
   ],
   "clues": [
-    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Желба за вода" },
-    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Татко на таткото" },
-    { "row": 0, "col": 2, "dir": "down", "text": "Духот на човекот" },
-    { "row": 0, "col": 3, "dir": "down", "text": "Чекори" },
-    { "row": 2, "col": 0, "dir": "across", "text": "Дрво со бели или црни плодови" },
-    { "row": 3, "col": 0, "dir": "across", "start": "below", "text": "Број по еден" },
-    { "row": 3, "col": 1, "dir": "across", "text": "Работи со игла и конец" },
-    { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Град под Пелистер" },
-    { "row": 4, "col": 3, "dir": "down", "text": "На неа се јаде" },
-    { "row": 4, "col": 4, "dir": "across", "text": "Заменка, второ лице" },
-    { "row": 5, "col": 0, "dir": "across", "start": "below", "text": "Капки на тревата наутро" },
-    { "row": 5, "col": 1, "dir": "down", "text": "Свечена песна" },
-    { "row": 5, "col": 2, "dir": "across", "text": "Кратко од „на него“" },
-    { "row": 5, "col": 5, "dir": "down", "text": "Низина меѓу ридови" },
-    { "row": 6, "col": 4, "dir": "across", "text": "Предлог: ... вратата" },
-    { "row": 7, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
-    { "row": 7, "col": 2, "dir": "across", "text": "На него се седи" },
-    { "row": 8, "col": 4, "dir": "across", "text": "Музичка нота, по сол" }
+    { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Лео, фудбалер" },
+    { "row": 0, "col": 0, "dir": "across", "start": "below", "text": "Месо на скара, со лук" },
+    { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Рафаел, тенисер од Шпанија" },
+    { "row": 0, "col": 4, "dir": "down", "text": "Будилник на село" },
+    { "row": 0, "col": 5, "dir": "down", "start": "right", "text": "Грчки бог на музиката" },
+    { "row": 1, "col": 5, "dir": "down", "text": "Мало момче или девојче" },
+    { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "Автор на романи" },
+    { "row": 2, "col": 2, "dir": "across", "text": "Татко на таткото" },
+    { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Орган за вид" },
+    { "row": 4, "col": 1, "dir": "down", "text": "Што е на сликата?", "highlight": true },
+    { "row": 4, "col": 2, "dir": "across", "text": "Годишно време на жега" },
+    { "row": 5, "col": 3, "dir": "across", "text": "Растение од кое се ткае" },
+    { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Гром и ветер на море" },
+    { "row": 6, "col": 2, "dir": "down", "start": "right", "text": "Градина на Адам и Ева" },
+    { "row": 6, "col": 2, "dir": "down", "text": "Египетски бог на сонцето" },
+    { "row": 8, "col": 0, "dir": "across", "text": "Англиски пијалак во пет" }
   ],
   "pictures": [
-    { "row": 0, "col": 4, "width": 3, "height": 3, "file": "chasha.svg", "alt": "Чаша вода", "credit": "Skandi" }
+    { "row": 6, "col": 4, "width": 3, "height": 3, "file": "kluch.svg", "alt": "Златен клуч", "credit": "Skandi" }
   ]
 }

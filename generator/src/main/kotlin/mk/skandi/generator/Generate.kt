@@ -120,10 +120,21 @@ internal fun fitsSplitCell(text: String): Boolean {
     return lines <= SPLIT_LINES
 }
 
-/** What makes a valid puzzle less nice: long clues in split cells (3 points each), and answers used recently. */
-internal fun flaws(p: Puzzle, recentUses: Map<String, Int>): Int =
-    3 * p.clues.groupBy { it.cell }.values.filter { it.size > 1 }.flatten().count { !fitsSplitCell(it.text) } +
-        p.entries().sumOf { recentUses[it.answer] ?: 0 }
+private val CLUE_WORD = Regex("""\p{L}+""")
+
+/**
+ * What makes a valid puzzle less nice, in points: a clue that names another answer (6), a 2-letter answer (4),
+ * a long clue in a split cell (3), a 3-letter answer (1), and each recent use of an answer (1).
+ */
+internal fun flaws(p: Puzzle, recentUses: Map<String, Int>): Int {
+    val answers = p.entries().map { it.answer }
+    val clueWords = p.clues.flatMap { c -> CLUE_WORD.findAll(c.text).map { it.value.uppercase() }.toList() }.toSet()
+    return 6 * answers.count { it.length > 2 && it in clueWords } +
+        4 * answers.count { it.length == 2 } +
+        3 * p.clues.groupBy { it.cell }.values.filter { it.size > 1 }.flatten().count { !fitsSplitCell(it.text) } +
+        answers.count { it.length == 3 } +
+        answers.sumOf { recentUses[it] ?: 0 }
+}
 
 /** A picture block for one attempt: which word it shows and which cells it covers. */
 private data class PlacedPicture(val word: Word, val picture: Picture, val cells: Set<Cell>)
