@@ -20,6 +20,11 @@ class LetterCheck(words: List<Word>) {
         }
     }
 
+    /** anywhere[length][position]: the letters some word of that length has there, one bit per letter. */
+    private val anywhere: Map<Int, IntArray> = masks.mapValues { (_, m) ->
+        IntArray(m.size) { pos -> (0 until LETTERS).fold(0) { set, l -> if (m[pos][l].any { it != 0L }) set or (1 shl l) else set } }
+    }
+
     /**
      * How many slots end up with no word that fits; 0 means the layout passes this check.
      * [fixed] pins a word to a slot (by index), as the picture's answer is.
@@ -39,32 +44,58 @@ class LetterCheck(words: List<Word>) {
             }
         }
         val dead = BooleanArray(slots.size)
-        var changed = true
-        while (changed) {
-            changed = false
-            for ((i, s) in slots.withIndex()) {
-                if (dead[i]) continue
-                val m = masks.getValue(s.length)
-                val d = domains[i]
-                // Keep only words whose every letter is still allowed in its cell.
-                for (pos in 0 until s.length) {
-                    val c = s.cell(pos)
-                    val allowed = cellLetters[c.row * width + c.col]
-                    if (allowed == ALL_LETTERS) continue
-                    fits.fill(0L)
-                    for (letter in 0 until LETTERS) if (allowed and (1 shl letter) != 0) fits.or(m[pos][letter])
-                    d.and(fits)
+        // Which slots cross each cell (at most one across, one down), to recheck only what a change touches.
+        val across = IntArray(width * height) { -1 }
+        val down = IntArray(width * height) { -1 }
+        slots.forEachIndexed { i, s ->
+            for (pos in 0 until s.length) {
+                val c = s.cell(pos)
+                (if (s.dir == Dir.ACROSS) across else down)[c.row * width + c.col] = i
+            }
+        }
+        // Start from the letters each position can have at all; that's the same for every slot of a length.
+        for ((i, s) in slots.withIndex()) {
+            if (i in fixed) continue
+            val any = anywhere.getValue(s.length)
+            for (pos in 0 until s.length) s.cell(pos).let { c -> cellLetters[c.row * width + c.col] = cellLetters[c.row * width + c.col] and any[pos] }
+        }
+        val waiting = BooleanArray(slots.size) { true }
+        val queue = ArrayDeque(slots.indices.toList())
+        while (queue.isNotEmpty()) {
+            val i = queue.removeFirst()
+            waiting[i] = false
+            if (dead[i]) continue
+            val s = slots[i]
+            val m = masks.getValue(s.length)
+            val any = anywhere.getValue(s.length)
+            val d = domains[i]
+            // Keep only words whose every letter is still allowed in its cell.
+            for (pos in 0 until s.length) {
+                val c = s.cell(pos)
+                val allowed = cellLetters[c.row * width + c.col] and any[pos]
+                if (allowed == any[pos]) continue
+                fits.fill(0L)
+                var rest = allowed
+                while (rest != 0) { fits.or(m[pos][rest.countTrailingZeroBits()]); rest = rest and (rest - 1) }
+                d.and(fits)
+            }
+            if (d.all { it == 0L }) { dead[i] = true; continue }
+            // The letters these words can put in each cell narrow the crossing slots.
+            for (pos in 0 until s.length) {
+                val c = s.cell(pos)
+                val k = c.row * width + c.col
+                val before = cellLetters[k]
+                var after = 0
+                var rest = before
+                while (rest != 0) {
+                    val letter = rest.countTrailingZeroBits()
+                    if (d.intersects(m[pos][letter])) after = after or (1 shl letter)
+                    rest = rest and (rest - 1)
                 }
-                if (d.all { it == 0L }) { dead[i] = true; changed = true; continue }
-                // The letters these words can put in each cell narrow the crossing slots next round.
-                for (pos in 0 until s.length) {
-                    var present = 0
-                    for (letter in 0 until LETTERS) if (d.intersects(m[pos][letter])) present = present or (1 shl letter)
-                    val c = s.cell(pos)
-                    val before = cellLetters[c.row * width + c.col]
-                    val after = before and present
-                    if (after != before) { cellLetters[c.row * width + c.col] = after; changed = true }
-                }
+                if (after == before) continue
+                cellLetters[k] = after
+                val other = if (s.dir == Dir.ACROSS) down[k] else across[k]
+                if (other >= 0 && !waiting[other] && !dead[other]) { waiting[other] = true; queue += other }
             }
         }
         return dead.count { it }

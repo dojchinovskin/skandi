@@ -90,10 +90,42 @@ class LayoutTest {
     @Test fun `layout search keeps the picture block and makes room for the picture word`() {
         val picture = setOf(Cell(0, 0), Cell(0, 1), Cell(1, 0), Cell(1, 1))
         val goal = LayoutGoal(setOf(2, 3, 4, 5, 6), letters = LetterCheck(realWords), needWord = "ОБЛАК")
-        val l = searchLayout(6, 7, goal, Random(4), picture = picture)!!
+        // One search may fail (the generator then tries again), so take the first of a few that works.
+        val l = (1L..10L).firstNotNullOf { searchLayout(6, 7, goal, Random(it), picture = picture) }
         assertEquals(picture, l.cells.filter { l.isPicture(it) }.toSet())
         assertTrue(l.slots.any { it.length == 5 })
         assertEquals(0, faults(l, goal))
+    }
+
+    @Test fun `letter check agrees with a plain fixpoint on which layouts are dead`() {
+        val list = realWords.filter { it.answer.length <= 5 }.take(120)
+        val check = LetterCheck(list)
+        val random = Random(7)
+        var alive = 0
+        repeat(1500) {
+            val l = Layout(5, 5, BooleanArray(25) { random.nextDouble() < 0.45 })
+            if (l.slots.isEmpty()) return@repeat
+            // Reference: drop words until every letter of each one is possible in the crossing slot too.
+            val domains = l.slots.map { s -> list.map { it.answer }.filter { it.length == s.length }.toMutableList() }
+            do {
+                var changed = false
+                l.slots.forEachIndexed { i, s ->
+                    s.cells.forEachIndexed { pos, c ->
+                        l.slots.forEachIndexed { j, o ->
+                            val at = o.cells.indexOf(c)
+                            if (j != i && at >= 0) {
+                                val possible = domains[j].map { it[at] }.toSet()
+                                if (domains[i].removeAll { it[pos] !in possible }) changed = true
+                            }
+                        }
+                    }
+                }
+            } while (changed)
+            val expected = domains.any { it.isEmpty() }
+            if (!expected) alive++
+            assertEquals("$l", expected, check.deadSlots(l.slots) > 0)
+        }
+        assertTrue("both kinds occur", alive in 50..1450)
     }
 
     @Test fun `layout search stops at the deadline`() {
@@ -168,7 +200,8 @@ class GenerateTest {
     private fun request(seed: Long, w: Int = 7, h: Int = 9, picture: Boolean = true) =
         GenerateRequest(w, h, seed, 2, "2026-11-17", withPicture = picture)
 
-    private fun make(r: GenerateRequest) = generate(realWords, r, realPictures)
+    /** Two candidates are enough here; comparing them has its own test. */
+    private fun make(r: GenerateRequest) = generate(realWords, r.copy(candidates = 2), realPictures)
 
     /** Every check a generated puzzle must pass, picture or not. */
     private fun assertGood(p: Puzzle, label: String) {
@@ -292,9 +325,23 @@ class GenerateTest {
         assertEquals(tricky, parsePuzzle(puzzleToJson(tricky)))
     }
 
-    @Test fun `published puzzle 0002 passes the generator's own checks`() {
-        // Not compared with a fresh run: that would break as soon as a word is added to the list.
-        assertGood(parsePuzzle(File(repoRoot, "data/site/puzzles/0002.json").readText()), "0002")
+    @Test fun `published puzzle 0002 is valid`() {
+        // Not checked against the word list: words can be retired from it after a puzzle is out.
+        assertTrue(validate(parsePuzzle(File(repoRoot, "data/site/puzzles/0002.json").readText())).ok)
+    }
+
+    @Test fun `flaws count short answers and clues that name another answer`() {
+        fun puzzle(vararg grid: String, clues: List<Clue>) = Puzzle(1, "0001", 1, "2026-12-25", grid[0].length, grid.size, grid.toList(), clues, emptyList())
+        fun one(row: String, text: String) = puzzle(row, clues = listOf(Clue(Cell(0, 0), Dir.ACROSS, text)))
+        assertEquals(4, flaws(one("#АС", "Врвен пилот"), emptyMap()))
+        assertEquals(1, flaws(one("#ОКО", "Орган за вид"), emptyMap()))
+        assertEquals(0, flaws(one("#РЕКА", "Тече"), emptyMap()))
+        val two = listOf(Clue(Cell(0, 0), Dir.ACROSS, "Русокосата Монро"), Clue(Cell(1, 0), Dir.ACROSS, "Холивудска ѕвезда"))
+        assertEquals(15, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), emptyMap()))
+        assertEquals(17, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), mapOf("МОНРО" to 2)))
+        assertTrue(givesAway("НОВА", "НОВ"))
+        assertFalse(givesAway("ДЕЛЧЕВ", "ДЕЛ"))
+        assertFalse(givesAway("ОБНОВА", "НОВ"))
     }
 }
 

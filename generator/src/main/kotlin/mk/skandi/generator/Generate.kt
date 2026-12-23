@@ -120,10 +120,24 @@ internal fun fitsSplitCell(text: String): Boolean {
     return lines <= SPLIT_LINES
 }
 
-/** What makes a valid puzzle less nice: long clues in split cells (3 points each), and answers used recently. */
-internal fun flaws(p: Puzzle, recentUses: Map<String, Int>): Int =
-    3 * p.clues.groupBy { it.cell }.values.filter { it.size > 1 }.flatten().count { !fitsSplitCell(it.text) } +
-        p.entries().sumOf { recentUses[it.answer] ?: 0 }
+/** Whether a word in a clue is [answer] or a form of it with a short ending (НОВ and „Нова“, ЕЛЕН and „еленот“). */
+internal fun givesAway(clueWord: String, answer: String) = clueWord.startsWith(answer) && clueWord.length - answer.length <= 2
+
+private val CLUE_WORD = Regex("""\p{L}+""")
+
+/**
+ * What makes a valid puzzle less nice, in points: a clue that gives away another answer (15), a 2-letter answer (4),
+ * a long clue in a split cell (3), a 3-letter answer (1), and each recent use of an answer (1).
+ */
+internal fun flaws(p: Puzzle, recentUses: Map<String, Int>): Int {
+    val answers = p.entries().map { it.answer }
+    val clueWords = p.clues.flatMap { c -> CLUE_WORD.findAll(c.text).map { it.value.uppercase() }.toList() }.toSet()
+    return 15 * answers.count { a -> a.length > 2 && clueWords.any { givesAway(it, a) } } +
+        4 * answers.count { it.length == 2 } +
+        3 * p.clues.groupBy { it.cell }.values.filter { it.size > 1 }.flatten().count { !fitsSplitCell(it.text) } +
+        answers.count { it.length == 3 } +
+        answers.sumOf { recentUses[it] ?: 0 }
+}
 
 /** A picture block for one attempt: which word it shows and which cells it covers. */
 private data class PlacedPicture(val word: Word, val picture: Picture, val cells: Set<Cell>)

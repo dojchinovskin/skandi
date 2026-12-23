@@ -29,6 +29,7 @@ and plays them.
 | Split clue cells | Supported: a clue cell holds up to two clues, as in the magazines. |
 | No empty cells | Published puzzles are fully dense: every cell is a letter, a clue or the picture (owner, 2026-11-15). The validator warns on filler cells. |
 | Bent arrows | A clue's answer can start in the cell right of it or below it (`start` in the format), as in magazines. Needed for dense grids: with straight arrows only, the rows/columns next to the edge would all have to be unbroken long words. |
+| Answers | Longer, meaningful words; no prepositions, conjunctions or short pronouns as answers; names of famous people are welcome (owner, 2026-12). |
 | Words | Only real Macedonian words — no loanword slang (e.g. „ама“), no other languages. Applies to answers and clues. |
 | Keyboard | Macedonian layout (Љ Њ Е Р Т Ѕ…), not alphabetical. Approved. |
 | First grid size | About 7×9, growing as the word list grows. |
@@ -56,6 +57,7 @@ and plays them.
 | 5 | Picture block in the grid | A picture-clue puzzle generates and renders | Extending a design safely |
 | 6 | Puzzle archive + deploy | Site live with several puzzles | CI and deploy automation |
 | 7 | Polish: progress saving, check/reveal, larger grids | Agreed later | Parallel sessions, custom skills |
+| 8 | Better words: longer answers, famous names, livelier clues | Owner likes solving them | Turning feedback into measurable goals |
 
 ## Open risk
 Generator quality depends on the word list. A dense Scandinavian grid needs many short words (2–5
@@ -173,6 +175,22 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
     with their clue (owner's call).
   - 113 Kotlin tests, 106 web tests. All 23 puzzles solved to the win in Chrome at 390×664.
 
+- 2026-12-23: PR #9 merged. Owner's feedback: longer, more meaningful words, fewer за/на/те, famous names are fine,
+  the puzzles feel a bit boring. Milestone 8 on branch `m8-better-words`:
+  - Word list: 829 words (was 378). 48 grammar words and exclamations removed as answers; about 500 words added, around
+    180 of them famous people and characters (sections „Познати“ in `words.tsv`, easy to delete); 64 older clues
+    (mostly „Обратно од ...“) rewritten; РУДА and ВОЗ no longer share a root with their clue. ЛИ and ДАЛИ are now Bruce and Salvador.
+    Words checked against the Macedonian Hunspell dictionary; people and facts were not checked against a source.
+  - Generator: the search penalises 2- and 3-letter answers; `flaws` also counts short answers and clues that give away
+    another answer in the same puzzle, also with a short ending (НОВ, „Нова“); words not used in the last 21 puzzles go first. The letter check only rechecks what changed.
+    A 7×9 puzzle takes about 5–35 s, sometimes the full minute.
+  - Puzzles 0006–0023 (2026-12-25 to 2027-01-11) regenerated, seed = number × 13. Against the old ones: 2-letter answers
+    90 → 32, answers of 5+ letters 25 → 69, famous names 0 → 60, average length 3.1 → 3.8. 0001–0005 are unchanged.
+  - PR #10. Independent review: merge after fixes. Fixed: wrong spellings (now БОУВИ, МЕРКЈУРИ, ДЕП, ВЕРВЕРИЦА, ЛАМБА), clues sharing
+    a root or naming another answer; РИАНА removed (spelling not confirmed). Left for the owner's ear: КАФАНА.
+  - 115 Kotlin tests, 106 web tests. All 18 new puzzles solved to the win in Chrome at 390×664.
+  - Next ideas: more pictures (only six, so they repeat), a larger grid (8×10 now generates, at the time limit).
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
@@ -195,7 +213,7 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 ## Next session
 1. `git pull`, open the folder in Claude, and ask it to read `PLAN.md`.
-2. Owner reviews and merges the milestone 7 PR.
+2. Owner reviews and merges the milestone 8 PR.
 3. Puzzles run out after 2027-01-11 (the site then keeps showing the last one): generate the next batch
    from 0024.
 4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; that also makes larger grids possible.
