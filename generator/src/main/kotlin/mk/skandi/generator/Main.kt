@@ -15,7 +15,7 @@ Usage:
   generate [options]             Build a new puzzle from the word list
 
 Options for generate:
-  --width N, --height N   grid size (default 7 × 9)
+  --width N, --height N   grid size (default 8 × 12)
   --seed N                the same seed, word list and earlier puzzles give the same puzzle (default: random)
   --number N              puzzle number; the id is the number with 4 digits, e.g. 0002
                           (default: from the --out file name, else 1)
@@ -25,7 +25,10 @@ Options for generate:
                           (default 3)
   --words FILE            word list (default data/words/words.tsv); pictures.tsv is read from the same folder
   --picture FILE|none     picture to show, e.g. oblak.svg (default: a random picture word); none for no picture
-  --picture-size WxH      picture block in cells (default: about half the shorter side, e.g. 3x3 in 7×9)
+  --picture-size WxH      picture block in cells (default: about a third of the shorter side, e.g. 3x3 in 8×12)
+  --long N                words of 9+ letters to build the grid around (default 1 when the grid is 9+ high;
+                          others often turn up by themselves)
+  --with WORD,WORD        long words that must be in the puzzle, e.g. ПРЕДВИДЛИВОСТ (its 13 letters need --height 13)
   --out FILE              write the puzzle JSON here, named NNNN.json after --number (never overwrites),
                           and update index.json next to it; without it, only a preview"""
 
@@ -187,19 +190,22 @@ internal fun nextDate(earlier: List<Puzzle>, today: LocalDate): String {
 
 /** Builds a puzzle, prints a preview and writes it to --out if given. Returns true on success. */
 fun generateCommand(args: List<String>): Boolean {
-    val o = options(args, setOf("width", "height", "seed", "number", "date", "words", "out", "picture", "picture-size", "avoid")) ?: return false
+    val o = options(args, setOf("width", "height", "seed", "number", "date", "words", "out", "picture", "picture-size", "avoid", "long", "with")) ?: return false
     fun fail(message: String): Boolean { System.err.println(message); return false }
     fun int(name: String, default: Int): Int? {
         val v = o[name] ?: return default
         return v.toIntOrNull() ?: run { System.err.println("--$name: expected a number, got \"$v\""); null }
     }
-    val width = int("width", 7) ?: return false
-    val height = int("height", 9) ?: return false
+    val width = int("width", 8) ?: return false
+    val height = int("height", 12) ?: return false
     val out = o["out"]?.let(::File)
     // Number: --number, else the --out file name (0003.json → 3), else 1.
     val numberFromName = out?.name?.let { Regex("""(\d{4})\.json""").matchEntire(it) }?.groupValues?.get(1)?.toInt()
     val number = int("number", numberFromName ?: 1) ?: return false
     val avoid = int("avoid", 3) ?: return false
+    val long = int("long", if (height >= MIN_LONG_WORD) 1 else 0) ?: return false
+    if (long !in 0..4) return fail("--long: must be 0 to 4")
+    val with = o["with"]?.split(',')?.map { it.trim().uppercase() }?.filter { it.isNotEmpty() }.orEmpty()
     if (avoid < 0) return fail("--avoid: must be 0 or more")
     // The puzzles already in the --out folder: for the date and for answers to avoid.
     val published = try {
@@ -256,6 +262,10 @@ fun generateCommand(args: List<String>): Boolean {
         pictureFile = picture?.takeUnless { it == "none" },
         pictureSize = pictureSize,
         recentUses = uses,
+        longWords = long,
+        withWords = with,
+        candidates = 15,
+        timeLimitMillis = 120_000,
     )
     val started = System.nanoTime()
     val result = try {

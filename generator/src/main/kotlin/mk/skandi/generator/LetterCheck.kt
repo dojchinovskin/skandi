@@ -25,6 +25,10 @@ class LetterCheck(words: List<Word>) {
         IntArray(m.size) { pos -> (0 until LETTERS).fold(0) { set, l -> if (m[pos][l].any { it != 0L }) set or (1 shl l) else set } }
     }
 
+    /** How many words of [length] have [letter] at [position]. */
+    fun count(length: Int, position: Int, letter: Char): Int =
+        masks[length]?.get(position)?.get(MACEDONIAN_LETTERS.indexOf(letter))?.sumOf { it.countOneBits() } ?: 0
+
     /**
      * How many slots end up with no word that fits; 0 means the layout passes this check.
      * [fixed] pins a word to a slot (by index), as the picture's answer is.

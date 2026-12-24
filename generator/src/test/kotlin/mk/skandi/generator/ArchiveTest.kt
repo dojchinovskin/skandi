@@ -68,8 +68,9 @@ class ArchiveTest {
 class ArchiveCliTest {
     private val wordsArg = listOf("--words", File(repoRoot, "data/words/words.tsv").path)
     private fun folder() = File(Files.createTempDirectory("skandi").toFile(), "puzzles").apply { mkdirs() }
+    /** Small grids, which take seconds; the default size compares puzzles for up to two minutes. */
     private fun generateInto(folder: File, name: String, vararg more: String) =
-        generateCommand(listOf("--out", File(folder, name).path, "--seed", "5") + more + wordsArg)
+        generateCommand(listOf("--out", File(folder, name).path, "--seed", "5", "--width", "5", "--height", "6") + more + wordsArg)
     private fun read(folder: File, name: String) = parsePuzzle(File(folder, name).readText())
     private fun longAnswers(p: Puzzle) = p.entries().map { it.answer }.filter { it.length >= 3 }.toSet()
 
@@ -87,7 +88,7 @@ class ArchiveCliTest {
 
     @Test fun `avoid takes 0 or more`() {
         val f = folder()
-        val small = arrayOf("--width", "5", "--height", "6", "--avoid", "0")
+        val small = arrayOf("--avoid", "0")
         assertTrue(generateInto(f, "0001.json", "--date", "2099-01-01", *small))
         for (n in 2..6) assertTrue(generateInto(f, "000$n.json", *small))
         val answers = puzzleFiles(f).flatMap { longAnswers(read(f, it.name)) }

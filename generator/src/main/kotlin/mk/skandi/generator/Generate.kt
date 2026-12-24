@@ -21,14 +21,21 @@ data class GenerateRequest(
     /** Picture block size in cells; null picks one from the grid size, see [defaultPictureSize]. */
     val pictureSize: Pair<Int, Int>? = null,
     /** Layouts to try before giving up; each gets a fresh annealing run and a fill attempt. */
-    val attempts: Int = 200,
+    val attempts: Int = 5_000,
     /** Give up after this long too, e.g. when the word list is too small. */
     val timeLimitMillis: Long = 60_000,
     /** How often each answer was used in recent puzzles; less used words are preferred. */
     val recentUses: Map<String, Int> = emptyMap(),
     /** Finished puzzles to compare before taking the best, see [flaws]; stops early at a flawless one. */
     val candidates: Int = 5,
+    /** Long words (see [MIN_LONG_WORD]) to build the grid around: the owner wants every puzzle to have some. */
+    val longWords: Int = 0,
+    /** Words that must be among the long ones, e.g. ones the owner asked for. */
+    val withWords: List<String> = emptyList(),
 )
+
+/** From how many letters a word counts as long. */
+const val MIN_LONG_WORD = 9
 
 /** A generated puzzle plus how much work it took (shown by the command, useful for tuning). */
 data class Generated(val puzzle: Puzzle, val attempt: Int, val fillAttempts: Int, val cutShort: Boolean = false)
@@ -36,8 +43,8 @@ data class Generated(val puzzle: Puzzle, val attempt: Int, val fillAttempts: Int
 /** Answer lengths worth building slots for: the list must have at least this many words of a length. */
 const val MIN_WORDS_PER_LENGTH = 10
 
-/** A square block about half the grid's shorter side: 3×3 in 7×9, 4×4 in 8×8 (as in puzzle 0001). */
-fun defaultPictureSize(width: Int, height: Int): Pair<Int, Int> = (minOf(width, height) / 2).coerceAtLeast(1).let { it to it }
+/** A square block of a third to half the grid's shorter side, 3×3 in 7×9 and 8×12: it leaves long rows beside it. */
+fun defaultPictureSize(width: Int, height: Int): Pair<Int, Int> = ((minOf(width, height) + 2) / 3).coerceAtLeast(1).let { it to it }
 
 /** Thrown for requests that can't work at all (no usable picture, list too small); the message says why. */
 class GenerateException(message: String) : Exception(message)
@@ -71,6 +78,13 @@ fun generate(words: List<Word>, request: GenerateRequest, pictures: Map<String, 
         }
         chosen
     }
+    // The long words to choose from: they run down, the longer side of a phone puzzle.
+    val asked = request.withWords.map { a -> words.find { it.answer == a } ?: throw GenerateException("$a is not in the word list, or was used in the last few puzzles") }
+    asked.find { it.answer.length > request.height }?.let { throw GenerateException("${it.answer} needs a grid at least ${it.answer.length} high") }
+    val longCount = maxOf(request.longWords, asked.size)
+    val longChoices = words.filter { it.answer.length in MIN_LONG_WORD..request.height && it !in asked }
+        .let { all -> all.filter { (request.recentUses[it.answer] ?: 0) == 0 }.ifEmpty { all } }
+    if (longChoices.size + asked.size < longCount) throw GenerateException("not enough words of $MIN_LONG_WORD to ${request.height} letters for $longCount long words")
     val letters = LetterCheck(words)
 
     var fillAttempts = 0
@@ -80,26 +94,37 @@ fun generate(words: List<Word>, request: GenerateRequest, pictures: Map<String, 
     for (attempt in 1..request.attempts) {
         if (made >= request.candidates || System.nanoTime() > deadline) break
         val placed = if (pictureWords.isEmpty()) null else placePicture(request, pictureWords, pictures, random)
-        val goal = LayoutGoal(lengths, letters = letters, needWord = placed?.word?.answer)
-        val layout = searchLayout(request.width, request.height, goal, random, picture = placed?.cells.orEmpty(), deadline = deadline) ?: continue
-        // Pin the picture word to one of the slots of its length (trying them in random order).
-        val targets = if (placed == null) listOf(null) else layout.slots.indices
-            .filter { layout.slots[it].length == placed.word.answer.length && letters.deadSlots(layout.slots, mapOf(it to placed.word.answer)) == 0 }
-            .map { layout.slots[it] }.shuffled(random)
-        for (target in targets) {
-            fillAttempts++
-            val fixed = if (target == null) emptyMap() else mapOf(target to placed!!.word)
-            val fill = filler.fill(layout.slots, random, fixed = fixed, uses = request.recentUses) ?: continue
-            val puzzle = toPuzzle(layout, fill, request, random, placed?.let { it.picture to target!! })
-            // Belt and braces: never hand back a puzzle the validator would reject.
-            val report = validate(puzzle)
-            check(report.ok) { "generated an invalid puzzle (a generator bug): ${report.errors}" }
-            val flaws = flaws(puzzle, request.recentUses)
-            if (best == null || flaws < best!!.first) best = flaws to Generated(puzzle, attempt, fillAttempts)
-            if (flaws == 0) return best!!.second
-            made++
-            break // the next candidate gets a new layout
+        val longs = if (longCount == 0) LongWords.NONE else {
+            val chosen = asked + longChoices.filter { it != placed?.word }.shuffled(random).take(longCount - asked.size)
+            placeLongWords(chosen, request.width, request.height, placed?.cells.orEmpty(), random) ?: continue
         }
+        // Only the asked words are decided now; the others just reserve a place of their length, and the filler
+        // picks what fits there. Deciding them all up front leaves almost no grid that can be filled.
+        val decided = longs.slots.filterValues { it in asked }
+        val pinned = decided.mapValues { it.value.answer }
+        val goal = LayoutGoal(lengths + longs.slots.keys.map { it.length }, letters = letters, needWord = placed?.word?.answer, pinned = pinned, wordCounts = filler.lengths)
+        val layouts = searchLayouts(request.width, request.height, goal, random, picture = placed?.cells.orEmpty(), deadline = deadline, fixed = longs.cells)
+        // The next candidate gets a new layout search, so candidates don't all look alike.
+        val puzzle = layouts.firstNotNullOfOrNull { layout ->
+            // Pin the picture word to one of the slots of its length (trying them in random order).
+            val pins = goal.pinsIn(layout.slots)
+            val targets = if (placed == null) listOf(null) else layout.slots.indices
+                .filter { it !in pins && layout.slots[it].length == placed.word.answer.length && letters.deadSlots(layout.slots, pins + (it to placed.word.answer)) == 0 }
+                .map { layout.slots[it] }.shuffled(random)
+            targets.firstNotNullOfOrNull { target ->
+                fillAttempts++
+                val fixed = decided + if (target == null) emptyMap() else mapOf(target to placed!!.word)
+                filler.fill(layout.slots, random, fixed = fixed, uses = request.recentUses)
+                    ?.let { toPuzzle(layout, it, request, random, placed?.let { p -> p.picture to target!! }) }
+            }
+        } ?: continue
+        // Belt and braces: never hand back a puzzle the validator would reject.
+        val report = validate(puzzle)
+        check(report.ok) { "generated an invalid puzzle (a generator bug): ${report.errors}" }
+        val flaws = flaws(puzzle, request.recentUses)
+        if (best == null || flaws < best!!.first) best = flaws to Generated(puzzle, attempt, fillAttempts)
+        if (flaws == 0) return best!!.second
+        made++
     }
     return best?.second?.copy(fillAttempts = fillAttempts, cutShort = made < request.candidates && System.nanoTime() > deadline)
 }
@@ -126,21 +151,60 @@ internal fun givesAway(clueWord: String, answer: String) = clueWord.startsWith(a
 private val CLUE_WORD = Regex("""\p{L}+""")
 
 /**
- * What makes a valid puzzle less nice, in points: a clue that gives away another answer (15), a 2-letter answer (4),
- * a long clue in a split cell (3), a 3-letter answer (1), and each recent use of an answer (1).
+ * What makes a valid puzzle less nice, in points: a clue that gives away another answer (15), a 2-letter answer (6),
+ * a long clue in a split cell (3), a 3-letter answer (3), a 4-letter answer (1), each recent use of an answer (2), and each
+ * answer of 7+ letters it's short of three, in grids that have room for them (4).
  */
 internal fun flaws(p: Puzzle, recentUses: Map<String, Int>): Int {
     val answers = p.entries().map { it.answer }
     val clueWords = p.clues.flatMap { c -> CLUE_WORD.findAll(c.text).map { it.value.uppercase() }.toList() }.toSet()
     return 15 * answers.count { a -> a.length > 2 && clueWords.any { givesAway(it, a) } } +
-        4 * answers.count { it.length == 2 } +
+        6 * answers.count { it.length == 2 } +
         3 * p.clues.groupBy { it.cell }.values.filter { it.size > 1 }.flatten().count { !fitsSplitCell(it.text) } +
-        answers.count { it.length == 3 } +
-        answers.sumOf { recentUses[it] ?: 0 }
+        3 * answers.count { it.length == 3 } +
+        answers.count { it.length == 4 } +
+        2 * answers.sumOf { recentUses[it] ?: 0 } +
+        if (maxOf(p.width, p.height) < MIN_LONG_WORD) 0 else 4 * maxOf(0, 3 - answers.count { it.length >= 7 })
 }
 
 /** A picture block for one attempt: which word it shows and which cells it covers. */
 private data class PlacedPicture(val word: Word, val picture: Picture, val cells: Set<Cell>)
+
+/** Where the long words go: their slots, and the cells the layout search must leave alone (true: clue cell). */
+internal data class LongWords(val slots: Map<Slot, Word>, val cells: Map<Cell, Boolean>) {
+    companion object { val NONE = LongWords(emptyMap(), emptyMap()) }
+}
+
+/**
+ * Puts [words] into the grid, running down, each in its own random column with at least one column between
+ * them (long words side by side would need every pair of letters to start a word). The cell above and below
+ * a word becomes a clue cell; a word that starts at the top edge or under the picture has its clue on the left.
+ * Null when no arrangement is found in a few tries.
+ */
+internal fun placeLongWords(words: List<Word>, width: Int, height: Int, picture: Set<Cell>, random: Random): LongWords? {
+    retry@ for (attempt in 1..100) {
+        val slots = LinkedHashMap<Slot, Word>()
+        val cells = HashMap<Cell, Boolean>()
+        /** Claims a cell; false when it's already something else. */
+        fun claim(c: Cell, clue: Boolean) = c !in picture && !(c == Cell(0, 0) && !clue) && cells.getOrPut(c) { clue } == clue
+        for (word in words) {
+            val length = word.answer.length
+            if (length > height) return null
+            val col = random.nextInt(width)
+            if (slots.keys.any { Math.abs(it.start.col - col) < 2 }) continue@retry
+            val slot = Slot(Cell(random.nextInt(height - length + 1), col), Dir.DOWN, length)
+            if (!slot.cells.all { claim(it, false) }) continue@retry
+            val above = Cell(slot.start.row - 1, col)
+            val below = Cell(slot.start.row + length, col)
+            if (below.row < height && below !in picture && !claim(below, true)) continue@retry
+            if (above.row >= 0 && above !in picture) { if (!claim(above, true)) continue@retry }
+            else if (col == 0 || !claim(Cell(slot.start.row, col - 1), true)) continue@retry
+            slots[slot] = word
+        }
+        return LongWords(slots, cells)
+    }
+    return null
+}
 
 /** Picks a picture word and puts its block in a random corner of the grid. */
 private fun placePicture(request: GenerateRequest, words: List<Word>, info: Map<String, PictureInfo>, random: Random): PlacedPicture {

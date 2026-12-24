@@ -1,7 +1,6 @@
 package mk.skandi.generator
 
 import java.util.Random
-import kotlin.math.abs
 import kotlin.math.ln
 
 /** A place for one answer: a maximal run of 2+ letter cells, across or down. */
@@ -192,104 +191,292 @@ private class Flow(n: Int) {
 data class LayoutGoal(
     /** Answer lengths the word list can fill; a slot of any other length counts as a fault. */
     val lengths: Set<Int>,
-    /** Share of cells that are clue cells; magazine grids have about a third. */
-    val clueShare: Double = 0.30,
     /**
-     * Preference against short answers, per slot: the owner finds them dull (2026-12). Three-letter ones
-     * weigh less, because a dense grid can't do without some. The final choice is made by [flaws].
+     * Penalty per answer of 2, 3 and 4 letters: the owner finds short ones dull and wants long words (2026-12).
+     * Every clue cell needs an answer, so fewer short answers also means fewer clue cells and longer rows.
      */
-    val twoLetterPenalty: Double = 2.0,
-    val threeLetterPenalty: Double = 0.5,
+    val shortPenalties: List<Double> = listOf(6.0, 3.5, 1.0),
+    /** How many words there are of each length; without it the search ignores [tightPenalty]. */
+    val wordCounts: Map<Int, Int> = emptyMap(),
+    /**
+     * Penalty for a slot crossed so often that few words can be expected to fit, see [Sketch]. It leads to an open
+     * weave, where long words cross at about every other letter instead of at each one.
+     */
+    val tightPenalty: Double = 1.5,
     /** If set, slots the word list certainly can't fill count as faults too. */
     val letters: LetterCheck? = null,
     /** If set, the layout needs a slot this word can fill (the picture's answer). */
     val needWord: String? = null,
-)
+    /** Slots whose word is already decided (the long words); the search keeps their cells as they are. */
+    val pinned: Map<Slot, String> = emptyMap(),
+) {
+    /** [pinned] by index in [slots], the form [LetterCheck] takes. */
+    fun pinsIn(slots: List<Slot>): Map<Int, String> =
+        if (pinned.isEmpty()) emptyMap() else buildMap { slots.forEachIndexed { i, s -> pinned[s]?.let { put(i, it) } } }
+}
 
 /**
  * How far a layout is from usable: 0 means every rule in format/README.md holds (no orphan letters,
- * every slot has a fillable length, a complete clue assignment). Clue-cell count is only a preference,
- * so it adds a fraction and never decides between usable and not.
+ * every slot has a fillable length, a complete clue assignment) and, with [LayoutGoal.letters], that no slot
+ * is certainly unfillable.
  */
 fun faults(layout: Layout, goal: LayoutGoal): Int {
     val slots = layout.slots
-    val dead = goal.letters?.deadSlots(slots) ?: 0
+    val pins = goal.pinsIn(slots)
+    val dead = goal.letters?.deadSlots(slots, pins) ?: 0
     var faults = layout.orphans() + slots.count { it.length !in goal.lengths } + layout.assignment.missing + dead
     val need = goal.needWord
     if (need != null) {
-        val targets = slots.indices.filter { slots[it].length == need.length }
+        val targets = slots.indices.filter { slots[it].length == need.length && it !in pins }
         // Only worth the extra checks once the rest passes; until then "not yet" is enough.
         val fits = targets.isNotEmpty() && dead == 0 &&
-            (goal.letters == null || targets.any { goal.letters.deadSlots(slots, mapOf(it to need)) == 0 })
+            (goal.letters == null || targets.any { goal.letters.deadSlots(slots, pins + (it to need)) == 0 })
         if (!fits) faults++
     }
     return faults
 }
 
-/** Weight of one fault in the search cost: above any single preference. Only layouts with no faults are returned. */
-private const val FAULT_COST = 3.0
-
-/** The preferences' share of the cost: clue-cell count and short answers. */
-private fun preferences(layout: Layout, goal: LayoutGoal): Double {
-    val target = goal.clueShare * layout.width * layout.height
-    return 0.25 * abs(layout.clueCells.size - target) +
-        goal.twoLetterPenalty * layout.slots.count { it.length == 2 } +
-        goal.threeLetterPenalty * layout.slots.count { it.length == 3 }
-}
-
-/** Faults plus preferences; lower is better. */
-private fun cost(layout: Layout, goal: LayoutGoal, faults: Int): Double = FAULT_COST * faults + preferences(layout, goal)
-
-/**
- * A lower bound of [cost] that needs neither the clue assignment nor the letter check, the two slow parts.
- * Those only ever add faults, so a layout whose bound is already too high can be dropped without them.
- */
-private fun cheapCost(layout: Layout, goal: LayoutGoal): Double =
-    FAULT_COST * (layout.orphans() + layout.slots.count { it.length !in goal.lengths }) + preferences(layout, goal)
-
 /**
  * Searches for a usable layout by simulated annealing: start from random cells, flip one cell at a time,
- * keep changes that lower [cost] (and sometimes ones that raise it, less often as it cools).
- * Returns null if [steps] flips don't reach a usable layout; the caller then tries again.
+ * keep changes that lower the cost (and sometimes ones that raise it, less often as it cools).
+ * The cost is faults plus the preferences in [LayoutGoal]. It runs on plain arrays ([Sketch]) without the letter check,
+ * which is slow; that check, and the exact clue assignment, decide at the end whether the result is returned.
+ * Null when it isn't usable; the caller then tries again.
  */
 fun searchLayout(
     width: Int,
     height: Int,
     goal: LayoutGoal,
     random: Random,
-    steps: Int = 30_000,
+    steps: Int = 60_000,
+    picture: Set<Cell> = emptySet(),
+    deadline: Long = Long.MAX_VALUE,
+    fixed: Map<Cell, Boolean> = emptyMap(),
+): Layout? = searchLayouts(width, height, goal, random, steps, picture, deadline, fixed, atMost = 1).firstOrNull()
+
+/**
+ * As [searchLayout], but keeps wandering near the grid it found and returns up to [atMost] different usable ones, best
+ * first. A neighbour costs far less than a new search, and one of them can often be filled when the first can't.
+ */
+fun searchLayouts(
+    width: Int,
+    height: Int,
+    goal: LayoutGoal,
+    random: Random,
+    steps: Int = 60_000,
     picture: Set<Cell> = emptySet(),
     /** System.nanoTime() after which to stop early (returns null); Long.MAX_VALUE for no limit. */
     deadline: Long = Long.MAX_VALUE,
-): Layout? {
-    val isPicture = BooleanArray(width * height) { Cell(it / width, it % width) in picture }
-    var current = Layout(width, height, BooleanArray(width * height) { !isPicture[it] && random.nextDouble() < goal.clueShare }, isPicture)
+    /** Cells that must stay as they are: true for a clue cell, false for a letter (around the long words). */
+    fixed: Map<Cell, Boolean> = emptyMap(),
+    atMost: Int = 20,
+): List<Layout> {
     // The top-left cell is always a clue (unless it's picture): a letter there could have no clue next to it.
-    val corner = Cell(0, 0)
-    if (!current.isPicture(corner) && !current.isClue(corner)) current = current.flip(corner)
-    var currentFaults = faults(current, goal)
-    var currentCost = cost(current, goal, currentFaults)
-    val startTemp = 2.0
-    val endTemp = 0.05
-    for (step in 0 until steps) {
-        if (currentFaults == 0) return current
-        if (step % 512 == 0 && System.nanoTime() > deadline) return null
-        val temp = startTemp * Math.pow(endTemp / startTemp, step.toDouble() / steps)
-        val cell = Cell(random.nextInt(height), random.nextInt(width))
-        if (cell == corner || current.isPicture(cell)) continue
-        val next = current.flip(cell)
-        // Accept up to this cost: always when it's no worse, sometimes when it is. Drawn first, so most
-        // rejected layouts never reach the slow checks.
-        val limit = currentCost - temp * ln(1.0 - random.nextDouble())
-        val bound = cheapCost(next, goal)
-        if (bound > limit || bound + FAULT_COST * next.assignment.missing > limit) continue
-        val nextFaults = faults(next, goal)
-        val nextCost = cost(next, goal, nextFaults)
-        if (nextCost <= limit) {
-            current = next
-            currentFaults = nextFaults
-            currentCost = nextCost
+    val still = fixed + (Cell(0, 0) to true)
+    val sketch = Sketch(width, height, goal)
+    val free = mutableListOf<Int>()
+    for (i in 0 until width * height) {
+        val c = Cell(i / width, i % width)
+        val asClue = random.nextDouble() < START_CLUES
+        sketch.kind[i] = when {
+            c in picture -> Sketch.PICTURE
+            still[c] ?: asClue -> Sketch.CLUE
+            else -> Sketch.LETTER
         }
+        if (c !in picture && c !in still) free += i
     }
-    return if (currentFaults == 0) current else null
+    var cost = sketch.cost()
+    val checked = HashSet<String>()
+    val found = LinkedHashMap<String, Pair<Double, Layout>>()
+    /** Keeps the sketch if it passes the exact checks. */
+    fun keepIfUsable() {
+        val key = sketch.kind.joinToString("")
+        if (!checked.add(key)) return
+        val layout = Layout(
+            width, height,
+            BooleanArray(width * height) { sketch.kind[it] == Sketch.CLUE },
+            BooleanArray(width * height) { sketch.kind[it] == Sketch.PICTURE },
+        )
+        if (faults(layout, goal) == 0) found[key] = cost to layout
+    }
+    val total = if (free.isEmpty()) 0 else steps + steps / 2 // the extra half wanders at the end temperature
+    for (step in 0 until total) {
+        if (step % 512 == 0 && System.nanoTime() > deadline) return emptyList()
+        if (step >= steps && step % 40 == 0) {
+            sketch.cost() // the last try may have been undone
+            if (sketch.faults == 0) keepIfUsable()
+            if (found.size >= atMost || checked.size >= MAX_CHECKS) break
+        }
+        val temp = START_TEMP * Math.pow(END_TEMP / START_TEMP, minOf(1.0, step.toDouble() / steps))
+        val i = free[random.nextInt(free.size)]
+        sketch.kind[i] = 1 - sketch.kind[i]
+        val next = sketch.cost()
+        if (next <= cost - temp * ln(1.0 - random.nextDouble())) cost = next else sketch.kind[i] = 1 - sketch.kind[i]
+    }
+    sketch.cost()
+    if (found.isEmpty() && sketch.faults == 0) keepIfUsable()
+    return found.values.sortedBy { it.first }.map { it.second }
+}
+
+/** Share of clue cells to start from, near where good grids end up. */
+private const val START_CLUES = 0.27
+private const val START_TEMP = 2.5
+private const val END_TEMP = 0.5
+
+/** Exact checks per search: they're slow, and when this many neighbours fail the rest will too. */
+private const val MAX_CHECKS = 60
+
+/** Weight of one fault in the search cost: above any single preference. */
+private const val FAULT_COST = 5.0
+
+/**
+ * A layout as plain int arrays, for the thousands of tries per second the search makes; [Layout] is the readable form.
+ * [cost] recounts everything: slots, orphans, clue assignment and preferences.
+ */
+private class Sketch(val width: Int, val height: Int, val goal: LayoutGoal) {
+    val kind = IntArray(width * height)
+    /** Broken rules found by the last [cost]. The clue assignment is a lower bound; [assignClues] is exact. */
+    var faults = 0
+        private set
+
+    private val fillable = BooleanArray(maxOf(width, height) + 1) { it in goal.lengths }
+    private val needLength = goal.needWord?.length ?: 0
+    /** How many pinned slots have the needed length: those can't take the picture's word. */
+    private val needSlots = if (needLength == 0) 0 else 1 + goal.pinned.values.count { it.length == needLength }
+
+    // Per slot: its possible clue spots, numbered 2 × cell (answer starts right) or 2 × cell + 1 (below), or -1.
+    private val left = IntArray(width * height * 2)
+    private val above = IntArray(width * height * 2)
+    private var slots = 0
+    private val inSlot = IntArray(width * height)
+    private val start = IntArray(width * height * 2)
+    private val length = IntArray(width * height * 2)
+    /** ln of the number of words per length: how much choice a slot starts with. */
+    private val choice = DoubleArray(maxOf(width, height) + 1) { ln((goal.wordCounts[it] ?: 1).toDouble()) }
+    /** The letter each cell already has from a pinned word, or a space. */
+    private val known = CharArray(width * height) { ' ' }.also { k ->
+        for ((slot, word) in goal.pinned) slot.cells.forEachIndexed { i, c -> k[c.row * width + c.col] = word[i] }
+    }
+    private val fitting = HashMap<Int, Double>()
+
+    /** ln of how many words of [length] have [letter] at [position]; far below zero when there are none. */
+    private fun fitting(length: Int, position: Int, letter: Char): Double =
+        fitting.getOrPut((length * 64 + position) * 64 + MACEDONIAN_LETTERS.indexOf(letter)) {
+            goal.letters?.count(length, position, letter)?.let { if (it == 0) -8.0 else ln(it.toDouble()) } ?: choice[length]
+        }
+    // Matchings: which slot holds each spot, and which slot answers for each clue cell.
+    private val spotSlot = IntArray(width * height * 2)
+    private val cellSlot = IntArray(width * height)
+    private val seen = IntArray(width * height * 2)
+    private var round = 0
+
+    fun cost(): Double {
+        slots = 0
+        inSlot.fill(0)
+        var preference = 0.0
+        faults = 0
+        var needed = 0
+        for (dir in 0..1) {
+            val step = if (dir == 0) 1 else width
+            val lines = if (dir == 0) height else width
+            val size = if (dir == 0) width else height
+            for (line in 0 until lines) {
+                var i = if (dir == 0) line * width else line
+                var run = 0
+                for (k in 0..size) {
+                    if (k < size && kind[i] == LETTER) run++
+                    else {
+                        if (run >= 2) {
+                            val first = i - run * step
+                            val row = first / width
+                            val col = first % width
+                            left[slots] = if (col > 0 && kind[first - 1] == CLUE) 2 * (first - 1) else -1
+                            above[slots] = if (row > 0 && kind[first - width] == CLUE) 2 * (first - width) + 1 else -1
+                            for (n in 0 until run) inSlot[first + n * step]++
+                            start[slots] = if (dir == 0) first else -1 - first // the sign tells the direction
+                            length[slots] = run
+                            slots++
+                            if (!fillable[run]) faults++
+                            if (run == needLength) needed++
+                            if (run - 2 < goal.shortPenalties.size) preference += goal.shortPenalties[run - 2]
+                        }
+                        run = 0
+                    }
+                    i += step
+                }
+            }
+        }
+        for (i in kind.indices) {
+            if (kind[i] == LETTER && inSlot[i] == 0) faults++
+        }
+        if (goal.wordCounts.isNotEmpty()) for (s in 0 until slots) preference += goal.tightPenalty * tightness(s)
+        if (needed < needSlots) faults++
+        faults += unassigned()
+        return FAULT_COST * faults + preference
+    }
+
+    /**
+     * How far slot [s] is from having enough choice. A crossing leaves about one word in [LETTER_CHOICE] squared, so
+     * each of the two words pays half of that; what's left of ln(number of words) should stay above [SPARE_CHOICE].
+     */
+    private fun tightness(s: Int): Double {
+        val across = start[s] >= 0
+        val first = if (across) start[s] else -1 - start[s]
+        val step = if (across) 1 else width
+        var crossings = 0
+        var decided = 0
+        var words = choice[length[s]]
+        for (n in 0 until length[s]) {
+            val cell = first + n * step
+            if (known[cell] != ' ') {
+                decided++
+                words += fitting(length[s], n, known[cell]) - choice[length[s]] // as if letters were independent
+            } else if (inSlot[cell] == 2) crossings++
+        }
+        if (decided == length[s]) return 0.0 // a pinned word itself
+        return maxOf(0.0, SPARE_CHOICE + crossings * LETTER_CHOICE - words)
+    }
+
+    /** Slots that can't all get a spot of their own, plus clue cells that can't all get a slot of their own. */
+    private fun unassigned(): Int {
+        spotSlot.fill(-1)
+        cellSlot.fill(-1)
+        var missing = 0
+        var used = 0
+        for (s in 0 until slots) {
+            round++
+            if (!spotFor(s)) missing++
+            round++
+            if (cellFor(s)) used++
+        }
+        return missing + kind.count { it == CLUE } - used
+    }
+
+    /** Gives slot [s] a spot, moving other slots to their second choice when needed (augmenting path). */
+    private fun spotFor(s: Int): Boolean = trySpot(s, left[s]) || trySpot(s, above[s])
+    private fun trySpot(s: Int, spot: Int): Boolean {
+        if (spot < 0 || seen[spot] == round) return false
+        seen[spot] = round
+        if (spotSlot[spot] >= 0 && !spotFor(spotSlot[spot])) return false
+        spotSlot[spot] = s
+        return true
+    }
+
+    private fun cellFor(s: Int): Boolean = tryCell(s, left[s]) || tryCell(s, above[s])
+    private fun tryCell(s: Int, spot: Int): Boolean {
+        if (spot < 0 || seen[spot / 2] == round) return false
+        seen[spot / 2] = round
+        if (cellSlot[spot / 2] >= 0 && !cellFor(cellSlot[spot / 2])) return false
+        cellSlot[spot / 2] = s
+        return true
+    }
+
+    companion object {
+        /** Half of ln(1 / the chance that two words agree on a letter), about 1 in 14 for Macedonian. */
+        const val LETTER_CHOICE = 1.3
+        const val SPARE_CHOICE = 0.5
+        const val LETTER = 0
+        const val CLUE = 1
+        const val PICTURE = 2
+    }
 }
