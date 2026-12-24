@@ -25,7 +25,7 @@
     { "row": 0, "col": 3, "dir": "down", "start": "right", "text": "Африка или Азија" },
     { "row": 2, "col": 0, "dir": "across", "start": "below", "text": "За постарите" },
     { "row": 2, "col": 1, "dir": "down", "text": "Љубоморен Мавар" },
-    { "row": 2, "col": 3, "dir": "down", "text": "На постер в соба" },
+    { "row": 2, "col": 3, "dir": "down", "text": "На постер во соба" },
     { "row": 3, "col": 5, "dir": "down", "start": "right", "text": "Се носи на глава" },
     { "row": 3, "col": 7, "dir": "down", "text": "Роберт де ..., „Таксист“" },
     { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Ален, француски убавец" },

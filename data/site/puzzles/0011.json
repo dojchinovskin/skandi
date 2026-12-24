@@ -30,7 +30,7 @@
     { "row": 3, "col": 2, "dir": "across", "text": "На неа стои актерот" },
     { "row": 4, "col": 0, "dir": "across", "start": "below", "text": "Дантеов прв дел" },
     { "row": 4, "col": 2, "dir": "across", "text": "Трева и два гола" },
-    { "row": 5, "col": 5, "dir": "down", "text": "Од него излегува зајак" },
+    { "row": 5, "col": 5, "dir": "down", "text": "Се носи на глава, со обод" },
     { "row": 5, "col": 7, "dir": "down", "text": "Град на оризот" },
     { "row": 6, "col": 0, "dir": "across", "start": "below", "text": "Мало животно во земјата" },
     { "row": 6, "col": 2, "dir": "across", "text": "Манастир кај Тетово" },

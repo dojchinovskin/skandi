@@ -23,7 +23,7 @@
     { "row": 0, "col": 0, "dir": "down", "start": "right", "text": "Правила на јазикот" },
     { "row": 0, "col": 2, "dir": "down", "start": "right", "text": "Меѓу главата и телото" },
     { "row": 0, "col": 4, "dir": "down", "start": "right", "text": "Му се спие" },
-    { "row": 0, "col": 6, "dir": "down", "start": "right", "text": "Почива в пирамида" },
+    { "row": 0, "col": 6, "dir": "down", "start": "right", "text": "Почива во пирамида" },
     { "row": 1, "col": 0, "dir": "across", "start": "below", "text": "Што е на сликата?", "highlight": true },
     { "row": 1, "col": 2, "dir": "across", "text": "Околу слика" },
     { "row": 2, "col": 4, "dir": "down", "text": "Драма што се пее" },

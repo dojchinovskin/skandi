@@ -205,7 +205,8 @@ fun generateCommand(args: List<String>): Boolean {
     val avoid = int("avoid", 3) ?: return false
     val long = int("long", if (height >= MIN_LONG_WORD) 1 else 0) ?: return false
     if (long !in 0..4) return fail("--long: must be 0 to 4")
-    val with = o["with"]?.split(',')?.map { it.trim().uppercase() }?.filter { it.isNotEmpty() }.orEmpty()
+    if (long > 0 && height < MIN_LONG_WORD) return fail("--long: long words run down, so the grid must be at least $MIN_LONG_WORD high")
+    val with = o["with"]?.split(',')?.map { it.trim().uppercase() }?.filter { it.isNotEmpty() }?.distinct().orEmpty()
     if (avoid < 0) return fail("--avoid: must be 0 or more")
     // The puzzles already in the --out folder: for the date and for answers to avoid.
     val published = try {
