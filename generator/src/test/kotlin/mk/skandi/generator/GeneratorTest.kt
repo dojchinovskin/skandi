@@ -89,9 +89,9 @@ class LayoutTest {
 
     @Test fun `layout search keeps the picture block and makes room for the picture word`() {
         val picture = setOf(Cell(0, 0), Cell(0, 1), Cell(1, 0), Cell(1, 1))
-        val goal = LayoutGoal(setOf(2, 3, 4, 5, 6), letters = LetterCheck(realWords), needWord = "ОБЛАК")
+        val goal = LayoutGoal(setOf(2, 3, 4, 5, 6), letters = LetterCheck(realWords), needWord = "ОБЛАК", wordCounts = Filler(realWords).lengths)
         // One search may fail (the generator then tries again), so take the first of a few that works.
-        val l = (1L..10L).firstNotNullOf { searchLayout(6, 7, goal, Random(it), picture = picture) }
+        val l = (1L..100L).firstNotNullOf { searchLayout(7, 9, goal, Random(it), picture = picture) }
         assertEquals(picture, l.cells.filter { l.isPicture(it) }.toSet())
         assertTrue(l.slots.any { it.length == 5 })
         assertEquals(0, faults(l, goal))
@@ -273,7 +273,7 @@ class GenerateTest {
     @Test fun `flaws count long clues in split cells and recently used answers`() {
         val p = make(request(1))!!.puzzle
         val answer = p.entries().first().answer
-        assertEquals(flaws(p, emptyMap()) + 2, flaws(p, mapOf(answer to 2)))
+        assertEquals(flaws(p, emptyMap()) + 4, flaws(p, mapOf(answer to 2)))
         val split = p.clues.groupBy { it.cell }.values.first { it.size > 1 }.first()
         val worse = p.copy(clues = p.clues.map { if (it == split) it.copy(text = "Прашален збор за нешто") else it })
         assertEquals(flaws(p.copy(clues = p.clues.map { if (it == split) it.copy(text = "Рид") else it }), emptyMap()) + 3, flaws(worse, emptyMap()))
@@ -294,6 +294,33 @@ class GenerateTest {
         repeat(5) { seed ->
             assertEquals("ВГ", Filler(list).fill(l.slots, Random(seed.toLong()), uses = mapOf("АБ" to 2, "ДЕ" to 1))!!.values.single().answer)
         }
+    }
+
+    @Test fun `long words get their own columns, clue cells and room`() {
+        val picture = (0..2).flatMap { r -> (0..2).map { c -> Cell(r, c) } }.toSet()
+        val long = words("АСИСТЕНЦИЈА", "ДОСТОИНСТВО")
+        repeat(20) { seed ->
+            val placed = placeLongWords(long, 8, 12, picture, Random(seed.toLong()))!!
+            assertEquals(long.toSet(), placed.slots.values.toSet())
+            val (a, b) = placed.slots.keys.toList()
+            assertTrue("not side by side", Math.abs(a.start.col - b.start.col) >= 2)
+            for (s in placed.slots.keys) {
+                assertTrue(s.cells.all { it !in picture && placed.cells[it] == false })
+                val above = Cell(s.start.row - 1, s.start.col)
+                val left = Cell(s.start.row, s.start.col - 1)
+                assertTrue("has a clue cell", placed.cells[above] == true || placed.cells[left] == true)
+            }
+        }
+        assertNull("too long for the grid", placeLongWords(long, 8, 10, picture, Random(1)))
+    }
+
+    @Test fun `a puzzle is built around long words`() {
+        val r = request(3, 7, 10, picture = false).copy(timeLimitMillis = 120_000, candidates = 1)
+        val p = generate(realWords, r.copy(longWords = 1), realPictures)!!.puzzle
+        assertGood(p, "long")
+        assertTrue(p.entries().any { it.answer.length >= MIN_LONG_WORD })
+        assertThrows(GenerateException::class.java) { generate(realWords, r.copy(withWords = listOf("НЕМАТАКОВЗБОР")), realPictures) }
+        assertThrows(GenerateException::class.java) { generate(realWords, r.copy(withWords = listOf("ПРЕДВИДЛИВОСТ")), realPictures) } // 13 letters
     }
 
     @Test fun `other sizes work`() {
@@ -333,12 +360,14 @@ class GenerateTest {
     @Test fun `flaws count short answers and clues that name another answer`() {
         fun puzzle(vararg grid: String, clues: List<Clue>) = Puzzle(1, "0001", 1, "2026-12-25", grid[0].length, grid.size, grid.toList(), clues, emptyList())
         fun one(row: String, text: String) = puzzle(row, clues = listOf(Clue(Cell(0, 0), Dir.ACROSS, text)))
-        assertEquals(4, flaws(one("#АС", "Врвен пилот"), emptyMap()))
-        assertEquals(1, flaws(one("#ОКО", "Орган за вид"), emptyMap()))
-        assertEquals(0, flaws(one("#РЕКА", "Тече"), emptyMap()))
+        assertEquals(6, flaws(one("#АС", "Врвен пилот"), emptyMap()))
+        assertEquals(3, flaws(one("#ОКО", "Орган за вид"), emptyMap()))
+        assertEquals(1, flaws(one("#РЕКА", "Тече"), emptyMap()))
+        assertEquals(0, flaws(one("#БАЛЕТ", "Танц"), emptyMap()))
+        assertEquals("a big grid should have three long answers", 8, flaws(one("#АСИСТЕНЦИЈА", "Помош"), emptyMap()))
         val two = listOf(Clue(Cell(0, 0), Dir.ACROSS, "Русокосата Монро"), Clue(Cell(1, 0), Dir.ACROSS, "Холивудска ѕвезда"))
         assertEquals(15, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), emptyMap()))
-        assertEquals(17, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), mapOf("МОНРО" to 2)))
+        assertEquals(19, flaws(puzzle("#АДЕЛА", "#МОНРО", clues = two), mapOf("МОНРО" to 2)))
         assertTrue(givesAway("НОВА", "НОВ"))
         assertFalse(givesAway("ДЕЛЧЕВ", "ДЕЛ"))
         assertFalse(givesAway("ОБНОВА", "НОВ"))
@@ -349,9 +378,12 @@ class GenerateCliTest {
     private fun tmp() = Files.createTempDirectory("skandi").toFile()
     private val wordsArg = listOf("--words", File(repoRoot, "data/words/words.tsv").path)
 
+    /** A small grid: the default 8×12 compares puzzles for up to two minutes. */
+    private val small = listOf("--width", "5", "--height", "6")
+
     @Test fun `writes a valid puzzle and never overwrites`() {
         val out = File(tmp(), "puzzles/0002.json")
-        val args = listOf("--seed", "5", "--number", "2", "--date", "2026-11-17", "--out", out.path) + wordsArg
+        val args = listOf("--seed", "5", "--number", "2", "--date", "2026-11-17", "--out", out.path) + small + wordsArg
         assertTrue(generateCommand(args))
         val p = parsePuzzle(out.readText())
         assertTrue(validate(p).ok)
@@ -364,11 +396,11 @@ class GenerateCliTest {
     }
 
     @Test fun `picture options`() {
-        assertTrue(generateCommand(listOf("--seed", "1", "--picture", "none") + wordsArg))
-        assertTrue(generateCommand(listOf("--seed", "1", "--picture", "NONE") + wordsArg))
+        assertTrue(generateCommand(listOf("--seed", "1", "--picture", "none") + small + wordsArg))
+        assertTrue(generateCommand(listOf("--seed", "1", "--picture", "NONE") + small + wordsArg))
         assertFalse(generateCommand(listOf("--picture", "none", "--picture-size", "2x2") + wordsArg))
         assertFalse(generateCommand(listOf("--picture-size", "99999999999x3") + wordsArg))
-        assertTrue(generateCommand(listOf("--seed", "1", "--picture", "kluch.svg", "--picture-size", "2x2") + wordsArg))
+        assertTrue(generateCommand(listOf("--seed", "1", "--picture", "kluch.svg", "--picture-size", "2x2", "--width", "6", "--height", "8", "--long", "0") + wordsArg))
         assertFalse(generateCommand(listOf("--seed", "1", "--picture", "nema.svg") + wordsArg))
         assertFalse(generateCommand(listOf("--picture-size", "3") + wordsArg))
         assertFalse(generateCommand(listOf("--picture-size", "9x9") + wordsArg))

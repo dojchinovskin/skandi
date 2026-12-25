@@ -84,6 +84,15 @@ function PictureCell({ cell }: { cell: Extract<CellInfo, { kind: "picture" }> })
 /** Split-cell clues longer than this need three lines, so they get tighter spacing. */
 const TIGHT = 18;
 
+/** Letters that fit on one line of a clue cell. Browsers can't hyphenate Macedonian, so a longer word would break
+ *  anywhere; the clue is set smaller instead (the clue bar shows it at full size). */
+const LINE = 8;
+
+function clueSize(text: string): CSSProperties | undefined {
+  const longest = Math.max(...text.split(/[^\p{L}]+/u).map((w) => w.length));
+  return longest > LINE ? { fontSize: `${Math.max(0.7, LINE / longest).toFixed(2)}em` } : undefined;
+}
+
 /** One clue, or two stacked (the one starting right on top, the one starting below underneath), like the
  *  split cells in magazine скандинавки. Each arrow sits on the edge where its answer starts. */
 function ClueCell({ clues, active, dispatch }: { clues: Entry[]; active: Entry; dispatch: (a: Action) => void }) {
@@ -96,7 +105,7 @@ function ClueCell({ clues, active, dispatch }: { clues: Entry[]; active: Entry; 
           onClick={() => dispatch({ type: "selectEntry", index: e.index })}
           aria-label={`${e.dir === "across" ? "Хоризонтално" : "Вертикално"}: ${e.clue.text}`}
         >
-          <span className="clue-text">{e.clue.text}</span>
+          <span className="clue-text" style={clueSize(e.clue.text)}>{e.clue.text}</span>
           <Arrow entry={e} />
         </button>
       ))}

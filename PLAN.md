@@ -191,12 +191,28 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
   - 115 Kotlin tests, 106 web tests. All 18 new puzzles solved to the win in Chrome at 390×664.
   - Next ideas: more pictures (only six, so they repeat), a larger grid (8×10 now generates, at the time limit).
 
+- 2026-12-24: PR #10 merged. Owner played and still wants **much longer words** („предвидливост“, „асистенција“); two- and
+  three-letter words don't feel like a скандинавка. It's a fun game: small mistakes in words are fine, one quick check is
+  enough. Milestone 9 on branch `m9-bigger-words`:
+  - Word list: 1661 words (was 829), mostly 5–13 letters: abstract nouns, professions, nature, countries, food. Spell-checked
+    with the Macedonian Hunspell dictionary; facts in the clues weren't checked against a source.
+  - Default grid 8×12 (was 7×9), so words up to 12 letters fit; `--height 13` for ПРЕДВИДЛИВОСТ. Every puzzle has a word of 9+ letters.
+    `--long N` sets how many are forced, `--with WORD` asks for a particular one.
+  - Layout search rewritten on plain arrays (~30× faster per step). It minimises short answers and estimates how fillable
+    each slot is, which gives an open weave instead of tight blocks. It returns several neighbouring grids per run.
+    The filler looks further ahead (arc consistency). A puzzle takes up to 2 min; it keeps the best of 15.
+  - `flaws` weighs short answers more and wants three answers of 7+ letters.
+  - Puzzles 0005–0023 (2026-12-24 to 2027-01-11) regenerated.
+    Against the ones they replace, per puzzle: 2-letter answers 2.2 → 0.8, 3-letter 6.4 → 3.7, 5+ letters 3.7 → 12.3;
+    average length 3.7 → 4.61. All 19 solved to the win in Chrome at 390×664, no clue overflows.
+  - 117 Kotlin tests, 106 web tests.
+  - Site: a clue with a word over 8 letters is set smaller instead of breaking mid-word.
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
 - Picture position: only the four corners so far; magazines also put pictures along an edge.
-- Bigger grids are slow near the time limit (9×11 ~9 s here, 10×12 ~30 s); the limit is 60 s, so a slower
-  laptop may give up where this machine doesn't. Try another seed.
+- A slower laptop finds fewer puzzles in the 2-minute limit, so it may pick a different one or give up. Try another seed.
 - Clue length: on small phones (320px) clue cells are ~37px wide, and words longer than ~8 letters break
   mid-word (browsers can't hyphenate Macedonian). The generator (milestone 4) should prefer short clue words,
   or we add soft hyphens to long words in the word list. `words-check` warns about such words; it rejects
@@ -213,7 +229,7 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 ## Next session
 1. `git pull`, open the folder in Claude, and ask it to read `PLAN.md`.
-2. Owner reviews and merges the milestone 8 PR.
+2. Owner reviews and merges the milestone 9 PR.
 3. Puzzles run out after 2027-01-11 (the site then keeps showing the last one): generate the next batch
    from 0024.
 4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; that also makes larger grids possible.

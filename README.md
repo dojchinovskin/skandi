@@ -24,7 +24,7 @@ cd generator
 ./gradlew build                                  # Windows: gradlew.bat build
 ./gradlew run --args="validate data/site/puzzles/0001.json"
 ./gradlew run --args="words-check data/words/words.tsv"   # errors, warnings, words per length
-./gradlew run --args="generate --seed 11"                   # preview a new 7×9 puzzle with a picture
+./gradlew run --args="generate --seed 11"                   # preview a new 8×12 puzzle with a picture (up to 2 min)
 # Publish the next puzzle: number from the file name, date = first free day, index.json updated
 ./gradlew run --args="generate --out data/site/puzzles/0024.json"
 ./gradlew run --args="index data/site/puzzles"              # after deleting or editing a puzzle by hand
