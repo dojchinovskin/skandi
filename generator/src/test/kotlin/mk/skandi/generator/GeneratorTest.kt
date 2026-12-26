@@ -271,7 +271,8 @@ class GenerateTest {
     }
 
     @Test fun `flaws count long clues in split cells and recently used answers`() {
-        val p = make(request(1))!!.puzzle
+        // Which puzzles have a cell with two clues changes with the word list, so take the first seed that does.
+        val p = (1L..20L).firstNotNullOf { seed -> make(request(seed))?.puzzle?.takeIf { p -> p.clues.groupBy { it.cell }.values.any { it.size > 1 } } }
         val answer = p.entries().first().answer
         assertEquals(flaws(p, emptyMap()) + 4, flaws(p, mapOf(answer to 2)))
         val split = p.clues.groupBy { it.cell }.values.first { it.size > 1 }.first()

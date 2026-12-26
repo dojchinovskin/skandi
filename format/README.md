@@ -44,7 +44,7 @@ Grid characters:
 | `А Б В Г Д Ѓ Е Ж З Ѕ И Ј К Л Љ М Н Њ О П Р С Т Ќ У Ф Х Ц Ч Џ Ш` | A letter cell; the character is the solution. Only these 31 uppercase Macedonian letters (not Й, not Latin look-alikes). |
 | `#` | A clue cell. Holds one or two clues. |
 | `*` | Part of a picture. |
-| `.` | An empty filler cell (plain grey, no clue). Allowed, but published puzzles should have none (the generator warns). |
+| `.` | A cell with no letter and no clue. Fine where no answer could start (no letter to its right or below), as in the corner of a magazine grid: the site prints the logo in the top-left corner and the puzzle number elsewhere. Anywhere else published puzzles should have none (the generator warns). |
 
 ### Arrows: where an answer starts
 
@@ -81,7 +81,8 @@ really exists) and is what the website's tests use.
 
 Answers are not stored separately: both sides derive them from `grid` + `clues`, so they can never disagree.
 
-Warnings (allowed, but the generator reports them): the same answer used twice, and filler (`.`) cells.
+Warnings (allowed, but the generator reports them): the same answer used twice, and filler (`.`) cells next to a letter
+that could have held a clue.
 
 ## The archive: `index.json`
 

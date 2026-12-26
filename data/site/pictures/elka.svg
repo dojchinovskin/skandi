@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75 100">
+  <rect width="75" height="100" fill="#20385a"/>
+  <ellipse cx="37" cy="99" rx="55" ry="12" fill="#eef4fa"/>
+  <rect x="33" y="80" width="9" height="12" fill="#7a5236"/>
+  <path d="M37.500 58 L62 83 H13 Z" fill="#2f7a4a"/><path d="M37.500 38 L57 63 H18 Z" fill="#37894f"/><path d="M37.500 18 L52 43 H23 Z" fill="#419a5b"/>
+  <polygon points="37.5,8.0 39.5,13.2 45.1,13.5 40.7,17.1 42.2,22.5 37.5,19.4 32.8,22.5 34.3,17.1 29.9,13.5 35.5,13.2" fill="#f6c945"/>
+  <g><circle cx="33" cy="37" r="2.6" fill="#e2574c"/><circle cx="43" cy="40" r="2.6" fill="#f6c945"/><circle cx="28" cy="58" r="2.8" fill="#7ec3ee"/><circle cx="40" cy="55" r="2.8" fill="#e2574c"/><circle cx="50" cy="60" r="2.8" fill="#f6c945"/><circle cx="22" cy="78" r="3" fill="#e2574c"/><circle cx="35" cy="74" r="3" fill="#f6c945"/><circle cx="50" cy="78" r="3" fill="#7ec3ee"/></g>
+  <g fill="#ffffff"><circle cx="10" cy="20" r="1.6"/><circle cx="64" cy="14" r="1.6"/><circle cx="66" cy="46" r="1.6"/><circle cx="8" cy="54" r="1.6"/><circle cx="18" cy="38" r="1.2"/></g>
+</svg>
