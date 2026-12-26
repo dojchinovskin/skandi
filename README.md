@@ -12,6 +12,7 @@ offline by a Kotlin tool and published as JSON; the website only plays them. See
 | `web/` | The website: TypeScript + React + Vite. |
 | `data/site/` | Published files, served as-is by the website: `puzzles/*.json` (with `index.json`, the archive list), `pictures/*`. |
 | `data/words/` | The word list the generator picks answers and clues from (`words.tsv`, format in its `README.md`). Not published. |
+| `tools/magazine/` | Finds the open, magazine-style grids; `from-grid` in the generator turns them into puzzles. |
 | `demo/` | The approved static design demo (milestone 0). |
 
 ## Running it
@@ -25,8 +26,8 @@ cd generator
 ./gradlew run --args="validate data/site/puzzles/0001.json"
 ./gradlew run --args="words-check data/words/words.tsv"   # errors, warnings, words per length
 ./gradlew run --args="generate --seed 11"                   # preview a new 8×12 puzzle with a picture (up to 2 min)
-# Publish the next puzzle: number from the file name, date = first free day, index.json updated
-./gradlew run --args="generate --out data/site/puzzles/0024.json"
+# Publish the next puzzle from a finished grid (tools/magazine/README.md): date = first free day, index.json updated
+./gradlew run --args="from-grid tools/magazine/grids/0024.txt --out data/site/puzzles/0024.json"
 ./gradlew run --args="index data/site/puzzles"              # after deleting or editing a puzzle by hand
 ./gradlew run --args="help"                                 # all options
 

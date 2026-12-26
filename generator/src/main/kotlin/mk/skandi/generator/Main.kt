@@ -329,6 +329,10 @@ fun fromGridCommand(args: List<String>): Boolean {
     }
     print(preview(puzzle))
     validate(puzzle).warnings.forEach { println("  warning: $it") }
+    // magazinePuzzle avoids these when a word has another clue; when it hasn't, someone should write one.
+    puzzle.entries().map { it.answer }.let { answers ->
+        for (c in puzzle.clues) answers.filter { names(c.text, it) }.forEach { println("  warning: clue „${c.text}“ names the answer $it") }
+    }
     if (out != null) {
         out.absoluteFile.parentFile.mkdirs()
         out.writeText(puzzleToJson(puzzle))

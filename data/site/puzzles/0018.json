@@ -22,7 +22,7 @@
     "#АЛАТ#ТОНИ"
   ],
   "clues": [
-    { "row": 0, "col": 1, "dir": "down", "text": "Прави помало" },
+    { "row": 0, "col": 1, "dir": "down", "text": "Скратува, стеснува" },
     { "row": 0, "col": 2, "dir": "down", "text": "Многу штетен" },
     { "row": 0, "col": 3, "dir": "down", "text": "Прв предлага" },
     { "row": 0, "col": 4, "dir": "down", "text": "Сицилија без „ци“" },
@@ -37,7 +37,7 @@
     { "row": 4, "col": 9, "dir": "down", "text": "Жито на врвот" },
     { "row": 5, "col": 0, "dir": "across", "text": "„... го Бил“, Тарантино" },
     { "row": 5, "col": 5, "dir": "across", "text": "Ја изел бабата на Црвенкапа" },
-    { "row": 6, "col": 0, "dir": "across", "text": "Доверба во Бог" },
+    { "row": 6, "col": 0, "dir": "across", "text": "Ислам или христијанство" },
     { "row": 6, "col": 5, "dir": "across", "text": "Јавен повик" },
     { "row": 6, "col": 5, "dir": "down", "text": "Излез од беда" },
     { "row": 7, "col": 0, "dir": "across", "text": "Име, исто и наопаку" },

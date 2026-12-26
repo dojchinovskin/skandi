@@ -44,7 +44,7 @@
     { "row": 7, "col": 0, "dir": "across", "text": "Први букви од име" },
     { "row": 8, "col": 1, "dir": "down", "text": "Се праќа по пошта" },
     { "row": 8, "col": 2, "dir": "down", "text": "Филмска награда" },
-    { "row": 8, "col": 3, "dir": "down", "text": "Има многу години, тие се ..." },
+    { "row": 8, "col": 3, "dir": "down", "text": "Имаат многу години" },
     { "row": 8, "col": 4, "dir": "across", "text": "Црвен метал" },
     { "row": 8, "col": 4, "dir": "down", "text": "Џенифер, пејачка" },
     { "row": 9, "col": 0, "dir": "across", "text": "Не толку силен" },

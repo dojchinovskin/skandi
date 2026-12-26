@@ -29,7 +29,7 @@
     { "row": 0, "col": 5, "dir": "down", "text": "Мало момче или девојче" },
     { "row": 0, "col": 6, "dir": "down", "text": "Каков е филмот „Шрек“?" },
     { "row": 1, "col": 0, "dir": "across", "text": "Војска околу тврдина" },
-    { "row": 2, "col": 0, "dir": "across", "text": "Не е бесплатен" },
+    { "row": 2, "col": 0, "dir": "across", "text": "Каков е годишниот одмор?" },
     { "row": 3, "col": 0, "dir": "across", "text": "Повредени" },
     { "row": 4, "col": 0, "dir": "across", "text": "Рапер од Детроит" },
     { "row": 4, "col": 7, "dir": "down", "text": "Подрачја, појаси" },

@@ -50,14 +50,14 @@
     { "row": 9, "col": 6, "dir": "down", "text": "Желба за храна" },
     { "row": 9, "col": 7, "dir": "down", "text": "Плука, од Перу" },
     { "row": 9, "col": 8, "dir": "down", "text": "Риби во мрежа" },
-    { "row": 9, "col": 9, "dir": "down", "text": "Доверба во Бог" },
+    { "row": 9, "col": 9, "dir": "down", "text": "Ислам или христијанство" },
     { "row": 10, "col": 0, "dir": "across", "text": "Прв човек" },
     { "row": 10, "col": 5, "dir": "across", "text": "Што не слуша" },
-    { "row": 11, "col": 0, "dir": "across", "text": "Тулипан без „пан“" },
+    { "row": 11, "col": 0, "dir": "across", "text": "Со нив се ѕида" },
     { "row": 11, "col": 5, "dir": "across", "text": "Цвет на Холандија" },
     { "row": 12, "col": 0, "dir": "across", "text": "Машко од овцата" },
     { "row": 12, "col": 5, "dir": "across", "text": "Бог со лак и стрела" },
-    { "row": 13, "col": 0, "dir": "across", "text": "„Кој ... рани...“" },
+    { "row": 13, "col": 0, "dir": "across", "text": "Не доцна" },
     { "row": 13, "col": 5, "dir": "across", "text": "Подарува" }
   ],
   "pictures": [

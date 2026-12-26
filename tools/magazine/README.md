@@ -12,8 +12,8 @@ and we write clues only for the ones it picks.
    - Words you don't like go in `reviewed-bad.txt`, fine ones in `reviewed-good.txt`. Rerun `pool.py`, then repair the grid
      with `-i grids/0024.txt` (words no longer in the pool must be added to it with a high cost, e.g. 14).
    - The search doesn't know the other puzzles; raise the cost of words used lately in a copy of the pool.
-3. `cd generator && ./gradlew run --args="from-grid ../tools/magazine/grids/0024.txt --words ../data/words/words.tsv"` lists the
-   words without a clue. Add them to `words.tsv`, then run it with `--out ../data/site/puzzles/0024.json`.
+3. `cd generator && ./gradlew run --args="from-grid tools/magazine/grids/0024.txt"` (paths are from the repo root) lists the
+   words without a clue. Add them to `words.tsv`, then run it with `--out data/site/puzzles/0024.json`.
 
 `grids/` holds the grids of the published puzzles. The search is C++ because it does millions of set operations per
 second; everything after it (clues, checks, JSON) is Kotlin, in `Magazine.kt`.

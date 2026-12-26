@@ -43,7 +43,7 @@
     { "row": 6, "col": 3, "dir": "down", "text": "Добро знае за што станува збор" },
     { "row": 6, "col": 4, "dir": "across", "text": "„Аида“ и „Набуко“" },
     { "row": 6, "col": 4, "dir": "down", "text": "Што е на сликата?", "highlight": true },
-    { "row": 7, "col": 0, "dir": "across", "text": "Собери на куп" },
+    { "row": 7, "col": 0, "dir": "across", "text": "Собери на едно место" },
     { "row": 7, "col": 6, "dir": "across", "text": "Клуб од Атина" },
     { "row": 7, "col": 6, "dir": "down", "text": "Трага од прст" },
     { "row": 8, "col": 0, "dir": "across", "text": "Поевтина понуда е ..." },

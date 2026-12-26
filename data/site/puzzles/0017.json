@@ -52,7 +52,7 @@
     { "row": 9, "col": 8, "dir": "down", "text": "Кисел, за туршија" },
     { "row": 9, "col": 9, "dir": "down", "text": "Кај кучиња, пудла на пример" },
     { "row": 10, "col": 0, "dir": "across", "text": "Знак за запирање" },
-    { "row": 10, "col": 5, "dir": "across", "text": "Не е брз" },
+    { "row": 10, "col": 5, "dir": "across", "text": "Расправија пред суд" },
     { "row": 11, "col": 0, "dir": "across", "text": "Таму спијат автобусите" },
     { "row": 11, "col": 5, "dir": "across", "text": "Луѓе, особи" },
     { "row": 12, "col": 0, "dir": "across", "text": "... Хан, ѕвезда на Боливуд" },

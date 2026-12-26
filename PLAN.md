@@ -27,7 +27,7 @@ and plays them.
 | Picture answer | A normal entry (one whole row or column word) with its own clue cell, e.g. „Што гледаш на сликата?“. Its cells are shaded yellow, like the shaded entries in Macedonian magazines (see „100 Сканди“). Also shown in the **Решение** strip. |
 | Pictures per puzzle | One for now; the format should allow more later. |
 | Split clue cells | Supported: a clue cell holds up to two clues, as in the magazines. |
-| No empty cells | Published puzzles are fully dense: every cell is a letter, a clue or the picture (owner, 2026-11-15). The validator warns on filler cells. |
+| No empty cells | Published puzzles are fully dense: every cell is a letter, a clue or the picture (owner, 2026-11-15). The validator warns on filler cells that could hold a clue; in magazine grids two cells no answer can start beside show the logo and the puzzle number. |
 | Bent arrows | A clue's answer can start in the cell right of it or below it (`start` in the format), as in magazines. Needed for dense grids: with straight arrows only, the rows/columns next to the edge would all have to be unbroken long words. |
 | Answers | Longer, meaningful words; no prepositions, conjunctions or short pronouns as answers; names of famous people are welcome (owner, 2026-12). |
 | Words | Only real Macedonian words — no loanword slang (e.g. „ама“), no other languages. Applies to answers and clues. |

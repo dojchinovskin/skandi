@@ -29,7 +29,7 @@
     { "row": 0, "col": 5, "dir": "down", "text": "... Кравиц, рокер" },
     { "row": 0, "col": 6, "dir": "down", "text": "Се бори со вирус" },
     { "row": 1, "col": 0, "dir": "across", "text": "Мајка на ждребе" },
-    { "row": 2, "col": 0, "dir": "across", "text": "Нема со кого да зборува" },
+    { "row": 2, "col": 0, "dir": "across", "text": "Без друштво" },
     { "row": 3, "col": 0, "dir": "across", "text": "Дар од раѓање" },
     { "row": 4, "col": 0, "dir": "across", "text": "Поголеми од општини, некогаш" },
     { "row": 4, "col": 7, "dir": "down", "text": "Јунак со слаба петица" },
