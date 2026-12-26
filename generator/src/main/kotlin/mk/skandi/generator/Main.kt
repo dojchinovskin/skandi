@@ -13,6 +13,9 @@ Usage:
   index <folder>                 Rebuild index.json, the archive list, in a puzzles folder
   words-check <words.tsv>        Check the word list against data/words/README.md
   generate [options]             Build a new puzzle from the word list
+  from-grid <grid.txt> [options] Build a magazine-style puzzle from a finished grid (see tools/magazine/README.md);
+                                 lists the words that still need a clue in words.tsv. Options: --out FILE (NNNN.json,
+                                 never overwrites), --date, --words, --picture FILE, as below
 
 Options for generate:
   --width N, --height N   grid size (default 8 × 12)
@@ -37,6 +40,7 @@ fun main(args: Array<String>) {
         "validate" -> exitProcess(if (validateCommand(args.drop(1))) 0 else 1)
         "words-check" -> exitProcess(if (wordsCheckCommand(args.drop(1))) 0 else 1)
         "generate" -> exitProcess(if (generateCommand(args.drop(1))) 0 else 1)
+        "from-grid" -> exitProcess(if (fromGridCommand(args.drop(1))) 0 else 1)
         "index" -> exitProcess(if (indexCommand(args.drop(1))) 0 else 1)
         null, "help", "-h", "--help" -> println(USAGE)
         else -> {
@@ -290,6 +294,46 @@ fun generateCommand(args: List<String>): Boolean {
         println("Wrote ${out.path}")
         val entries = writeIndex(out.absoluteFile.parentFile)
         println("Updated ${File(out.parentFile, INDEX_FILE).path} (${entries.size} puzzles)")
+    }
+    return true
+}
+
+/** Turns a grid from tools/magazine and the clues in words.tsv into a puzzle; without --out, only a preview. */
+fun fromGridCommand(args: List<String>): Boolean {
+    fun fail(message: String): Boolean { System.err.println(message); return false }
+    val file = args.firstOrNull()?.takeUnless { it.startsWith("--") }?.let(::File) ?: return fail("from-grid: give a grid file")
+    if (!file.isFile) return fail("${file.path}: not found")
+    val o = options(args.drop(1), setOf("out", "date", "words", "picture")) ?: return false
+    val out = o["out"]?.let(::File)
+    val number = if (out == null) 1 else Regex("""(\d{4})\.json""").matchEntire(out.name)?.groupValues?.get(1)?.toInt()
+        ?: return fail("--out: must be named NNNN.json, not ${out.name}")
+    if (number < 1) return fail("--out: puzzle numbers start at 0001")
+    if (out?.exists() == true) return fail("${out.path} already exists; not overwriting")
+    val wordsFile = File(o["words"] ?: "data/words/words.tsv")
+    val picturesFile = File(wordsFile.absoluteFile.parentFile, "pictures.tsv")
+    if (!wordsFile.isFile || !picturesFile.isFile) return fail("${wordsFile.path} or pictures.tsv next to it: not found")
+    val list = parseWordList(wordsFile.readText())
+    val pictures = parsePictureList(picturesFile.readText())
+    if (!list.report.ok || !pictures.report.ok) return fail("the word or picture list has errors; run words-check first")
+    val puzzle = try {
+        val published = out?.absoluteFile?.parentFile?.takeIf { it.isDirectory }?.let(::readPuzzles).orEmpty()
+        val date = o["date"] ?: nextDate(published.filter { it.number < number }, LocalDate.now(SKOPJE))
+        val p = magazinePuzzle(parseGrid(file.readText()), list.words, pictures.pictures, number, date, seed = number.toLong(), pictureFile = o["picture"])
+        val errors = validate(p).errors + if (out == null) emptyList() else checkArchive((published + p).sortedBy { it.number }, null).filterNot { INDEX_FILE in it }
+        if (errors.isNotEmpty()) return fail(errors.joinToString("\n"))
+        p
+    } catch (e: GenerateException) {
+        return fail("${file.path}: ${e.message}")
+    } catch (e: FormatException) {
+        return fail("${e.message}; fix or delete it first")
+    }
+    print(preview(puzzle))
+    validate(puzzle).warnings.forEach { println("  warning: $it") }
+    if (out != null) {
+        out.absoluteFile.parentFile.mkdirs()
+        out.writeText(puzzleToJson(puzzle))
+        writeIndex(out.absoluteFile.parentFile)
+        println("Wrote ${out.path} and $INDEX_FILE")
     }
     return true
 }

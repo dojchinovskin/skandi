@@ -116,7 +116,9 @@ fun validate(p: Puzzle): Report {
     if (highlights > p.pictures.size) errors += "$highlights highlighted answers but only ${p.pictures.size} picture(s)"
 
     // Warnings
-    val fillers = cells.count { p.charAt(it) == FILLER }
+    // In a magazine grid a cell with clue cells to its right and below (the corner, or the end of a row of clues) has no
+    // answer beside it; the site prints the logo or the puzzle number there. Only a filler that could hold a clue is a flaw.
+    val fillers = cells.count { p.charAt(it) == FILLER && Dir.entries.any { d -> p.isLetter(it.next(d)) } }
     if (fillers > 0) warnings += "$fillers empty filler cell(s); published puzzles should have none"
     entries.groupBy { it.answer }.filter { it.key.length >= 2 && it.value.size > 1 }.forEach { (answer, list) ->
         warnings += "answer $answer is used ${list.size} times"

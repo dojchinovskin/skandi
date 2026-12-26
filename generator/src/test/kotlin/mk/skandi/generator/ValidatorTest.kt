@@ -212,9 +212,9 @@ class ValidatorTest {
         assertTrue(errorsOf(three).any { "3 clues in (0,1)" in it })
     }
 
-    @Test fun `filler cells give a warning`() {
+    @Test fun `a filler no answer could start beside gives no warning`() {
         val p = small(grid = listOf(".##", "#ДО", "#АД"), clues = small().clues + Clue(Cell(2, 0), Dir.ACROSS, "Б"))
-        assertTrue(validate(p).warnings.any { "1 empty filler cell" in it })
+        assertTrue(validate(p).warnings.none { "filler" in it }) // MagazineTest has one that does warn
     }
 
     @Test fun `parser reads start and rejects unknown values`() {

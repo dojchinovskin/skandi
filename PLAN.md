@@ -208,6 +208,20 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
   - 117 Kotlin tests, 106 web tests.
   - Site: a clue with a word over 8 letters is set smaller instead of breaking mid-word.
 
+- 2026-12-26: PR #11 merged. Owner: even bigger words, and it should look like the magazine (he sent a cover of „100 Сканди“):
+  one open block of letters, no grey boxes scattered through the grid. Milestone 10 on branch `m10-magazine`:
+  - Grid 10×14: clues in the top row and left column, a 3×4 picture top right, about 13–14 clue cells inside. All arrows straight.
+  - A grid like that needs tens of thousands of words. `tools/magazine` searches with a spell-checked frequency list; clues are
+    then written for the words it picked (389 new ones). `from-grid` turns a grid and the clues into a puzzle.
+  - Puzzles 0007–0023 (2026-12-26 to 2027-01-11) replaced. Per puzzle, before → after: 2-letter answers 0.8 → 0,
+    3-letter 3.7 → 1.2, 7+ letters 1.4 → 4.3; average length 4.61 → 4.97, about 37 answers instead of 23.
+  - 17 new pictures, one per puzzle (`data/site/pictures/`).
+  - Site: narrower margins; each clue gets the largest text that fits its cell (`clueSize.ts`); a cell no answer can start
+    beside prints the logo or the number instead of staying empty.
+  - Clues are Claude's; names and facts weren't checked against a source.
+  - 123 Kotlin tests, 111 web tests. All 17 puzzles solved to the win in Chrome at 390×664; no clue overflows.
+  - Changing 0007 on its own day drops progress saved in the old one.
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
@@ -229,9 +243,9 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 ## Next session
 1. `git pull`, open the folder in Claude, and ask it to read `PLAN.md`.
-2. Owner reviews and merges the milestone 9 PR.
-3. Puzzles run out after 2027-01-11 (the site then keeps showing the last one): generate the next batch
-   from 0024.
+2. Owner reviews and merges the milestone 10 PR.
+3. Puzzles run out after 2027-01-11 (the site then keeps showing the last one): make the next batch
+   from 0024 with `tools/magazine/README.md`.
 4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; that also makes larger grids possible.
    Note: in Claude's cloud workspace `gh` works only through the REST API (`gh api ...`), not `gh pr ...`.
    Maven/Gradle downloads are blocked there too: compile and test the Kotlin code with the Kotlin compiler

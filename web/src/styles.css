@@ -67,8 +67,9 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 .meta { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .note { background: var(--clue-bg); border-radius: 6px; padding: 12px 16px; line-height: 1.5; text-align: center; }
 
-/* Game wrapper: --cols comes from the puzzle; cells fit the screen width, at most 50px. */
-.game { display: contents; --cell-w: min(calc((min(100vw, 500px) - 32px) / var(--cols)), 50px); }
+/* Game wrapper: --cols comes from the puzzle; cells fit the screen width, at most 50px. The margins are
+   narrow because a magazine grid has ten columns. */
+.game { display: contents; --cell-w: min(calc((min(100vw, 500px) - 14px) / var(--cols)), 50px); }
 
 /* Clue bar */
 .cluebar {
@@ -85,6 +86,7 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 }
 .cell { position: relative; background: var(--bg); display: grid; place-items: center; min-width: 0; }
 .filler { background: var(--clue-bg); }
+.logo { font-size: calc(var(--cell-w) * 0.2); font-weight: 800; letter-spacing: -0.02em; color: var(--fg); }
 
 .letter { cursor: pointer; font-weight: 700; font-size: calc(var(--cell-w) * 0.5); }
 .letter .ch { line-height: 1; animation: pop .12s ease-out; }
@@ -105,15 +107,16 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 .clue { background: var(--clue-bg); display: flex; flex-direction: column; padding: 0; }
 .clue-part {
   position: relative; flex: 1 1 0; min-height: 0; width: 100%; border: 0; background: none; color: var(--clue-fg); cursor: pointer;
-  display: grid; place-items: center; padding: 2px 3px;
-  font-size: calc(var(--cell-w) * 0.148); line-height: 1.12; letter-spacing: -0.01em; font-weight: 500; text-align: center;
+  display: grid; place-items: center; padding: 1px 2px;
+  line-height: 1.1; letter-spacing: -0.01em; font-weight: 500; text-align: center;
   overflow: hidden; overflow-wrap: anywhere; hyphens: auto;
 }
 .clue-part:has(.arr.r) { padding-right: 7px; } /* keep text clear of the arrow */
 .clue-part:has(.arr.d) { padding-bottom: 7px; }
 .clue-part:has(.bent.r) { padding-right: 11px; } /* bent arrows are wider */
 .clue-part:has(.bent.b) { padding-bottom: 11px; }
-.clue.split .clue-part { flex: 0 0 50%; font-size: calc(var(--cell-w) * 0.13); }
+.clue.split .clue-part { flex: 0 0 50%; }
+.clue-text { font-size: calc(var(--cell-w) * var(--size)); } /* from clueSize.ts */
 .clue.split .clue-part + .clue-part { border-top: 1px solid var(--line); }
 .clue-part.hot { background: var(--word); color: var(--fg); }
 .arr { position: absolute; width: 0; height: 0; border: 4px solid transparent; }
@@ -126,9 +129,6 @@ h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
 /* Half a cell is low: the bent arrow goes to the corner, beside the last line instead of under it */
 .clue.split .clue-part:has(.bent.b) { padding-bottom: 5px; }
 .clue.split .bent.b { left: 0; }
-/* A long clue in a split cell: three lines fit once the padding and line spacing go */
-.clue.split .clue-part.tight, .clue.split .clue-part.tight:has(.bent.b) { line-height: 1; padding-top: 0; padding-bottom: 0; }
-.clue.split .clue-part.tight:has(.arr.d) { padding-bottom: 4px; }
 
 .pic { overflow: hidden; }
 .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }

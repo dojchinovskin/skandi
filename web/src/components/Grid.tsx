@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useRef } from "react";
 import type { Action, GameState } from "../game/state";
+import { clueSize } from "./clueSize";
 import { type CellInfo, type Entry, keyOf, type Model } from "../puzzle/model";
 
 interface Props {
@@ -33,7 +34,8 @@ export function Grid({ model, state, dispatch }: Props) {
           case "picture":
             return cell.isTopLeft ? <PictureCell key={id} cell={cell} /> : null;
           case "filler":
-            return <div key={id} className="cell filler" />;
+            // Where a magazine grid has no room for a clue it prints something else: the logo in the corner, the number elsewhere.
+            return <div key={id} className="cell filler"><span className="logo" aria-hidden="true">{id === "0,0" ? "Сканди" : `Бр. ${model.puzzle.number}`}</span></div>;
           case "clue":
             return <ClueCell key={id} clues={cell.clues} active={active} dispatch={dispatch} />;
           case "letter": {
@@ -81,18 +83,6 @@ function PictureCell({ cell }: { cell: Extract<CellInfo, { kind: "picture" }> })
   );
 }
 
-/** Split-cell clues longer than this need three lines, so they get tighter spacing. */
-const TIGHT = 18;
-
-/** Letters that fit on one line of a clue cell. Browsers can't hyphenate Macedonian, so a longer word would break
- *  anywhere; the clue is set smaller instead (the clue bar shows it at full size). */
-const LINE = 8;
-
-function clueSize(text: string): CSSProperties | undefined {
-  const longest = Math.max(...text.split(/[^\p{L}]+/u).map((w) => w.length));
-  return longest > LINE ? { fontSize: `${Math.max(0.7, LINE / longest).toFixed(2)}em` } : undefined;
-}
-
 /** One clue, or two stacked (the one starting right on top, the one starting below underneath), like the
  *  split cells in magazine скандинавки. Each arrow sits on the edge where its answer starts. */
 function ClueCell({ clues, active, dispatch }: { clues: Entry[]; active: Entry; dispatch: (a: Action) => void }) {
@@ -101,11 +91,11 @@ function ClueCell({ clues, active, dispatch }: { clues: Entry[]; active: Entry; 
       {clues.map((e) => (
         <button
           key={e.index}
-          className={`clue-part${e.index === active.index ? " hot" : ""}${clues.length > 1 && e.clue.text.length > TIGHT ? " tight" : ""}`}
+          className={`clue-part${e.index === active.index ? " hot" : ""}`}
           onClick={() => dispatch({ type: "selectEntry", index: e.index })}
           aria-label={`${e.dir === "across" ? "Хоризонтално" : "Вертикално"}: ${e.clue.text}`}
         >
-          <span className="clue-text" style={clueSize(e.clue.text)}>{e.clue.text}</span>
+          <span className="clue-text" style={{ "--size": clueSize(e.clue.text, e.start, clues.length > 1) } as CSSProperties}>{e.clue.text}</span>
           <Arrow entry={e} />
         </button>
       ))}
