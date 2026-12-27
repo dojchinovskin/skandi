@@ -238,7 +238,7 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
   - 29 of them also in `fun.txt`; ПАРИ and АКРА taken off `reviewed-bad.txt`. 2-letter words are in the list, but
     `pool.py` still leaves them out of magazine grids. No published puzzle changed; the words can appear from 0044 on.
   - Pages 12 and 13 added the same way: 128 new words, a further clue for 19, 48 more in `fun.txt`; taken off `reviewed-bad.txt`: ТЕДИ, ОНА, ТАКА, ТЕНК.
-    Held back until the owner explains them: ЛИТМАРИ, КАЛИЦА, ИЛК, ЛИНЕТЕ, НЕРА.
+    Skipped, the owner agreed: ЛИТМАРИ, КАЛИЦА, ИЛК, ЛИНЕТЕ, НЕРА.
 
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
