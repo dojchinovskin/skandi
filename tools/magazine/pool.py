@@ -10,12 +10,21 @@ from spylls.hunspell import Dictionary
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALPHABET = set("АБВГДЃЕЖЗЅИЈКЛЉМНЊОПРСТЌУФХЦЧЏШ")
 read = lambda name: set(open(os.path.join(HERE, name), encoding="utf-8").read().split())
-own = [l.split("\t")[0] for l in open(os.path.join(HERE, "../../data/words/words.tsv"), encoding="utf-8") if l.strip() and l[0] != "#"][1:]
+clues = dict(l.rstrip("\n").split("\t")[:2] for l in open(os.path.join(HERE, "../../data/words/words.tsv"), encoding="utf-8") if l.strip() and l[0] != "#")
+own = [w for w in clues if w != "збор"]
 good, bad, fun = read("reviewed-good.txt"), read("reviewed-bad.txt"), read("fun.txt")
 if fun & bad: print("in both fun.txt and reviewed-bad.txt (never used):", *sorted(fun & bad))
 dictionary = Dictionary.from_files(os.path.join(HERE, "package/index"))
-V = {w.upper(): f for w, f in wordfreq.get_frequency_dict("mk").items()
-     if 3 <= len(w) <= 13 and set(w.upper()) <= ALPHABET and f >= 2e-8 and (dictionary.lookup(w) or dictionary.lookup(w.capitalize()))}
+freq = {w.upper(): f for w, f in wordfreq.get_frequency_dict("mk").items()}
+V = {w: f for w, f in freq.items()
+     if 3 <= len(w) <= 13 and set(w) <= ALPHABET and f >= 2e-8 and (dictionary.lookup(w.lower()) or dictionary.lookup(w.capitalize()))}
+
+# Adjectives and participles (the owner doesn't want them): the word has a definite form in -ИОТ (темен, темна → темниот).
+# Words with a clue or in reviewed-good.txt aren't tested, because it also hits nouns like КАМЕН; their adjectives go in reviewed-bad.txt.
+def adjective(w):
+    if len(w) < 4: return False
+    stems = {w} | ({w[:-1]} if w[-1] in "АОИ" else set()) | ({w[:-2] + w[-1]} if w[-2] in "ЕО" else set())
+    return any(s + "ИОТ" in freq for s in stems)
 
 # 1 for forms nobody wants as an answer (куче → кучето, прави → правевме), up to 0.5 for less nice ones.
 def infl(w):
@@ -45,9 +54,11 @@ def infl(w):
 with open(os.path.join(HERE, "pool.tsv"), "w", encoding="utf-8") as out:
     seen = set(own)
     for w in own:
+        # Two letters only as initials, and as few as possible: search.cpp makes each such place dear, and this makes the word dear too.
+        if len(w) == 2 and "Иницијали:" in clues[w]: out.write(f"{w}\t14\n")
         if len(w) >= 3 and w not in bad: out.write(f"{w}\t{0 if w in fun else 1.6}\n")
     for w, f in V.items():
-        if w in seen or w in bad: continue
+        if w in seen or w in bad or w not in good and adjective(w): continue
         if w in good: out.write(f"{w}\t2\n"); continue
         i = infl(w)
         if i == 1 or f < (1e-7 if len(w) > 5 else 3e-7 if len(w) > 4 else 6e-7): continue
