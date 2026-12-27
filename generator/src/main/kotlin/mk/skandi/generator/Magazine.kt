@@ -36,9 +36,9 @@ fun missingClues(rows: List<String>, words: List<Word>): List<String> {
 /**
  * Builds the puzzle for a finished grid. Every answer gets its clue in the cell right before it, so all arrows are
  * straight. One answer must have a picture in words.tsv (the longest such, unless [pictureFile] names one); it becomes the
- * highlighted picture answer.
+ * highlighted picture answer. A word that comes back gets a clue that [usedClues] (answer to clue text) doesn't have, if there is one.
  */
-fun magazinePuzzle(rows: List<String>, words: List<Word>, pictures: Map<String, PictureInfo>, number: Int, date: String, seed: Long, pictureFile: String? = null): Puzzle {
+fun magazinePuzzle(rows: List<String>, words: List<Word>, pictures: Map<String, PictureInfo>, number: Int, date: String, seed: Long, pictureFile: String? = null, usedClues: Set<Pair<String, String>> = emptySet()): Puzzle {
     missingClues(rows, words).takeIf { it.isNotEmpty() }?.let { throw GenerateException("words.tsv has no clue for ${it.joinToString()}") }
     val byAnswer = words.associateBy { it.answer }
     val random = Random(seed)
@@ -57,7 +57,8 @@ fun magazinePuzzle(rows: List<String>, words: List<Word>, pictures: Map<String, 
         // As in [flaws]: a clue shouldn't name another answer, and two clues in one cell should be short.
         val fine = byAnswer.getValue(answer).clues.let { all -> all.filter { c -> answers.none { it != answer && names(c, it) } }.ifEmpty { all } }
         val fitting = if (shared) fine.filter(::fitsSplitCell).ifEmpty { fine } else fine
-        Clue(clueCells[i], slot.dir, fitting[random.nextInt(fitting.size)], start = straight(slot.dir))
+        val fresh = fitting.filter { (answer to it) !in usedClues }.ifEmpty { fitting }
+        Clue(clueCells[i], slot.dir, fresh[random.nextInt(fresh.size)], start = straight(slot.dir))
     }.sortedWith(compareBy({ it.cell.row }, { it.cell.col }, { it.start }))
     val picture = shown?.let {
         val info = pictures.getValue(byAnswer.getValue(it.second).picture!!)

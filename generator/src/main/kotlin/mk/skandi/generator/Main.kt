@@ -318,7 +318,8 @@ fun fromGridCommand(args: List<String>): Boolean {
     val puzzle = try {
         val published = out?.absoluteFile?.parentFile?.takeIf { it.isDirectory }?.let(::readPuzzles).orEmpty()
         val date = o["date"] ?: nextDate(published.filter { it.number < number }, LocalDate.now(SKOPJE))
-        val p = magazinePuzzle(parseGrid(file.readText()), list.words, pictures.pictures, number, date, seed = number.toLong(), pictureFile = o["picture"])
+        val used = published.filter { it.number < number }.flatMap { q -> q.entries().map { it.answer to it.clue.text } }.toSet()
+        val p = magazinePuzzle(parseGrid(file.readText()), list.words, pictures.pictures, number, date, seed = number.toLong(), pictureFile = o["picture"], usedClues = used)
         val errors = validate(p).errors + if (out == null) emptyList() else checkArchive((published + p).sortedBy { it.number }, null).filterNot { INDEX_FILE in it }
         if (errors.isNotEmpty()) return fail(errors.joinToString("\n"))
         p
