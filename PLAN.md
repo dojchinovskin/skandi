@@ -232,6 +232,16 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
   - Clues are Claude's; names and facts weren't checked against a source.
   - Agreed ideas for later: a share button and a link preview, then an own domain (.mk) on GitHub Pages.
 
+- 2026-12-27: the owner sends photos of his solved paper скандинавки; their words go in `words.tsv`, short ones too, but not the
+  people in the page's photos. Branch `paper-words` (on top of milestone 11), first page (Екстра Бла Бла, p. 18):
+  - 64 new words and a second clue for 4 we had. The clues are newly written, not copied from the magazine.
+  - 29 of them also in `fun.txt`; ПАРИ and АКРА taken off `reviewed-bad.txt`. No published puzzle changed; the words can appear from 0044 on.
+  - Pages 12 and 13 added the same way: 128 new words, a further clue for 19, 48 more in `fun.txt`; taken off `reviewed-bad.txt`: ТЕДИ, ОНА, ТАКА, ТЕНК.
+    Skipped, the owner agreed: ЛИТМАРИ, КАЛИЦА, ИЛК, ЛИНЕТЕ, НЕРА.
+  - Owner's rule (2026-12-27): 2-letter answers only as initials, and as few as possible; no adjectives. `pool.py` now follows it
+    for new grids: other 2-letter words stay out, adjectives with a clue are in `reviewed-bad.txt`, the rest are spotted by
+    their -ИОТ form. Puzzles up to 0043 were made before the rule and still have adjectives.
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
