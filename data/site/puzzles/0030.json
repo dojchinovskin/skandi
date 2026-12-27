@@ -31,7 +31,7 @@
     { "row": 1, "col": 0, "dir": "across", "text": "Што е на сликата?", "highlight": true },
     { "row": 2, "col": 0, "dir": "across", "text": "Држава во САД, град Портланд" },
     { "row": 3, "col": 0, "dir": "across", "text": "Маки, несреќи" },
-    { "row": 4, "col": 0, "dir": "across", "text": "Се ...: пробал" },
+    { "row": 4, "col": 0, "dir": "across", "text": "Навреда, по старински" },
     { "row": 4, "col": 6, "dir": "down", "text": "Мајсторија на мађионичар" },
     { "row": 4, "col": 7, "dir": "down", "text": "Трка со автомобили" },
     { "row": 4, "col": 8, "dir": "down", "text": "Како златен прстен" },

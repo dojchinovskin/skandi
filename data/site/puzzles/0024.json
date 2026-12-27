@@ -26,7 +26,7 @@
     { "row": 0, "col": 2, "dir": "down", "text": "Слаткарски дела со кат" },
     { "row": 0, "col": 3, "dir": "down", "text": "Машко име, „бел“ на латински" },
     { "row": 0, "col": 4, "dir": "down", "text": "Рудник кај Кавадарци" },
-    { "row": 0, "col": 5, "dir": "down", "text": "... Каи-шек" },
+    { "row": 0, "col": 5, "dir": "down", "text": "... Кај-шек" },
     { "row": 0, "col": 6, "dir": "down", "text": "Прва жена" },
     { "row": 1, "col": 0, "dir": "across", "text": "Дедо од приказните" },
     { "row": 2, "col": 0, "dir": "across", "text": "Што е на сликата?", "highlight": true },

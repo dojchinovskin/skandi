@@ -224,7 +224,7 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 - 2026-12-27: PR #12 merged; the owner likes the magazine look. Next wish: a better word list, because puzzles ended on
   2027-01-11. Milestone 11 on branch `m11-fun-words`:
-  - Word list 2050 → 3004 words: 637 famous people, films, Macedonian places and lively words, plus clues for what the grids picked.
+  - Word list 2050 → 3005 words: 637 famous people, films, Macedonian places and lively words, plus clues for what the grids picked.
   - `tools/magazine/fun.txt` (words to favour), a longer `reviewed-bad.txt` (never use), and `fresh.py` (words used lately cost more).
   - `from-grid` gives a returning word a clue it hasn't had yet.
   - Puzzles 0024–0043 (2027-01-12 to 2027-01-31), each with its own new picture. Per puzzle, 0007–0023 → 0024–0043:

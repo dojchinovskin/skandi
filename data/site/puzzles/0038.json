@@ -45,7 +45,7 @@
     { "row": 7, "col": 3, "dir": "down", "text": "Каква е учителката?" },
     { "row": 7, "col": 4, "dir": "across", "text": "Чувство пред опасност" },
     { "row": 8, "col": 0, "dir": "across", "text": "Кратка порака" },
-    { "row": 8, "col": 4, "dir": "across", "text": "Дебар ..., Маџир ..." },
+    { "row": 8, "col": 4, "dir": "across", "text": "Населби во град" },
     { "row": 8, "col": 4, "dir": "down", "text": "Труд, мака" },
     { "row": 9, "col": 0, "dir": "across", "text": "Не се бистри" },
     { "row": 9, "col": 6, "dir": "down", "text": "Олимписки ..." },

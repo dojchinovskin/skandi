@@ -24,7 +24,7 @@
   "clues": [
     { "row": 0, "col": 1, "dir": "down", "text": "Направи да не работи" },
     { "row": 0, "col": 2, "dir": "down", "text": "Измислил сијалица" },
-    { "row": 0, "col": 3, "dir": "down", "text": "Исфрлени од рака" },
+    { "row": 0, "col": 3, "dir": "down", "text": "Како камења во езеро" },
     { "row": 0, "col": 4, "dir": "down", "text": "Модни прикажувања" },
     { "row": 0, "col": 5, "dir": "down", "text": "Писмена, со став" },
     { "row": 0, "col": 6, "dir": "down", "text": "Гласот што раскажува" },
@@ -56,7 +56,7 @@
     { "row": 10, "col": 5, "dir": "across", "text": "На постер во соба" },
     { "row": 11, "col": 0, "dir": "across", "text": "Број по седум" },
     { "row": 11, "col": 5, "dir": "across", "text": "Плаче и носи пелени" },
-    { "row": 12, "col": 0, "dir": "across", "text": "Како ветрот" },
+    { "row": 12, "col": 0, "dir": "across", "text": "Што прави ветрот?" },
     { "row": 12, "col": 5, "dir": "across", "text": "Антички град со Артемидин храм" },
     { "row": 13, "col": 0, "dir": "across", "text": "„Доста, ...!“" },
     { "row": 13, "col": 5, "dir": "across", "text": "... Хилфигер" }

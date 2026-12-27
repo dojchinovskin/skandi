@@ -38,7 +38,7 @@
     { "row": 5, "col": 0, "dir": "across", "text": "Љуби" },
     { "row": 5, "col": 5, "dir": "across", "text": "Црн патор од цртан" },
     { "row": 5, "col": 5, "dir": "down", "text": "Задниот дел на стапалото" },
-    { "row": 6, "col": 1, "dir": "down", "text": "Да заврши работа" },
+    { "row": 6, "col": 1, "dir": "down", "text": "Да направи докрај" },
     { "row": 6, "col": 2, "dir": "down", "text": "Титаник сега" },
     { "row": 6, "col": 3, "dir": "down", "text": "Висок камен столб од Египет" },
     { "row": 6, "col": 4, "dir": "across", "text": "Го крева победникот" },

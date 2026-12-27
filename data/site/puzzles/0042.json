@@ -32,7 +32,7 @@
     { "row": 2, "col": 0, "dir": "across", "text": "Луѓе на сцена" },
     { "row": 3, "col": 0, "dir": "across", "text": "... Фримен" },
     { "row": 4, "col": 0, "dir": "across", "text": "Во форма на јајце" },
-    { "row": 4, "col": 7, "dir": "down", "text": "„Немам ни пет ...!“" },
+    { "row": 4, "col": 7, "dir": "down", "text": "Женско име, како Марија" },
     { "row": 4, "col": 8, "dir": "down", "text": "Суров цар од Библијата" },
     { "row": 4, "col": 9, "dir": "down", "text": "Античка харфа" },
     { "row": 5, "col": 0, "dir": "across", "text": "Се преврзува со завој" },
@@ -58,7 +58,7 @@
     { "row": 12, "col": 0, "dir": "across", "text": "Земја со град Маскат" },
     { "row": 12, "col": 5, "dir": "across", "text": "Риби во мрежа" },
     { "row": 13, "col": 0, "dir": "across", "text": "Црвени и бели од Тиквеш" },
-    { "row": 13, "col": 5, "dir": "across", "text": "Мајкл, германски фудбалер" }
+    { "row": 13, "col": 5, "dir": "across", "text": "Врзан пакет сено" }
   ],
   "pictures": [
     { "row": 0, "col": 7, "width": 3, "height": 4, "file": "morkov.svg", "alt": "Морков со зелени лисја", "credit": "Skandi" }

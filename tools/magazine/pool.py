@@ -12,6 +12,7 @@ ALPHABET = set("АБВГДЃЕЖЗЅИЈКЛЉМНЊОПРСТЌУФХЦЧЏШ")
 read = lambda name: set(open(os.path.join(HERE, name), encoding="utf-8").read().split())
 own = [l.split("\t")[0] for l in open(os.path.join(HERE, "../../data/words/words.tsv"), encoding="utf-8") if l.strip() and l[0] != "#"][1:]
 good, bad, fun = read("reviewed-good.txt"), read("reviewed-bad.txt"), read("fun.txt")
+if fun & bad: print("in both fun.txt and reviewed-bad.txt (never used):", *sorted(fun & bad))
 dictionary = Dictionary.from_files(os.path.join(HERE, "package/index"))
 V = {w.upper(): f for w, f in wordfreq.get_frequency_dict("mk").items()
      if 3 <= len(w) <= 13 and set(w.upper()) <= ALPHABET and f >= 2e-8 and (dictionary.lookup(w) or dictionary.lookup(w.capitalize()))}

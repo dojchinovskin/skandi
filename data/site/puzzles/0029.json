@@ -33,7 +33,7 @@
     { "row": 3, "col": 0, "dir": "across", "text": "Сергеј, руски поет" },
     { "row": 4, "col": 0, "dir": "across", "text": "Што е на сликата?", "highlight": true },
     { "row": 4, "col": 7, "dir": "down", "text": "Рап-група од Марсеј" },
-    { "row": 4, "col": 8, "dir": "down", "text": "Поглед, на англиски" },
+    { "row": 4, "col": 8, "dir": "down", "text": "... Мастер, играчка со слики" },
     { "row": 4, "col": 9, "dir": "down", "text": "Привлекува туристи" },
     { "row": 5, "col": 0, "dir": "across", "text": "Полициска служба" },
     { "row": 6, "col": 0, "dir": "across", "text": "Недостаток" },

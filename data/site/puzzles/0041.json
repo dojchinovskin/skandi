@@ -45,7 +45,7 @@
     { "row": 7, "col": 0, "dir": "across", "text": "„... рајдер“, филм со мотори" },
     { "row": 7, "col": 4, "dir": "across", "text": "Имал дуќан на аголот" },
     { "row": 7, "col": 4, "dir": "down", "text": "Што е на сликата?", "highlight": true },
-    { "row": 8, "col": 0, "dir": "across", "text": "Скинати, како фармерки" },
+    { "row": 8, "col": 0, "dir": "across", "text": "Со дупки, како модерни фармерки" },
     { "row": 9, "col": 0, "dir": "across", "text": "Најсветиот дел во црква" },
     { "row": 9, "col": 6, "dir": "down", "text": "На врвот на Водно" },
     { "row": 9, "col": 7, "dir": "down", "text": "Годишно време на жега" },

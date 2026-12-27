@@ -38,7 +38,7 @@
     { "row": 5, "col": 0, "dir": "across", "text": "Соло во опера" },
     { "row": 5, "col": 6, "dir": "across", "text": "Нордиски бог со чекан" },
     { "row": 5, "col": 6, "dir": "down", "text": "Го потврдува правилото" },
-    { "row": 6, "col": 1, "dir": "down", "text": "Удар како на Хирошима" },
+    { "row": 6, "col": 1, "dir": "down", "text": "Најточниот часовник е ..." },
     { "row": 6, "col": 2, "dir": "down", "text": "... 10, сонда на НАСА" },
     { "row": 6, "col": 3, "dir": "down", "text": "Демостен и Цицерон" },
     { "row": 6, "col": 4, "dir": "across", "text": "Што е на сликата?", "highlight": true },
