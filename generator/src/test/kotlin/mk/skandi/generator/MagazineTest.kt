@@ -43,6 +43,15 @@ class MagazineTest {
         for (seed in 1L..10L) assertEquals("Птица", magazinePuzzle(rows, tricky, pictures, 7, "2026-12-26", seed).clues.first { it.cell == Cell(2, 0) }.text)
     }
 
+    @Test fun `a word that comes back gets another clue`() {
+        val two = words.filter { it.answer != "КОС" } + word("КОС", null, "Птица", "Црна пее в мај")
+        for (seed in 1L..10L) {
+            fun clue(used: Set<Pair<String, String>>) = magazinePuzzle(rows, two, pictures, 7, "2026-12-26", seed, usedClues = used).clues.first { it.cell == Cell(2, 0) }.text
+            assertEquals("Црна пее в мај", clue(setOf("КОС" to "Птица")))
+            clue(setOf("КОС" to "Птица", "КОС" to "Црна пее в мај")) // all used: any clue will do
+        }
+    }
+
     @Test fun `refuses a broken grid`() {
         assertThrows(GenerateException::class.java) { parseGrid("##\n#") }
         assertThrows(GenerateException::class.java) { parseGrid("#A") } // Latin

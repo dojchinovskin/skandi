@@ -222,6 +222,16 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
   - 123 Kotlin tests, 111 web tests. All 17 puzzles solved to the win in Chrome at 390×664; no clue overflows.
   - Changing 0007 on its own day drops progress saved in the old one.
 
+- 2026-12-27: PR #12 merged; the owner likes the magazine look. Next wish: a better word list, because puzzles ended on
+  2027-01-11. Milestone 11 on branch `m11-fun-words`:
+  - Word list 2050 → 3005 words: 637 famous people, films, Macedonian places and lively words, plus clues for what the grids picked.
+  - `tools/magazine/fun.txt` (words to favour), a longer `reviewed-bad.txt` (never use), and `fresh.py` (words used lately cost more).
+  - `from-grid` gives a returning word a clue it hasn't had yet.
+  - Puzzles 0024–0043 (2027-01-12 to 2027-01-31), each with its own new picture. Per puzzle, 0007–0023 → 0024–0043:
+    `fun.txt` words 1.3 → 5.9, 7+ letters 4.4 → 4.0, 3-letter 1.2 → 2.0, no 2-letter answers, average length 4.97 → 4.90.
+  - Clues are Claude's; names and facts weren't checked against a source.
+  - Agreed ideas for later: a share button and a link preview, then an own domain (.mk) on GitHub Pages.
+
 ## Notes for later milestones
 - Generator quality grows with the word list: more 3–5 letter words mean fewer 2-letter answers (prepositions,
   short pronouns) and faster generation. `words-check` prints the counts per length.
@@ -243,9 +253,9 @@ letters). If the starter list can't fill ~7×9 densely, use a smaller grid or ad
 
 ## Next session
 1. `git pull`, open the folder in Claude, and ask it to read `PLAN.md`.
-2. Owner reviews and merges the milestone 10 PR.
-3. Puzzles run out after 2027-01-11 (the site then keeps showing the last one): make the next batch
-   from 0024 with `tools/magazine/README.md`.
+2. Owner reviews and merges the milestone 11 PR.
+3. Puzzles run out after 2027-01-31 (the site then keeps showing the last one): make the next batch
+   from 0044 with `tools/magazine/README.md`.
 4. Owner keeps adding words to `data/words/words.tsv`, especially 3–5 letters; that also makes larger grids possible.
    Note: in Claude's cloud workspace `gh` works only through the REST API (`gh api ...`), not `gh pr ...`.
    Maven/Gradle downloads are blocked there too: compile and test the Kotlin code with the Kotlin compiler

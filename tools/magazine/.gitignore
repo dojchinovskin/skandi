@@ -1,4 +1,5 @@
 package/
-pool.tsv
+pool*.tsv
 search
 *.tgz
+__pycache__/
