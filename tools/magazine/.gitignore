@@ -2,3 +2,4 @@ package/
 pool*.tsv
 search
 *.tgz
+__pycache__/
